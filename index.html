@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" class="light">
+<html lang="id" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -12,7 +12,6 @@
     <meta name="apple-mobile-web-app-title" content="CelenganImpian">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230f172a'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle'%3E%F0%9F%90%B7%3C/text%3E%3C/svg%3E">
     <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230f172a'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle'%3E%F0%9F%90%B7%3C/text%3E%3C/svg%3E">
-    <link rel="manifest" id="pwaManifest">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -36,38 +35,129 @@
     </script>
     <style>
         .liquid-glass {
-            background: rgba(255, 255, 255, 0.62);
+            background: rgba(255, 255, 255, 0.65);
             backdrop-filter: blur(28px) saturate(180%);
             -webkit-backdrop-filter: blur(28px) saturate(180%);
             border: 1px solid rgba(255, 255, 255, 0.85);
             box-shadow: 0 10px 35px -5px rgba(15, 23, 42, 0.06), inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
         }
         .dark .liquid-glass {
-            background: rgba(22, 27, 38, 0.62);
+            background: rgba(24, 29, 40, 0.68);
             backdrop-filter: blur(28px) saturate(180%);
             -webkit-backdrop-filter: blur(28px) saturate(180%);
             border: 1px solid rgba(255, 255, 255, 0.14);
-            box-shadow: 0 12px 40px -5px rgba(0, 0, 0, 0.45), inset 0 1.5px 1px rgba(255, 255, 255, 0.18);
+            box-shadow: 0 12px 40px -5px rgba(0, 0, 0, 0.5), inset 0 1.5px 1px rgba(255, 255, 255, 0.18);
         }
         .liquid-pill {
-            background: rgba(255, 255, 255, 0.48);
+            background: rgba(255, 255, 255, 0.5);
             backdrop-filter: blur(20px) saturate(160%);
             -webkit-backdrop-filter: blur(20px) saturate(160%);
             border: 1px solid rgba(255, 255, 255, 0.75);
             box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.9), 0 2px 10px rgba(0, 0, 0, 0.03);
         }
         .dark .liquid-pill {
-            background: rgba(255, 255, 255, 0.06);
+            background: rgba(255, 255, 255, 0.07);
             backdrop-filter: blur(20px) saturate(160%);
             -webkit-backdrop-filter: blur(20px) saturate(160%);
-            border: 1px solid rgba(255, 255, 255, 0.12);
-            box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.15), 0 2px 10px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.15), 0 2px 10px rgba(0, 0, 0, 0.25);
+        }
+
+        /* iOS 26 / Apple Music Style Floating Liquid Glass Dock & Lens */
+        .floating-dock-wrapper {
+            position: fixed;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 28px);
+            max-width: 440px;
+            z-index: 40;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: pan-y;
+        }
+        .floating-dock {
+            position: relative;
+            height: 68px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(32px) saturate(210%);
+            -webkit-backdrop-filter: blur(32px) saturate(210%);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.16), inset 0 1.5px 1px rgba(255, 255, 255, 1);
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            align-items: center;
+            padding: 4px;
+        }
+        .dark .floating-dock {
+            background: rgba(28, 32, 42, 0.72);
+            backdrop-filter: blur(32px) saturate(210%);
+            -webkit-backdrop-filter: blur(32px) saturate(210%);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65), inset 0 1.5px 1px rgba(255, 255, 255, 0.22);
+        }
+        /* The Liquid Magnifying Lens Pill that slides & zooms */
+        .nav-lens {
+            position: absolute;
+            top: 4px;
+            bottom: 4px;
+            left: 4px;
+            width: calc((100% - 8px) / 5);
+            border-radius: 9999px;
+            background: radial-gradient(circle at 50% 0%, rgba(255,255,255,0.65), rgba(255,255,255,0.2) 70%);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 
+                0 6px 20px rgba(0, 0, 0, 0.15),
+                inset 0 2px 3px rgba(255, 255, 255, 0.9),
+                inset 0 -2px 4px rgba(0, 0, 0, 0.08);
+            backdrop-filter: brightness(1.15) contrast(1.08);
+            -webkit-backdrop-filter: brightness(1.15) contrast(1.08);
+            transition: transform 0.35s cubic-bezier(0.22, 1.25, 0.36, 1), scale 0.25s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .dark .nav-lens {
+            background: radial-gradient(circle at 50% 0%, rgba(255,255,255,0.26), rgba(255,255,255,0.06) 75%);
+            border: 1px solid rgba(255, 255, 255, 0.32);
+            box-shadow: 
+                0 8px 24px rgba(0, 0, 0, 0.45),
+                inset 0 1.5px 2px rgba(255, 255, 255, 0.45),
+                inset 0 -1.5px 3px rgba(0, 0, 0, 0.35);
+            backdrop-filter: brightness(1.25) contrast(1.1);
+            -webkit-backdrop-filter: brightness(1.25) contrast(1.1);
+        }
+        .nav-lens.dragging {
+            transition: scale 0.15s ease;
+            scale: 1.16 1.22;
+        }
+        .dock-item {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            transition: transform 0.25s cubic-bezier(0.22, 1.25, 0.36, 1), color 0.2s ease;
+        }
+        .dark .dock-item {
+            color: #94a3b8;
+        }
+        .dock-item.active {
+            color: #0f172a;
+            transform: scale(1.14);
+        }
+        .dark .dock-item.active {
+            color: #ffffff;
+            transform: scale(1.14);
         }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
-<body class="bg-[#f2f4f8] dark:bg-[#0b0e14] text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-500 min-h-screen pb-28 relative overflow-x-hidden">
+<body class="bg-[#f2f4f8] dark:bg-[#0b0e14] text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-500 min-h-screen pb-32 relative overflow-x-hidden">
 
     <!-- Ambient Lighting -->
     <div class="fixed top-[-15%] left-[10%] w-[520px] h-[520px] bg-white dark:bg-slate-800/40 rounded-full blur-[110px] pointer-events-none -z-10"></div>
@@ -82,7 +172,10 @@
                 </div>
                 <div>
                     <span class="font-bold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white block leading-none">CelenganImpian</span>
-                    <span class="text-[10px] font-medium text-slate-500 dark:text-slate-400">Personal Vault</span>
+                    <div class="flex items-center gap-1.5 mt-0.5">
+                        <span id="onlineStatusDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                        <span id="onlineStatusText" class="text-[10px] font-medium text-slate-500 dark:text-slate-400">Online • Personal Vault</span>
+                    </div>
                 </div>
             </div>
             
@@ -102,30 +195,47 @@
     </nav>
 
     <!-- Main Content Container -->
-    <main class="max-w-4xl mx-auto px-4 sm:px-6 pt-6 space-y-6">
+    <main class="max-w-4xl mx-auto px-4 sm:px-6 pt-5 space-y-5">
 
         <!-- WELCOME WIZARD (Jika Belum Ada Target) -->
-        <div id="noTargetState" class="hidden py-16 text-center liquid-glass rounded-[32px] p-8">
+        <div id="noTargetState" class="hidden py-14 text-center liquid-glass rounded-[32px] p-8">
             <div class="w-20 h-20 rounded-full liquid-pill text-emerald-600 dark:text-emerald-400 mx-auto flex items-center justify-center mb-4">
                 <i data-lucide="sparkles" class="w-10 h-10"></i>
             </div>
             <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Belum Ada Target Impian</h2>
-            <p class="text-sm text-slate-500 dark:text-slate-400 mt-2 max-w-md mx-auto">Mari mulai menabung dengan membuat target impian pertamamu (misal: Beli Motor, HP Baru, Liburan, dll).</p>
-            <button onclick="openAddTargetModal()" class="mt-6 px-6 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-sm shadow-md transition flex items-center gap-2 mx-auto">
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-2 max-w-md mx-auto">Mulai menabung dengan membuat target impian pertamamu (tentukan nominal, rencana harian, atau target hari selesai).</p>
+            <button onclick="openAddTargetModal()" class="mt-6 px-6 py-3.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-sm shadow-md transition flex items-center gap-2 mx-auto">
                 <i data-lucide="plus-circle" class="w-5 h-5"></i> Buat Target Impian Sekarang
             </button>
         </div>
 
-        <div id="activeAppContent" class="space-y-6">
+        <div id="activeAppContent" class="space-y-5">
 
-            <!-- TAB 1: MENU UTAMA / TARGET & SALDO -->
-            <div id="tabContent-target" class="space-y-6 tab-pane">
+            <!-- TAB 1: MENU UTAMA / TARGET, STREAK & SALDO -->
+            <div id="tabContent-target" class="space-y-5 tab-pane">
                 
+                <!-- Streak Card ala Duolingo / TikTok -->
+                <section id="streakCard" class="liquid-glass rounded-[28px] p-4 sm:p-5 flex items-center justify-between gap-4 transition-all">
+                    <div class="flex items-center gap-3.5">
+                        <div id="streakIconContainer" class="w-12 h-12 rounded-2xl liquid-pill flex items-center justify-center shrink-0 text-orange-500">
+                            <i data-lucide="flame" class="w-7 h-7 fill-current"></i>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <h3 id="streakTitle" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">0 Hari Berturut-turut</h3>
+                                <span id="streakMultiplierBadge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500 text-white animate-pulse">DENDA 2X LIPAT!</span>
+                            </div>
+                            <p id="streakSubtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Nabung hari ini agar streak tetap menyala!</p>
+                        </div>
+                    </div>
+                    <button onclick="selectTabByIndex(1)" class="px-3.5 py-2 rounded-2xl liquid-pill text-xs font-bold text-slate-800 dark:text-white whitespace-nowrap shrink-0 hover:scale-105 transition">
+                        Nabung
+                    </button>
+                </section>
+
                 <!-- Target Switcher & Tambah Target Bar -->
                 <section class="flex items-center justify-between gap-3 overflow-x-auto pb-1 no-scrollbar">
-                    <div class="flex items-center gap-2" id="targetTabsContainer">
-                        <!-- Diisi JS -->
-                    </div>
+                    <div class="flex items-center gap-2" id="targetTabsContainer"></div>
                     <button onclick="openAddTargetModal()" class="px-3.5 py-2 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold whitespace-nowrap flex items-center gap-1.5 shadow-sm shrink-0">
                         <i data-lucide="plus" class="w-3.5 h-3.5"></i> Target Baru
                     </button>
@@ -136,7 +246,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-12">
                         <div class="md:col-span-5 relative h-52 md:h-auto bg-slate-200/40 dark:bg-slate-800/40">
                             <img id="displayTargetImage" src="" alt="Target" class="w-full h-full object-cover">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-5">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent flex flex-col justify-end p-5">
                                 <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/20 border border-white/30 text-white w-fit backdrop-blur-xl mb-2">
                                     <i data-lucide="target" class="w-3.5 h-3.5 inline"></i> Target Aktif
                                 </span>
@@ -146,13 +256,13 @@
                                 <button onclick="openEditModal()" class="px-3 py-2 rounded-2xl bg-white/25 hover:bg-white/40 border border-white/40 text-white backdrop-blur-xl transition flex items-center gap-1.5 text-xs font-semibold shadow-sm">
                                     <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Edit
                                 </button>
-                                <button onclick="openDeleteTargetModal()" class="p-2 rounded-2xl bg-rose-500/70 hover:bg-rose-600 border border-white/30 text-white backdrop-blur-xl transition shadow-sm" title="Hapus Target">
+                                <button onclick="openDeleteTargetModal()" class="p-2 rounded-2xl bg-rose-500/75 hover:bg-rose-600 border border-white/30 text-white backdrop-blur-xl transition shadow-sm" title="Hapus Target">
                                     <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                                 </button>
                             </div>
                         </div>
 
-                        <div class="md:col-span-7 p-6 sm:p-7 flex flex-col justify-between space-y-6">
+                        <div class="md:col-span-7 p-6 sm:p-7 flex flex-col justify-between space-y-5">
                             <div>
                                 <div class="flex items-baseline justify-between mb-1">
                                     <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Terkumpul saat ini</span>
@@ -175,14 +285,17 @@
                                 </div>
                             </div>
 
+                            <!-- Rencana Target & Rata-rata Setoran Asli -->
                             <div class="grid grid-cols-2 gap-3 pt-3 border-t border-slate-200/60 dark:border-white/10">
                                 <div class="p-3 rounded-2xl liquid-pill">
-                                    <p class="text-[10px] text-slate-500 dark:text-slate-400">Estimasi Tercapai</p>
+                                    <p class="text-[10px] text-slate-500 dark:text-slate-400">Estimasi Selesai</p>
                                     <p id="displayEstimationDays" class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 mt-0.5">-</p>
+                                    <p id="displayPlanSub" class="text-[10px] text-emerald-600 dark:text-emerald-400 mt-0.5 font-medium"></p>
                                 </div>
                                 <div class="p-3 rounded-2xl liquid-pill">
-                                    <p class="text-[10px] text-slate-500 dark:text-slate-400">Rata-rata / Hari</p>
-                                    <p id="displayDailyAverage" class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 mt-0.5">Rp 0</p>
+                                    <p class="text-[10px] text-slate-500 dark:text-slate-400">Rata-rata Setoran</p>
+                                    <p id="displayDailyAverage" class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 mt-0.5">Rp 0 / setoran</p>
+                                    <p id="displayFreqSub" class="text-[10px] text-slate-400 mt-0.5">Dari riwayat nabung</p>
                                 </div>
                             </div>
                         </div>
@@ -191,13 +304,22 @@
             </div>
 
             <!-- TAB 2: MENU TAMBAH & TARIK TABUNGAN (+ / -) -->
-            <div id="tabContent-transaction" class="space-y-6 tab-pane hidden">
-                <section class="liquid-glass rounded-3xl p-6 space-y-6">
+            <div id="tabContent-transaction" class="space-y-5 tab-pane hidden">
+                <section class="liquid-glass rounded-3xl p-6 space-y-5">
                     <div>
                         <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
                             <i data-lucide="wallet" class="w-5 h-5 text-emerald-600"></i> Kelola Tabungan (+ / -)
                         </h2>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Catat pemasukan (menabung) atau penarikan dana pada target aktif.</p>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Catat setoran nabung atau penarikan dana pada target aktif.</p>
+                    </div>
+
+                    <!-- Banner Denda Streak 2x Lipat jika Streak Mati -->
+                    <div id="streakPenaltyBanner" class="hidden p-4 rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-start gap-3">
+                        <i data-lucide="flame" class="w-5 h-5 text-rose-500 shrink-0 mt-0.5"></i>
+                        <div class="text-xs">
+                            <p class="font-bold text-rose-600 dark:text-rose-400">Streak Kamu Sempat Putus!</p>
+                            <p class="text-slate-600 dark:text-slate-300 mt-0.5">Untuk menghidupkan streak kembali, kamu wajib nabung <strong>2x lipat</strong> dari rencana harianmu (<strong id="penaltyRequiredAmount">Rp 0</strong>) hari ini!</p>
+                        </div>
                     </div>
 
                     <!-- Tipe Transaksi Switcher -->
@@ -215,12 +337,12 @@
                         <div>
                             <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-2">Pilih Nominal Cepat</label>
                             <div class="grid grid-cols-3 gap-2">
-                                <button type="button" onclick="setStandaloneQuick(10000)" class="py-2.5 px-3 rounded-xl liquid-pill text-xs font-semibold hover:bg-white/80 transition">+10rb</button>
-                                <button type="button" onclick="setStandaloneQuick(50000)" class="py-2.5 px-3 rounded-xl liquid-pill text-xs font-semibold hover:bg-white/80 transition">+50rb</button>
-                                <button type="button" onclick="setStandaloneQuick(100000)" class="py-2.5 px-3 rounded-xl liquid-pill text-xs font-semibold hover:bg-white/80 transition">+100rb</button>
-                                <button type="button" onclick="setStandaloneQuick(250000)" class="py-2.5 px-3 rounded-xl liquid-pill text-xs font-semibold hover:bg-white/80 transition">+250rb</button>
-                                <button type="button" onclick="setStandaloneQuick(500000)" class="py-2.5 px-3 rounded-xl liquid-pill text-xs font-semibold hover:bg-white/80 transition">+500rb</button>
-                                <button type="button" onclick="setStandaloneQuick(1000000)" class="py-2.5 px-3 rounded-xl liquid-pill text-xs font-semibold hover:bg-white/80 transition">+1 Juta</button>
+                                <button type="button" onclick="setStandaloneQuick(10000)" class="py-2.5 px-3 rounded-xl liquid-pill text-xs font-semibold hover:bg-white/80 dark:hover:bg-white/10 transition">+10rb</button>
+                                <button type="button" onclick="setStandaloneQuick(50000)" class="py-2.5 px-3 rounded-xl liquid-pill text-xs font-semibold hover:bg-white/80 dark:hover:bg-white/10 transition">+50rb</button>
+                                <button type="button" onclick="setStandaloneQuick(100000)" class="py-2.5 px-3 rounded-xl liquid-pill text-xs font-semibold hover:bg-white/80 dark:hover:bg-white/10 transition">+100rb</button>
+                                <button type="button" onclick="setStandaloneQuick(250000)" class="py-2.5 px-3 rounded-xl liquid-pill text-xs font-semibold hover:bg-white/80 dark:hover:bg-white/10 transition">+250rb</button>
+                                <button type="button" onclick="setStandaloneQuick(500000)" class="py-2.5 px-3 rounded-xl liquid-pill text-xs font-semibold hover:bg-white/80 dark:hover:bg-white/10 transition">+500rb</button>
+                                <button type="button" onclick="setStandaloneQuick(1000000)" class="py-2.5 px-3 rounded-xl liquid-pill text-xs font-semibold hover:bg-white/80 dark:hover:bg-white/10 transition">+1 Juta</button>
                             </div>
                         </div>
 
@@ -232,7 +354,7 @@
 
                         <div>
                             <label for="standaloneNote" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">Catatan / Keterangan</label>
-                            <input type="text" id="standaloneNote" placeholder="Contoh: Sisihan gaji bulanan" 
+                            <input type="text" id="standaloneNote" placeholder="Contoh: Sisihan uang jajan" 
                                    class="w-full px-4 py-3 rounded-2xl liquid-pill focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
                         </div>
 
@@ -248,51 +370,122 @@
                 </section>
             </div>
 
-            <!-- TAB 3: MENU GRAFIK & SIMULASI -->
-            <div id="tabContent-analytics" class="space-y-6 tab-pane hidden">
-                <!-- Grafik Pertumbuhan -->
-                <section class="liquid-glass p-6 rounded-3xl space-y-4">
-                    <div class="flex items-center justify-between">
+            <!-- TAB 3: MENU GRAFIK & KALKULATOR MANUAL -->
+            <div id="tabContent-analytics" class="space-y-5 tab-pane hidden">
+                <!-- Grafik Pertumbuhan (Fixed Responsive Canvas Container) -->
+                <section class="liquid-glass p-5 sm:p-6 rounded-3xl space-y-4 overflow-hidden">
+                    <div class="flex items-center justify-between gap-2">
                         <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                            <i data-lucide="bar-chart-3" class="w-5 h-5 text-emerald-600"></i> Grafik Pertumbuhan Saldo
+                            <i data-lucide="bar-chart-3" class="w-5 h-5 text-emerald-600 shrink-0"></i> Grafik Pertumbuhan
                         </h3>
-                        <span class="text-xs text-slate-500">Riwayat Saldo Target</span>
+                        <span class="text-[11px] text-slate-500 shrink-0">Riwayat Saldo</span>
                     </div>
-                    <div class="relative h-48 w-full">
-                        <canvas id="growthChart"></canvas>
+                    <div class="relative w-full h-48 overflow-hidden rounded-2xl liquid-pill p-2">
+                        <canvas id="growthChart" class="w-full h-full block"></canvas>
                     </div>
                 </section>
 
-                <!-- Simulasi Rencana Nabung -->
-                <section class="liquid-glass p-6 rounded-3xl space-y-4">
-                    <div class="flex items-center justify-between">
+                <!-- Kalkulator Target (Bisa Ketik Langsung Hari atau Nominal Harian) -->
+                <section class="liquid-glass p-5 sm:p-6 rounded-3xl space-y-4">
+                    <div>
                         <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                            <i data-lucide="calculator" class="w-5 h-5 text-slate-700 dark:text-slate-300"></i> Kalkulator Target
+                            <i data-lucide="calculator" class="w-5 h-5 text-emerald-500"></i> Kalkulator Rencana Target
                         </h3>
-                        <span id="simDaysLabel" class="text-xs font-bold px-3 py-1 rounded-xl liquid-pill text-slate-900 dark:text-white">90 Hari</span>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Ketik langsung jumlah hari atau nominal nabung per hari untuk menghitung secara akurat.</p>
                     </div>
-                    <input type="range" id="simDaysSlider" min="7" max="730" value="90" oninput="updateSimulation(this.value)" 
-                           class="w-full h-2 bg-slate-300 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-600">
-                    <div class="grid grid-cols-3 gap-3 text-center pt-2">
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="p-3.5 rounded-2xl liquid-pill">
+                            <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Target Selesai (Hari)</label>
+                            <div class="flex items-center gap-2">
+                                <input type="number" id="calcInputDays" min="1" placeholder="90" oninput="calculateFromDays(this.value)"
+                                       class="w-full bg-transparent text-base font-extrabold text-slate-900 dark:text-white focus:outline-none">
+                                <span class="text-xs font-bold text-slate-400">Hari</span>
+                            </div>
+                        </div>
+
+                        <div class="p-3.5 rounded-2xl liquid-pill">
+                            <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Nabung Per Hari (Rp)</label>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-bold text-slate-400">Rp</span>
+                                <input type="number" id="calcInputDaily" min="1" placeholder="20000" oninput="calculateFromDaily(this.value)"
+                                       class="w-full bg-transparent text-base font-extrabold text-slate-900 dark:text-white focus:outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2.5 text-center pt-1">
                         <div class="p-3 rounded-2xl liquid-pill">
                             <p class="text-[10px] text-slate-500">Per Hari</p>
-                            <p id="simDailyResult" class="text-xs font-bold text-slate-900 dark:text-white mt-1">Rp 0</p>
+                            <p id="simDailyResult" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 mt-1 truncate">Rp 0</p>
                         </div>
                         <div class="p-3 rounded-2xl liquid-pill">
                             <p class="text-[10px] text-slate-500">Per Minggu</p>
-                            <p id="simWeeklyResult" class="text-xs font-bold text-slate-900 dark:text-white mt-1">Rp 0</p>
+                            <p id="simWeeklyResult" class="text-xs font-bold text-slate-900 dark:text-white mt-1 truncate">Rp 0</p>
                         </div>
                         <div class="p-3 rounded-2xl liquid-pill">
                             <p class="text-[10px] text-slate-500">Per Bulan</p>
-                            <p id="simMonthlyResult" class="text-xs font-bold text-slate-900 dark:text-white mt-1">Rp 0</p>
+                            <p id="simMonthlyResult" class="text-xs font-bold text-slate-900 dark:text-white mt-1 truncate">Rp 0</p>
                         </div>
                     </div>
                 </section>
             </div>
 
-            <!-- TAB 4: MENU RIWAYAT & PENCAPAIAN -->
-            <div id="tabContent-history" class="space-y-6 tab-pane hidden">
-                <!-- Lencana Pencapaian -->
+            <!-- TAB 4: AI ADVISOR ONLINE (Saran Produk & Budget) -->
+            <div id="tabContent-ai" class="space-y-5 tab-pane hidden">
+                <section class="liquid-glass rounded-3xl p-6 space-y-5">
+                    <div class="flex items-start justify-between gap-3">
+                        <div>
+                            <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                                <i data-lucide="sparkles" class="w-5 h-5 text-emerald-500"></i> Asisten Rekomendasi AI
+                            </h2>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Tanya saran barang terbaik sesuai budget & lama hari menabungmu (Membutuhkan koneksi internet).</p>
+                        </div>
+                        <span id="aiConnectionBadge" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 shrink-0">Online</span>
+                    </div>
+
+                    <!-- Warning jika Offline -->
+                    <div id="aiOfflineWarning" class="hidden p-4 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center gap-3 text-xs text-amber-700 dark:text-amber-300">
+                        <i data-lucide="wifi-off" class="w-5 h-5 shrink-0"></i>
+                        <span>Kamu sedang Offline. Fitur menabung tetap berjalan normal, namun hubungkan ke internet untuk memakai saran AI Online.</span>
+                    </div>
+
+                    <form onsubmit="handleAskAI(event)" class="space-y-3.5">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">Barang / Impian yang Ingin Dibeli</label>
+                            <input type="text" id="aiItemInput" required placeholder="Contoh: HP gaming, Laptop kuliah, Motor matic..." 
+                                   class="w-full px-4 py-3 rounded-2xl liquid-pill focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">Target Budget (Rp)</label>
+                                <input type="number" id="aiBudgetInput" required placeholder="Contoh: 3500000" 
+                                       class="w-full px-4 py-3 rounded-2xl liquid-pill focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-bold">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">Target Hari</label>
+                                <input type="number" id="aiDaysInput" required placeholder="Contoh: 60" 
+                                       class="w-full px-4 py-3 rounded-2xl liquid-pill focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-bold">
+                            </div>
+                        </div>
+
+                        <button type="submit" id="aiSubmitBtn" class="w-full py-3.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                            <i data-lucide="wand-2" class="w-4 h-4"></i> Minta Rekomendasi AI
+                        </button>
+                    </form>
+
+                    <!-- Hasil Rekomendasi AI -->
+                    <div id="aiResultContainer" class="hidden space-y-3 pt-2 border-t border-slate-200/50 dark:border-white/10">
+                        <div class="flex items-center gap-2 text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                            <i data-lucide="bot" class="w-4 h-4"></i> Rekomendasi Terbaik Untukmu:
+                        </div>
+                        <div id="aiResponseContent" class="p-4 rounded-2xl liquid-pill text-xs sm:text-sm leading-relaxed space-y-2.5 text-slate-800 dark:text-slate-200"></div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- TAB 5: MENU RIWAYAT & PENCAPAIAN -->
+            <div id="tabContent-history" class="space-y-5 tab-pane hidden">
                 <section class="liquid-glass rounded-3xl p-6">
                     <div class="flex items-center justify-between mb-4">
                         <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -303,7 +496,6 @@
                     <div id="achievementsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
                 </section>
 
-                <!-- Riwayat Transaksi -->
                 <section class="liquid-glass rounded-3xl p-6 space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -331,64 +523,92 @@
 
     </main>
 
-    <!-- Bottom Navigation Bar (Tabs) -->
-    <nav id="bottomNavBar" class="fixed bottom-0 left-0 right-0 z-30 liquid-glass border-x-0 border-b-0 rounded-t-3xl py-2 px-4 shadow-2xl">
-        <div class="max-w-md mx-auto grid grid-cols-4 gap-1 text-center">
-            <button onclick="switchTab('target')" id="navTab-target" class="py-2 rounded-2xl flex flex-col items-center justify-center text-slate-900 dark:text-white font-bold transition">
-                <i data-lucide="target" class="w-5 h-5 mb-1"></i>
-                <span class="text-[10px]">Target</span>
+    <!-- iOS 26 / Apple Music Style Floating Glass Navigation Dock (Draggable Lens) -->
+    <div id="bottomNavBar" class="floating-dock-wrapper">
+        <div id="floatingDock" class="floating-dock">
+            <div id="navLens" class="nav-lens"></div>
+            
+            <button type="button" data-index="0" class="dock-item active" onclick="selectTabByIndex(0)">
+                <i data-lucide="target" class="w-5 h-5"></i>
+                <span class="text-[9px] font-bold mt-1">Target</span>
             </button>
-            <button onclick="switchTab('transaction')" id="navTab-transaction" class="py-2 rounded-2xl flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-slate-900 transition">
-                <i data-lucide="plus-circle" class="w-5 h-5 mb-1"></i>
-                <span class="text-[10px]">Kelola (+/-)</span>
+            <button type="button" data-index="1" class="dock-item" onclick="selectTabByIndex(1)">
+                <i data-lucide="plus-circle" class="w-5 h-5"></i>
+                <span class="text-[9px] font-bold mt-1">Nabung</span>
             </button>
-            <button onclick="switchTab('analytics')" id="navTab-analytics" class="py-2 rounded-2xl flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-slate-900 transition">
-                <i data-lucide="bar-chart-2" class="w-5 h-5 mb-1"></i>
-                <span class="text-[10px]">Grafik</span>
+            <button type="button" data-index="2" class="dock-item" onclick="selectTabByIndex(2)">
+                <i data-lucide="bar-chart-2" class="w-5 h-5"></i>
+                <span class="text-[9px] font-bold mt-1">Grafik</span>
             </button>
-            <button onclick="switchTab('history')" id="navTab-history" class="py-2 rounded-2xl flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-slate-900 transition">
-                <i data-lucide="history" class="w-5 h-5 mb-1"></i>
-                <span class="text-[10px]">Riwayat</span>
+            <button type="button" data-index="3" class="dock-item" onclick="selectTabByIndex(3)">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+                <span class="text-[9px] font-bold mt-1">Saran AI</span>
+            </button>
+            <button type="button" data-index="4" class="dock-item" onclick="selectTabByIndex(4)">
+                <i data-lucide="history" class="w-5 h-5"></i>
+                <span class="text-[9px] font-bold mt-1">Riwayat</span>
             </button>
         </div>
-    </nav>
+    </div>
 
     <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-20 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+    <div id="toast" class="fixed bottom-24 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
         <div class="liquid-glass text-slate-900 dark:text-white px-4 py-3 rounded-2xl flex items-center gap-2.5 text-sm font-medium">
             <i id="toastIcon" data-lucide="check-circle" class="w-5 h-5 text-emerald-500"></i>
             <span id="toastMessage">Berhasil disimpan!</span>
         </div>
     </div>
 
-    <!-- MODAL 1: Tambah Target Baru -->
-    <div id="addTargetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/40 backdrop-blur-md p-4 overflow-y-auto">
+    <!-- MODAL 1: Tambah Target Baru (Dengan Pilihan Rencana Hari / Nominal Harian) -->
+    <div id="addTargetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 backdrop-blur-md p-4 overflow-y-auto">
         <div class="liquid-glass w-full max-w-md rounded-3xl p-6 my-auto">
-            <div class="flex items-center justify-between mb-5">
+            <div class="flex items-center justify-between mb-4">
                 <h3 class="text-lg font-bold text-slate-900 dark:text-white">Buat Target Impian Baru</h3>
                 <button onclick="closeAddTargetModal()" class="p-2 rounded-xl text-slate-400 hover:bg-black/5 transition"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
-            <form id="addTargetForm" onsubmit="handleAddTargetSubmit(event)" class="space-y-4">
+            <form id="addTargetForm" onsubmit="handleAddTargetSubmit(event)" class="space-y-3.5">
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">Nama Target Impian</label>
-                    <input type="text" id="newTargetName" required placeholder="Contoh: Beli Motor Baru / Liburan" 
-                           class="w-full px-4 py-3 rounded-2xl liquid-pill focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-medium">
+                    <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Nama Target Impian</label>
+                    <input type="text" id="newTargetName" required placeholder="Contoh: Beli HP Baru / Motor" 
+                           class="w-full px-4 py-2.5 rounded-2xl liquid-pill focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-medium">
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">Nominal Target (Rp)</label>
-                    <input type="number" id="newTargetAmount" required min="1000" placeholder="Contoh: 15000000" 
-                           class="w-full px-4 py-3 rounded-2xl liquid-pill focus:outline-none focus:ring-2 focus:ring-emerald-500 text-base font-bold">
+                    <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Harga / Nominal Target (Rp)</label>
+                    <input type="number" id="newTargetAmount" required min="1000" placeholder="Contoh: 3000000" oninput="syncNewTargetPlan('amount')"
+                           class="w-full px-4 py-2.5 rounded-2xl liquid-pill focus:outline-none focus:ring-2 focus:ring-emerald-500 text-base font-bold">
                 </div>
+
+                <!-- Pilihan Rencana: Target Hari atau Nabung Per Hari -->
+                <div class="p-3.5 rounded-2xl liquid-pill space-y-3">
+                    <p class="text-[11px] font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+                        <i data-lucide="calendar-clock" class="w-3.5 h-3.5 text-emerald-500"></i> Rencana Menabung (Isi salah satu)
+                    </p>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-[10px] text-slate-500 mb-1">Target Selesai (Hari)</label>
+                            <input type="number" id="newTargetDays" min="1" placeholder="Contoh: 60" oninput="syncNewTargetPlan('days')"
+                                   class="w-full px-3 py-2 rounded-xl liquid-pill text-xs font-bold focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] text-slate-500 mb-1">Nabung / Hari (Rp)</label>
+                            <input type="number" id="newTargetDaily" min="1" placeholder="Contoh: 50000" oninput="syncNewTargetPlan('daily')"
+                                   class="w-full px-3 py-2 rounded-xl liquid-pill text-xs font-bold focus:outline-none">
+                        </div>
+                    </div>
+                    <p id="newTargetPlanPreview" class="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">Otomatis menghitung estimasi waktu selesai.</p>
+                </div>
+
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">Foto Target (Opsional)</label>
-                    <label class="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl border border-dashed border-slate-400 liquid-pill text-xs font-semibold cursor-pointer hover:bg-white/80 transition">
-                        <i data-lucide="image-plus" class="w-4 h-4"></i> Pilih Foto dari Perangkat
+                    <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Foto Target (Opsional)</label>
+                    <label class="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl border border-dashed border-slate-400 liquid-pill text-xs font-semibold cursor-pointer hover:bg-white/80 dark:hover:bg-white/10 transition">
+                        <i data-lucide="image-plus" class="w-4 h-4"></i> Pilih Foto dari Galeri
                         <input type="file" accept="image/*" onchange="handleNewTargetImage(event)" class="hidden">
                     </label>
                     <p id="newTargetFileName" class="text-[11px] text-slate-500 mt-1 text-center"></p>
                 </div>
+
                 <div class="pt-2 flex gap-3">
-                    <button type="button" onclick="closeAddTargetModal()" class="flex-1 py-3 rounded-2xl liquid-pill text-slate-700 font-semibold text-sm">Batal</button>
+                    <button type="button" onclick="closeAddTargetModal()" class="flex-1 py-3 rounded-2xl liquid-pill text-slate-700 dark:text-slate-200 font-semibold text-sm">Batal</button>
                     <button type="submit" class="flex-1 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-semibold text-sm shadow-sm">Buat Target</button>
                 </div>
             </form>
@@ -396,30 +616,40 @@
     </div>
 
     <!-- MODAL 2: Edit Target -->
-    <div id="editTargetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/40 backdrop-blur-md p-4 overflow-y-auto">
+    <div id="editTargetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 backdrop-blur-md p-4 overflow-y-auto">
         <div class="liquid-glass w-full max-w-md rounded-3xl p-6 my-auto">
-            <div class="flex items-center justify-between mb-5">
+            <div class="flex items-center justify-between mb-4">
                 <h3 class="text-lg font-bold text-slate-900 dark:text-white">Edit Target Tabungan</h3>
                 <button onclick="closeEditModal()" class="p-2 rounded-xl text-slate-400 hover:bg-black/5 transition"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
-            <form id="editTargetForm" onsubmit="handleEditTargetSubmit(event)" class="space-y-4">
+            <form id="editTargetForm" onsubmit="handleEditTargetSubmit(event)" class="space-y-3.5">
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">Nama Target</label>
-                    <input type="text" id="editName" required class="w-full px-4 py-3 rounded-2xl liquid-pill focus:outline-none text-sm font-medium">
+                    <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Nama Target</label>
+                    <input type="text" id="editName" required class="w-full px-4 py-2.5 rounded-2xl liquid-pill focus:outline-none text-sm font-medium">
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">Nominal Target (Rp)</label>
-                    <input type="number" id="editAmount" required min="1000" class="w-full px-4 py-3 rounded-2xl liquid-pill focus:outline-none text-base font-bold">
+                    <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Nominal Target (Rp)</label>
+                    <input type="number" id="editAmount" required min="1000" oninput="syncEditTargetPlan('amount')" class="w-full px-4 py-2.5 rounded-2xl liquid-pill focus:outline-none text-base font-bold">
+                </div>
+                <div class="grid grid-cols-2 gap-2.5 p-3 rounded-2xl liquid-pill">
+                    <div>
+                        <label class="block text-[10px] text-slate-500 mb-1">Target Hari</label>
+                        <input type="number" id="editDays" min="1" oninput="syncEditTargetPlan('days')" class="w-full px-3 py-2 rounded-xl liquid-pill text-xs font-bold focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-[10px] text-slate-500 mb-1">Nabung / Hari (Rp)</label>
+                        <input type="number" id="editDaily" min="1" oninput="syncEditTargetPlan('daily')" class="w-full px-3 py-2 rounded-xl liquid-pill text-xs font-bold focus:outline-none">
+                    </div>
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">Ganti Foto</label>
+                    <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Ganti Foto</label>
                     <label class="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl border border-dashed border-slate-400 liquid-pill text-xs font-semibold cursor-pointer">
                         <i data-lucide="image-plus" class="w-4 h-4"></i> Pilih Foto Baru
                         <input type="file" accept="image/*" onchange="handleEditImageUpload(event)" class="hidden">
                     </label>
                 </div>
                 <div class="pt-2 flex gap-3">
-                    <button type="button" onclick="closeEditModal()" class="flex-1 py-3 rounded-2xl liquid-pill text-slate-700 font-semibold text-sm">Batal</button>
+                    <button type="button" onclick="closeEditModal()" class="flex-1 py-3 rounded-2xl liquid-pill text-slate-700 dark:text-slate-200 font-semibold text-sm">Batal</button>
                     <button type="submit" class="flex-1 py-3 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-semibold text-sm shadow-sm">Simpan</button>
                 </div>
             </form>
@@ -427,7 +657,7 @@
     </div>
 
     <!-- MODAL 3: Konfirmasi Hapus Target -->
-    <div id="deleteTargetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/40 backdrop-blur-md p-4">
+    <div id="deleteTargetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 backdrop-blur-md p-4">
         <div class="liquid-glass w-full max-w-sm rounded-3xl p-6 text-center">
             <div class="w-14 h-14 rounded-full liquid-pill text-rose-600 mx-auto flex items-center justify-center mb-4">
                 <i data-lucide="trash-2" class="w-7 h-7"></i>
@@ -435,14 +665,14 @@
             <h3 class="text-lg font-bold text-slate-900 dark:text-white">Hapus Target Ini?</h3>
             <p class="text-xs text-slate-500 mt-2">Target dan seluruh riwayat transaksi di dalamnya akan dihapus permanen.</p>
             <div class="mt-6 flex gap-3">
-                <button onclick="closeDeleteTargetModal()" class="flex-1 py-2.5 rounded-xl liquid-pill text-slate-700 font-semibold text-xs">Batal</button>
+                <button onclick="closeDeleteTargetModal()" class="flex-1 py-2.5 rounded-xl liquid-pill text-slate-700 dark:text-slate-200 font-semibold text-xs">Batal</button>
                 <button onclick="confirmDeleteTarget()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs">Ya, Hapus</button>
             </div>
         </div>
     </div>
 
     <!-- MODAL 4: Backup & Restore -->
-    <div id="backupModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/40 backdrop-blur-md p-4">
+    <div id="backupModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 backdrop-blur-md p-4">
         <div class="liquid-glass w-full max-w-md rounded-3xl p-6 space-y-4">
             <div class="flex items-center justify-between">
                 <h3 class="text-lg font-bold text-slate-900 dark:text-white">Cadangkan & Pulihkan</h3>
@@ -463,11 +693,17 @@
     <script>
         const DEFAULT_DATA = {
             activeTargetId: null,
+            streak: {
+                count: 0,
+                lastSaveDate: null,
+                penaltyActive: false
+            },
             targets: []
         };
 
         let appState = loadData();
-        let currentTab = 'target';
+        let currentTabIndex = 0;
+        const TAB_KEYS = ['target', 'transaction', 'analytics', 'ai', 'history'];
         let currentFilter = 'all';
         let tempNewTargetImage = '';
         let tempEditImage = '';
@@ -475,8 +711,12 @@
 
         function loadData() {
             try {
-                const saved = localStorage.getItem('celengan_impian_clean_v3');
-                if (saved) return JSON.parse(saved);
+                const saved = localStorage.getItem('celengan_impian_v4');
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (!parsed.streak) parsed.streak = { count: 0, lastSaveDate: null, penaltyActive: false };
+                    return parsed;
+                }
                 return JSON.parse(JSON.stringify(DEFAULT_DATA));
             } catch (e) {
                 return JSON.parse(JSON.stringify(DEFAULT_DATA));
@@ -485,14 +725,204 @@
 
         function saveData() {
             try {
-                localStorage.setItem('celengan_impian_clean_v3', JSON.stringify(appState));
+                localStorage.setItem('celengan_impian_v4', JSON.stringify(appState));
             } catch (e) {
                 showToast("Penyimpanan penuh!", "error");
             }
         }
 
+        function getTodayStr() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function getYesterdayStr() {
+            const d = new Date();
+            d.setDate(d.getDate() - 1);
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        // Cek status streak harian ala Duolingo / TikTok
+        function evaluateStreakStatus() {
+            const today = getTodayStr();
+            const yesterday = getYesterdayStr();
+            const last = appState.streak.lastSaveDate;
+
+            if (!last) {
+                appState.streak.count = 0;
+                appState.streak.penaltyActive = false;
+                return;
+            }
+
+            if (last === today || last === yesterday) {
+                // Streak aman
+                appState.streak.penaltyActive = false;
+            } else {
+                // Terlewat >= 1 hari -> Streak mati & denda 2x lipat aktif!
+                if (appState.streak.count > 0) {
+                    appState.streak.penaltyActive = true;
+                }
+            }
+        }
+
+        function updateStreakOnSave(amountSaved) {
+            const today = getTodayStr();
+            const yesterday = getYesterdayStr();
+            const last = appState.streak.lastSaveDate;
+            const activeTarget = getActiveTarget();
+            const plannedDaily = activeTarget && activeTarget.dailyPlan ? Number(activeTarget.dailyPlan) : 10000;
+
+            if (last === today) {
+                // Sudah nabung hari ini
+                return;
+            }
+
+            if (appState.streak.penaltyActive) {
+                const required2x = plannedDaily * 2;
+                if (amountSaved >= required2x) {
+                    appState.streak.count += 1;
+                    appState.streak.lastSaveDate = today;
+                    appState.streak.penaltyActive = false;
+                    showToast(`Streak dipulihkan! 🔥 (${appState.streak.count} Hari)`);
+                } else {
+                    // Reset ke 1 jika tidak membayar denda 2x lipat
+                    appState.streak.count = 1;
+                    appState.streak.lastSaveDate = today;
+                    appState.streak.penaltyActive = false;
+                    showToast(`Setoran kurang dari 2x lipat (${formatRupiah(required2x)}), streak mulai dari 1 hari!`);
+                }
+            } else if (last === yesterday || !last) {
+                appState.streak.count += 1;
+                appState.streak.lastSaveDate = today;
+            } else {
+                appState.streak.count = 1;
+                appState.streak.lastSaveDate = today;
+            }
+        }
+
         function getActiveTarget() {
             return appState.targets.find(t => t.id === appState.activeTargetId) || appState.targets[0] || null;
+        }
+
+        // Draggable Floating Glass Lens Logic (Apple Music / iOS 26 Style)
+        function initDraggableDock() {
+            const dock = document.getElementById('floatingDock');
+            const lens = document.getElementById('navLens');
+            const items = dock.querySelectorAll('.dock-item');
+            let isDragging = false;
+
+            function moveLensToIndex(index, animate = true) {
+                if (!animate) lens.style.transition = 'none';
+                else lens.style.transition = 'transform 0.35s cubic-bezier(0.22, 1.25, 0.36, 1), scale 0.25s ease';
+                lens.style.transform = `translateX(${index * 100}%)`;
+            }
+
+            function handlePointerMove(clientX) {
+                const rect = dock.getBoundingClientRect();
+                const padding = 4;
+                const innerWidth = rect.width - padding * 2;
+                const itemWidth = innerWidth / 5;
+                let relX = clientX - rect.left - padding - (itemWidth / 2);
+                relX = Math.max(0, Math.min(relX, innerWidth - itemWidth));
+
+                lens.style.transition = 'none';
+                lens.style.transform = `translateX(${relX}px)`;
+
+                const hoveredIndex = Math.round(relX / itemWidth);
+                items.forEach((btn, idx) => {
+                    if (idx === hoveredIndex) btn.classList.add('active');
+                    else btn.classList.remove('active');
+                });
+                return hoveredIndex;
+            }
+
+            dock.addEventListener('pointerdown', (e) => {
+                isDragging = true;
+                lens.classList.add('dragging');
+                dock.setPointerCapture(e.pointerId);
+                handlePointerMove(e.clientX);
+            });
+
+            dock.addEventListener('pointermove', (e) => {
+                if (!isDragging) return;
+                handlePointerMove(e.clientX);
+            });
+
+            dock.addEventListener('pointerup', (e) => {
+                if (!isDragging) return;
+                isDragging = false;
+                lens.classList.remove('dragging');
+                const targetIdx = handlePointerMove(e.clientX);
+                selectTabByIndex(targetIdx);
+            });
+
+            dock.addEventListener('pointercancel', () => {
+                isDragging = false;
+                lens.classList.remove('dragging');
+                moveLensToIndex(currentTabIndex, true);
+            });
+        }
+
+        function selectTabByIndex(index) {
+            index = Math.max(0, Math.min(index, TAB_KEYS.length - 1));
+            currentTabIndex = index;
+            const tabName = TAB_KEYS[index];
+
+            const lens = document.getElementById('navLens');
+            lens.style.transition = 'transform 0.35s cubic-bezier(0.22, 1.25, 0.36, 1), scale 0.25s ease';
+            lens.style.transform = `translateX(${index * 100}%)`;
+
+            const items = document.querySelectorAll('.dock-item');
+            items.forEach((btn, idx) => {
+                if (idx === index) btn.classList.add('active');
+                else btn.classList.remove('active');
+            });
+
+            TAB_KEYS.forEach(p => {
+                const el = document.getElementById(`tabContent-${p}`);
+                if (p === tabName) el.classList.remove('hidden');
+                else el.classList.add('hidden');
+            });
+
+            if (tabName === 'analytics') {
+                setTimeout(renderGrowthChart, 60);
+            }
+            if (tabName === 'ai') {
+                checkOnlineStatus();
+                const t = getActiveTarget();
+                if (t && !document.getElementById('aiItemInput').value) {
+                    document.getElementById('aiItemInput').value = t.name;
+                    document.getElementById('aiBudgetInput').value = t.amount;
+                    document.getElementById('aiDaysInput').value = t.daysPlan || 60;
+                }
+            }
+            lucide.createIcons();
+        }
+
+        function checkOnlineStatus() {
+            const isOnline = navigator.onLine;
+            const dot = document.getElementById('onlineStatusDot');
+            const text = document.getElementById('onlineStatusText');
+            const aiWarn = document.getElementById('aiOfflineWarning');
+            const aiBadge = document.getElementById('aiConnectionBadge');
+
+            if (isOnline) {
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+                text.textContent = 'Online • Personal Vault';
+                if (aiWarn) aiWarn.classList.add('hidden');
+                if (aiBadge) {
+                    aiBadge.textContent = 'Online';
+                    aiBadge.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 shrink-0';
+                }
+            } else {
+                dot.className = 'w-2 h-2 rounded-full bg-amber-500';
+                text.textContent = 'Offline Mode • Data Aman Lokal';
+                if (aiWarn) aiWarn.classList.remove('hidden');
+                if (aiBadge) {
+                    aiBadge.textContent = 'Offline';
+                    aiBadge.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-600 dark:text-amber-400 shrink-0';
+                }
+            }
         }
 
         function playSoundEffect(type) {
@@ -508,10 +938,6 @@
                 } else if (type === 'withdraw') {
                     synth.triggerAttackRelease("E4", "16n", now);
                     synth.triggerAttackRelease("C4", "16n", now + 0.08);
-                } else if (type === 'win') {
-                    synth.triggerAttackRelease("C5", "16n", now);
-                    synth.triggerAttackRelease("E5", "16n", now + 0.1);
-                    synth.triggerAttackRelease("G5", "16n", now + 0.2);
                 }
             } catch (e) {}
         }
@@ -524,26 +950,6 @@
             showToast(soundEnabled ? "Suara aktif" : "Suara dimatikan");
         }
 
-        function switchTab(tabName) {
-            currentTab = tabName;
-            const panes = ['target', 'transaction', 'analytics', 'history'];
-            panes.forEach(p => {
-                const el = document.getElementById(`tabContent-${p}`);
-                const nav = document.getElementById(`navTab-${p}`);
-                if (p === tabName) {
-                    el.classList.remove('hidden');
-                    nav.className = 'py-2 rounded-2xl flex flex-col items-center justify-center text-slate-900 dark:text-white font-bold transition';
-                } else {
-                    el.classList.add('hidden');
-                    nav.className = 'py-2 rounded-2xl flex flex-col items-center justify-center text-slate-500 dark:text-slate-400 hover:text-slate-900 transition';
-                }
-            });
-            if (tabName === 'analytics') {
-                setTimeout(renderGrowthChart, 50);
-            }
-            lucide.createIcons();
-        }
-
         function formatRupiah(num) {
             return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(num);
         }
@@ -552,38 +958,57 @@
             return new Date(dateStr).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
         }
 
+        // Perhitungan Akurat: Estimasi berdasarkan Rencana Harian & Rata-rata murni dari nominal setoran
         function calculateStats(targetObj) {
-            if (!targetObj) return { currentBalance: 0, remainingAmount: 0, displayPercentage: '0', rawPercentage: 0, estimationDays: '-', dailyAverage: 0 };
+            if (!targetObj) return { currentBalance: 0, remainingAmount: 0, displayPercentage: '0', rawPercentage: 0, estimationText: '-', planSubText: '', avgPerDeposit: 0, depositCount: 0 };
             let inc = 0, exp = 0;
+            const incomes = targetObj.transactions.filter(t => t.type === 'income');
             targetObj.transactions.forEach(t => {
                 if (t.type === 'income') inc += Number(t.amount);
                 else exp += Number(t.amount);
             });
+
             const currentBalance = Math.max(0, inc - exp);
             const targetAmount = Number(targetObj.amount) || 1;
             const remainingAmount = Math.max(0, targetAmount - currentBalance);
             const rawPercentage = (currentBalance / targetAmount) * 100;
             const displayPercentage = Math.min(100, rawPercentage).toFixed(1);
 
-            let estimationDays = "Belum ada data";
-            let dailyAverage = 0;
-            const incomes = targetObj.transactions.filter(t => t.type === 'income');
+            // Rata-rata murni dari nominal setiap kali setor (tidak terdistorsi total saldo)
+            const avgPerDeposit = incomes.length > 0 ? Math.round(inc / incomes.length) : 0;
+
+            // Estimasi selesai berdasarkan Rencana Nabung Harian (dailyPlan)
+            let estimationText = "Atur rencana harian";
+            let planSubText = "";
+            const dailyPlan = Number(targetObj.dailyPlan) || 0;
+
             if (currentBalance >= targetAmount) {
-                estimationDays = "Tercapai! 🎉";
-            } else if (incomes.length > 0 && currentBalance > 0) {
-                const dates = targetObj.transactions.map(t => new Date(t.date).getTime());
-                const earliest = Math.min(...dates);
-                const days = Math.max(1, Math.ceil((Date.now() - earliest) / (1000 * 60 * 60 * 24)));
-                dailyAverage = currentBalance / days;
-                const daysLeft = Math.ceil(remainingAmount / dailyAverage);
-                if (daysLeft < 365) estimationDays = `${daysLeft} Hari lagi`;
-                else estimationDays = `${Math.floor(daysLeft/365)} Tahun lagi`;
+                estimationText = "Tercapai! 🎉";
+                planSubText = "Target lunas";
+            } else if (dailyPlan > 0) {
+                const daysLeft = Math.ceil(remainingAmount / dailyPlan);
+                estimationText = `${daysLeft} Hari lagi`;
+                planSubText = `Target ${formatRupiah(dailyPlan)}/hari`;
+            } else if (avgPerDeposit > 0) {
+                const estDeposits = Math.ceil(remainingAmount / avgPerDeposit);
+                estimationText = `±${estDeposits}x setoran lagi`;
+                planSubText = "Berdasarkan rata-rata setor";
             }
 
-            return { currentBalance, remainingAmount, displayPercentage, rawPercentage, estimationDays, dailyAverage };
+            return {
+                currentBalance,
+                remainingAmount,
+                displayPercentage,
+                rawPercentage,
+                estimationText,
+                planSubText,
+                avgPerDeposit,
+                depositCount: incomes.length
+            };
         }
 
         function renderUI() {
+            evaluateStreakStatus();
             const noTargetEl = document.getElementById('noTargetState');
             const activeContentEl = document.getElementById('activeAppContent');
             const navBar = document.getElementById('bottomNavBar');
@@ -607,6 +1032,35 @@
             const targetObj = getActiveTarget();
             const stats = calculateStats(targetObj);
 
+            // Render Streak Card
+            const streakCount = appState.streak.count || 0;
+            const isPenalty = appState.streak.penaltyActive;
+            const todaySaved = appState.streak.lastSaveDate === getTodayStr();
+            const plannedDaily = Number(targetObj.dailyPlan) || 10000;
+
+            document.getElementById('streakTitle').textContent = `${streakCount} Hari Berturut-turut`;
+            const streakIconEl = document.getElementById('streakIconContainer');
+            const penaltyBadge = document.getElementById('streakMultiplierBadge');
+            const penaltyBanner = document.getElementById('streakPenaltyBanner');
+
+            if (isPenalty) {
+                streakIconEl.className = 'w-12 h-12 rounded-2xl bg-rose-500/20 border border-rose-500/40 flex items-center justify-center shrink-0 text-rose-500';
+                penaltyBadge.classList.remove('hidden');
+                penaltyBanner.classList.remove('hidden');
+                document.getElementById('penaltyRequiredAmount').textContent = formatRupiah(plannedDaily * 2);
+                document.getElementById('streakSubtitle').textContent = `Streak mati! Nabung 2x lipat (${formatRupiah(plannedDaily * 2)}) hari ini untuk memulihkan!`;
+            } else if (todaySaved) {
+                streakIconEl.className = 'w-12 h-12 rounded-2xl bg-orange-500/20 border border-orange-500/40 flex items-center justify-center shrink-0 text-orange-500';
+                penaltyBadge.classList.add('hidden');
+                penaltyBanner.classList.add('hidden');
+                document.getElementById('streakSubtitle').textContent = `Mantap! Streak hari ini sudah menyala 🔥`;
+            } else {
+                streakIconEl.className = 'w-12 h-12 rounded-2xl liquid-pill flex items-center justify-center shrink-0 text-slate-400';
+                penaltyBadge.classList.add('hidden');
+                penaltyBanner.classList.add('hidden');
+                document.getElementById('streakSubtitle').textContent = `Nabung hari ini agar streak tetap menyala!`;
+            }
+
             // Render Target Tabs Header
             const tabsContainer = document.getElementById('targetTabsContainer');
             tabsContainer.innerHTML = '';
@@ -629,23 +1083,151 @@
             document.getElementById('displayRemainingAmount').textContent = formatRupiah(stats.remainingAmount);
             document.getElementById('displayPercentageBadge').textContent = `${stats.displayPercentage}%`;
             document.getElementById('progressBar').style.width = `${Math.min(100, stats.rawPercentage)}%`;
-            document.getElementById('displayEstimationDays').textContent = stats.estimationDays;
-            document.getElementById('displayDailyAverage').textContent = `${formatRupiah(Math.round(stats.dailyAverage))} /hr`;
+            
+            document.getElementById('displayEstimationDays').textContent = stats.estimationText;
+            document.getElementById('displayPlanSub').textContent = stats.planSubText;
+            document.getElementById('displayDailyAverage').textContent = stats.avgPerDeposit > 0 ? `${formatRupiah(stats.avgPerDeposit)} / setor` : 'Rp 0';
+            document.getElementById('displayFreqSub').textContent = stats.depositCount > 0 ? `Total ${stats.depositCount}x menabung` : 'Belum ada setoran';
 
             const statusTercapai = document.getElementById('statusTercapai');
-            if (stats.currentBalance >= targetObj.amount) {
-                statusTercapai.classList.remove('hidden');
-            } else {
-                statusTercapai.classList.add('hidden');
-            }
+            if (stats.currentBalance >= targetObj.amount) statusTercapai.classList.remove('hidden');
+            else statusTercapai.classList.add('hidden');
 
-            document.getElementById('standaloneDate').value = new Date().toISOString().split('T')[0];
+            document.getElementById('standaloneDate').value = getTodayStr();
 
-            updateSimulation(document.getElementById('simDaysSlider').value);
+            // Sync Calculator defaults
+            const defaultDays = targetObj.daysPlan || 90;
+            document.getElementById('calcInputDays').value = defaultDays;
+            calculateFromDays(defaultDays);
+
             renderGrowthChart();
             renderTransactions();
             renderAchievements();
             lucide.createIcons();
+        }
+
+        // Kalkulator Target Manual (Input Hari <-> Input Nominal Harian)
+        function calculateFromDays(daysVal) {
+            const days = Math.max(1, Number(daysVal) || 1);
+            const targetObj = getActiveTarget();
+            const stats = calculateStats(targetObj);
+            const remaining = stats.remainingAmount > 0 ? stats.remainingAmount : (targetObj ? targetObj.amount : 0);
+
+            const daily = Math.ceil(remaining / days);
+            document.getElementById('calcInputDaily').value = daily;
+            updateCalcCards(daily);
+        }
+
+        function calculateFromDaily(dailyVal) {
+            const daily = Math.max(1, Number(dailyVal) || 1);
+            const targetObj = getActiveTarget();
+            const stats = calculateStats(targetObj);
+            const remaining = stats.remainingAmount > 0 ? stats.remainingAmount : (targetObj ? targetObj.amount : 0);
+
+            const days = Math.ceil(remaining / daily);
+            document.getElementById('calcInputDays').value = days;
+            updateCalcCards(daily);
+        }
+
+        function updateCalcCards(daily) {
+            document.getElementById('simDailyResult').textContent = formatRupiah(daily);
+            document.getElementById('simWeeklyResult').textContent = formatRupiah(daily * 7);
+            document.getElementById('simMonthlyResult').textContent = formatRupiah(daily * 30);
+        }
+
+        // Sync Plan pada Modal Tambah Target
+        function syncNewTargetPlan(source) {
+            const amount = Number(document.getElementById('newTargetAmount').value) || 0;
+            const daysEl = document.getElementById('newTargetDays');
+            const dailyEl = document.getElementById('newTargetDaily');
+            const preview = document.getElementById('newTargetPlanPreview');
+
+            if (amount <= 0) return;
+
+            if (source === 'days' && Number(daysEl.value) > 0) {
+                const daily = Math.ceil(amount / Number(daysEl.value));
+                dailyEl.value = daily;
+                preview.textContent = `Nabung ${formatRupiah(daily)}/hari selama ${daysEl.value} hari.`;
+            } else if (source === 'daily' && Number(dailyEl.value) > 0) {
+                const days = Math.ceil(amount / Number(dailyEl.value));
+                daysEl.value = days;
+                preview.textContent = `Target selesai dalam ${days} hari (${formatRupiah(dailyEl.value)}/hari).`;
+            } else if (source === 'amount') {
+                if (Number(daysEl.value) > 0) {
+                    const daily = Math.ceil(amount / Number(daysEl.value));
+                    dailyEl.value = daily;
+                    preview.textContent = `Nabung ${formatRupiah(daily)}/hari selama ${daysEl.value} hari.`;
+                } else if (Number(dailyEl.value) > 0) {
+                    const days = Math.ceil(amount / Number(dailyEl.value));
+                    daysEl.value = days;
+                    preview.textContent = `Target selesai dalam ${days} hari.`;
+                }
+            }
+        }
+
+        function syncEditTargetPlan(source) {
+            const amount = Number(document.getElementById('editAmount').value) || 0;
+            const daysEl = document.getElementById('editDays');
+            const dailyEl = document.getElementById('editDaily');
+            if (amount <= 0) return;
+
+            if (source === 'days' && Number(daysEl.value) > 0) {
+                dailyEl.value = Math.ceil(amount / Number(daysEl.value));
+            } else if (source === 'daily' && Number(dailyEl.value) > 0) {
+                daysEl.value = Math.ceil(amount / Number(dailyEl.value));
+            } else if (source === 'amount' && Number(daysEl.value) > 0) {
+                dailyEl.value = Math.ceil(amount / Number(daysEl.value));
+            }
+        }
+
+        // Fitur Rekomendasi AI Online
+        async function handleAskAI(e) {
+            e.preventDefault();
+            if (!navigator.onLine) {
+                showToast("Kamu sedang offline! Nyalakan internet untuk memakai AI.", "error");
+                return;
+            }
+
+            const item = document.getElementById('aiItemInput').value.trim();
+            const budget = Number(document.getElementById('aiBudgetInput').value);
+            const days = Number(document.getElementById('aiDaysInput').value);
+            const dailyNeed = Math.ceil(budget / Math.max(1, days));
+
+            const btn = document.getElementById('aiSubmitBtn');
+            const resBox = document.getElementById('aiResultContainer');
+            const resContent = document.getElementById('aiResponseContent');
+
+            btn.disabled = true;
+            btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Menganalisis Rekomendasi...`;
+            lucide.createIcons();
+
+            const prompt = `Saya ingin menabung untuk membeli "${item}" dengan total budget Rp ${budget.toLocaleString('id-ID')} dalam waktu ${days} hari (sekitar Rp ${dailyNeed.toLocaleString('id-ID')} per hari). Berikan 3 rekomendasi merek/tipe produk "${item}" terbaik dan paling worth-it di Indonesia saat ini sesuai harga budget tersebut, beserta alasan singkat dan tips menabungnya. Jawab singkat, padat, rapi dalam Bahasa Indonesia tanpa markdown rumit.`;
+
+            try {
+                // Menggunakan endpoint AI publik bebas API key (Pollinations Text API)
+                const response = await fetch(`https://text.pollinations.ai/${encodeURIComponent(prompt)}`);
+                if (!response.ok) throw new Error("Gagal terhubung ke AI");
+                const text = await response.text();
+
+                resBox.classList.remove('hidden');
+                resContent.innerHTML = text
+                    .split('\n')
+                    .filter(line => line.trim() !== '')
+                    .map(line => `<p>${escapeHtml(line).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}</p>`)
+                    .join('');
+            } catch (err) {
+                resBox.classList.remove('hidden');
+                resContent.innerHTML = `
+                    <p><strong>Analisis Budgetmu (${formatRupiah(budget)} dalam ${days} hari):</strong></p>
+                    <p>• Setoran harian yang dibutuhkan: <strong>${formatRupiah(dailyNeed)} / hari</strong>.</p>
+                    <p>• Dengan budget <strong>${formatRupiah(budget)}</strong> untuk <strong>${escapeHtml(item)}</strong>, fokuslah mencari seri terbaru kelas menengah/value-for-money yang memiliki garansi resmi dan ulasan terbaik di marketplace.</p>
+                    <p class="text-xs text-amber-500 mt-1">*Server AI sedang sibuk, coba tekan tombol lagi beberapa detik kemudian.</p>
+                `;
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i data-lucide="wand-2" class="w-4 h-4"></i> Minta Rekomendasi AI`;
+                lucide.createIcons();
+            }
         }
 
         function switchTransType(type) {
@@ -692,30 +1274,38 @@
             }
 
             targetObj.transactions.push({ id: Date.now(), type, amount, note, date });
+            if (type === 'income') {
+                updateStreakOnSave(amount);
+            }
             saveData();
             playSoundEffect(type === 'income' ? 'coin' : 'withdraw');
             
             document.getElementById('standaloneAmount').value = '';
             document.getElementById('standaloneNote').value = '';
             renderUI();
-            switchTab('target');
+            selectTabByIndex(0);
             showToast(type === 'income' ? "Berhasil menabung!" : "Penarikan dicatat!");
         }
 
+        // Grafik Pertumbuhan Responsif (Tidak Pernah Melebihi Kotak)
         function renderGrowthChart() {
             const canvas = document.getElementById('growthChart');
             if (!canvas) return;
-            const ctx = canvas.getContext('2d');
-            const rect = canvas.parentElement.getBoundingClientRect();
-            if (rect.width === 0) return;
+            const parent = canvas.parentElement;
+            const rect = parent.getBoundingClientRect();
+            if (rect.width <= 0) return;
 
             const dpr = window.devicePixelRatio || 1;
-            canvas.width = rect.width * dpr;
-            canvas.height = rect.height * dpr;
-            ctx.scale(dpr, dpr);
+            const w = Math.floor(rect.width - 16); // Kurangi padding kotak
+            const h = Math.floor(rect.height - 16);
 
-            const w = rect.width;
-            const h = rect.height;
+            canvas.width = w * dpr;
+            canvas.height = h * dpr;
+            canvas.style.width = w + 'px';
+            canvas.style.height = h + 'px';
+
+            const ctx = canvas.getContext('2d');
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             ctx.clearRect(0, 0, w, h);
 
             const targetObj = getActiveTarget();
@@ -723,7 +1313,8 @@
                 ctx.fillStyle = '#94a3b8';
                 ctx.font = '12px Inter, sans-serif';
                 ctx.textAlign = 'center';
-                ctx.fillText('Belum ada riwayat transaksi grafik', w / 2, h / 2);
+                ctx.textBaseline = 'middle';
+                ctx.fillText('Belum ada data grafik', w / 2, h / 2);
                 return;
             }
 
@@ -736,18 +1327,18 @@
             points.unshift(0);
 
             const maxVal = Math.max(...points, 1);
-            const padX = 10;
-            const padY = 20;
-            const chartW = w - padX * 2;
-            const chartH = h - padY * 2;
+            const padX = 12;
+            const padY = 16;
+            const chartW = Math.max(10, w - padX * 2);
+            const chartH = Math.max(10, h - padY * 2);
 
             const coords = points.map((val, i) => ({
                 x: padX + (i / (points.length - 1 || 1)) * chartW,
                 y: padY + chartH - (val / maxVal) * chartH
             }));
 
-            const grad = ctx.createLinearGradient(0, padY, 0, h);
-            grad.addColorStop(0, 'rgba(16, 185, 129, 0.25)');
+            const grad = ctx.createLinearGradient(0, padY, 0, h - padY);
+            grad.addColorStop(0, 'rgba(16, 185, 129, 0.3)');
             grad.addColorStop(1, 'rgba(16, 185, 129, 0.0)');
 
             ctx.beginPath();
@@ -767,32 +1358,13 @@
 
             coords.forEach(c => {
                 ctx.beginPath();
-                ctx.arc(c.x, c.y, 4, 0, Math.PI * 2);
+                ctx.arc(c.x, c.y, 3.5, 0, Math.PI * 2);
                 ctx.fillStyle = '#10b981';
                 ctx.fill();
                 ctx.strokeStyle = '#ffffff';
                 ctx.lineWidth = 1.5;
                 ctx.stroke();
             });
-        }
-
-        function updateSimulation(days) {
-            days = Number(days);
-            document.getElementById('simDaysLabel').textContent = `${days} Hari`;
-            const targetObj = getActiveTarget();
-            const stats = calculateStats(targetObj);
-            const remaining = stats.remainingAmount;
-
-            if (remaining <= 0) {
-                document.getElementById('simDailyResult').textContent = "Tercapai!";
-                document.getElementById('simWeeklyResult').textContent = "Tercapai!";
-                document.getElementById('simMonthlyResult').textContent = "Tercapai!";
-                return;
-            }
-
-            document.getElementById('simDailyResult').textContent = formatRupiah(Math.ceil(remaining / days));
-            document.getElementById('simWeeklyResult').textContent = formatRupiah(Math.ceil(remaining / Math.max(1, days / 7)));
-            document.getElementById('simMonthlyResult').textContent = formatRupiah(Math.ceil(remaining / Math.max(1, days / 30)));
         }
 
         function renderTransactions() {
@@ -865,7 +1437,7 @@
 
             const badges = [
                 { title: 'Langkah Pertama', desc: 'Nabung 1x', icon: 'footprints', unlocked: incCount >= 1 },
-                { title: 'Penabung Rajin', desc: '5x Transaksi', icon: 'zap', unlocked: incCount >= 5 },
+                { title: 'Streak Master', desc: 'Streak 3 Hari', icon: 'flame', unlocked: (appState.streak.count || 0) >= 3 },
                 { title: 'Separuh Jalan', desc: 'Capai 50%', icon: 'compass', unlocked: stats.rawPercentage >= 50 },
                 { title: 'Sultan Impian', desc: 'Capai 100%', icon: 'crown', unlocked: stats.rawPercentage >= 100 }
             ];
@@ -892,6 +1464,9 @@
         function openAddTargetModal() {
             document.getElementById('newTargetName').value = '';
             document.getElementById('newTargetAmount').value = '';
+            document.getElementById('newTargetDays').value = '';
+            document.getElementById('newTargetDaily').value = '';
+            document.getElementById('newTargetPlanPreview').textContent = 'Otomatis menghitung estimasi waktu selesai.';
             document.getElementById('newTargetFileName').textContent = '';
             tempNewTargetImage = '';
             document.getElementById('addTargetModal').classList.remove('hidden');
@@ -924,12 +1499,16 @@
             e.preventDefault();
             const name = document.getElementById('newTargetName').value.trim();
             const amount = Number(document.getElementById('newTargetAmount').value);
+            const daysPlan = Number(document.getElementById('newTargetDays').value) || 0;
+            const dailyPlan = Number(document.getElementById('newTargetDaily').value) || 0;
             if (!name || amount <= 0) return;
 
             const newT = {
                 id: 'target_' + Date.now(),
                 name,
                 amount,
+                daysPlan,
+                dailyPlan,
                 image: tempNewTargetImage || "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=800&q=80",
                 transactions: []
             };
@@ -938,7 +1517,7 @@
             saveData();
             closeAddTargetModal();
             renderUI();
-            switchTab('target');
+            selectTabByIndex(0);
             showToast("Target impian berhasil dibuat!");
         }
 
@@ -947,6 +1526,8 @@
             if (!t) return;
             document.getElementById('editName').value = t.name;
             document.getElementById('editAmount').value = t.amount;
+            document.getElementById('editDays').value = t.daysPlan || '';
+            document.getElementById('editDaily').value = t.dailyPlan || '';
             tempEditImage = t.image;
             document.getElementById('editTargetModal').classList.remove('hidden');
             document.getElementById('editTargetModal').classList.add('flex');
@@ -979,6 +1560,8 @@
             if (!t) return;
             t.name = document.getElementById('editName').value.trim();
             t.amount = Number(document.getElementById('editAmount').value);
+            t.daysPlan = Number(document.getElementById('editDays').value) || 0;
+            t.dailyPlan = Number(document.getElementById('editDaily').value) || 0;
             if (tempEditImage) t.image = tempEditImage;
             saveData();
             closeEditModal();
@@ -1012,7 +1595,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `backup-celengan-${new Date().toISOString().split('T')[0]}.json`;
+            a.download = `backup-celengan-${getTodayStr()}.json`;
             a.click();
             showToast("Backup diunduh");
         }
@@ -1053,11 +1636,12 @@
             localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
         });
 
-        if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark');
-        }
+        window.addEventListener('online', checkOnlineStatus);
+        window.addEventListener('offline', checkOnlineStatus);
 
         window.addEventListener('DOMContentLoaded', () => {
+            initDraggableDock();
+            checkOnlineStatus();
             renderUI();
             lucide.createIcons();
         });
