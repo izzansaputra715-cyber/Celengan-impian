@@ -1,1942 +1,1356 @@
 <!DOCTYPE html>
 <html lang="id" class="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>CelenganImpian - Personal Vault</title>
-    
-    <!-- Konfigurasi PWA Manifest -->
-    <meta name="theme-color" content="#0f172a">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="CelenganImpian">
-    <link rel="manifest" href="manifest.json">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230f172a'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle'%3E%F0%9F%90%B7%3C/text%3E%3C/svg%3E">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230f172a'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle'%3E%F0%9F%90%B7%3C/text%3E%3C/svg%3E">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CelenganImpian • Liquid Glass Vault</title>
+  <meta name="theme-color" content="#070913" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230f172a'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle'%3E%F0%9F%90%B7%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (window.tailwind) {
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] }
+          }
+        }
+      };
+    }
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <style>
+    :root {
+      --glass-bg: rgba(255, 255, 255, 0.065);
+      --glass-border: rgba(255, 255, 255, 0.16);
+      --glass-highlight: rgba(255, 255, 255, 0.34);
+      --glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- Canvas Confetti -->
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    <!-- Tone.js -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
-    <script>
-        if (typeof tailwind !== 'undefined') {
-            tailwind.config = {
-                darkMode: 'class',
-                theme: {
-                    extend: {
-                        fontFamily: { sans: ['Inter', 'sans-serif'] },
-                    }
-                }
-            };
-        }
-    </script>
-    <style>
-        /* Fallback Critical Layout Rules */
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-        body {
-            margin: 0;
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background-color: #eef1f6;
-            color: #1e293b;
-        }
-        html.dark body {
-            background-color: #090c12;
-            color: #f1f5f9;
-        }
-        .hidden { display: none !important; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-        /* Ultra-Refractive Liquid Glass Aesthetics */
-        .liquid-glass {
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.25) 100%);
-            backdrop-filter: blur(36px) saturate(210%) contrast(105%);
-            -webkit-backdrop-filter: blur(36px) saturate(210%) contrast(105%);
-            border: 1px solid rgba(255, 255, 255, 0.78);
-            box-shadow: 
-                0 16px 40px -8px rgba(15, 23, 42, 0.08),
-                inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
-                inset 0 -1px 1px rgba(255, 255, 255, 0.4);
-        }
-        .dark .liquid-glass {
-            background: linear-gradient(145deg, rgba(34, 41, 56, 0.48) 0%, rgba(16, 20, 29, 0.34) 100%);
-            backdrop-filter: blur(36px) saturate(210%) contrast(108%);
-            -webkit-backdrop-filter: blur(36px) saturate(210%) contrast(108%);
-            border: 1px solid rgba(255, 255, 255, 0.16);
-            box-shadow: 
-                0 20px 50px -10px rgba(0, 0, 0, 0.65),
-                inset 0 1.5px 1.5px rgba(255, 255, 255, 0.24),
-                inset 0 -1px 1px rgba(255, 255, 255, 0.05);
-        }
-        .liquid-pill {
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.18) 100%);
-            backdrop-filter: blur(24px) saturate(190%);
-            -webkit-backdrop-filter: blur(24px) saturate(190%);
-            border: 1px solid rgba(255, 255, 255, 0.68);
-            box-shadow: 
-                inset 0 1px 1px rgba(255, 255, 255, 0.85),
-                0 4px 12px rgba(0, 0, 0, 0.04);
-        }
-        .dark .liquid-pill {
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.03) 100%);
-            backdrop-filter: blur(24px) saturate(190%);
-            -webkit-backdrop-filter: blur(24px) saturate(190%);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            box-shadow: 
-                inset 0 1px 1px rgba(255, 255, 255, 0.2),
-                0 4px 14px rgba(0, 0, 0, 0.35);
-        }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: #060811;
+      color: #f8fafc;
+      overflow-x: hidden;
+      padding-bottom: 112px;
+    }
 
-        /* iOS 26 / Apple Music Style Floating Liquid Glass Dock & Clamped Lens */
-        .floating-dock-wrapper {
-            position: fixed;
-            bottom: 16px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: calc(100% - 28px);
-            max-width: 440px;
-            z-index: 40;
-            user-select: none;
-            -webkit-user-select: none;
-            touch-action: pan-y;
-        }
-        .floating-dock {
-            position: relative;
-            height: 68px;
-            border-radius: 9999px;
-            overflow: hidden;
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.35) 100%);
-            backdrop-filter: blur(40px) saturate(230%);
-            -webkit-backdrop-filter: blur(40px) saturate(230%);
-            border: 1px solid rgba(255, 255, 255, 0.92);
-            box-shadow: 
-                0 22px 48px rgba(0, 0, 0, 0.18),
-                inset 0 2px 1.5px rgba(255, 255, 255, 1),
-                inset 0 -1.5px 2px rgba(0, 0, 0, 0.06);
-            display: grid;
-            grid-template-columns: repeat(5, 1fr);
-            align-items: center;
-            padding: 5px;
-        }
-        .dark .floating-dock {
-            background: linear-gradient(180deg, rgba(36, 42, 56, 0.56) 0%, rgba(18, 22, 31, 0.44) 100%);
-            backdrop-filter: blur(40px) saturate(230%);
-            -webkit-backdrop-filter: blur(40px) saturate(230%);
-            border: 1px solid rgba(255, 255, 255, 0.22);
-            box-shadow: 
-                0 24px 55px rgba(0, 0, 0, 0.72),
-                inset 0 1.5px 1.5px rgba(255, 255, 255, 0.28),
-                inset 0 -1.5px 2px rgba(0, 0, 0, 0.4);
-        }
-        .nav-lens {
-            position: absolute;
-            top: 5px;
-            bottom: 5px;
-            left: 5px;
-            width: calc((100% - 10px) / 5);
-            border-radius: 9999px;
-            background: radial-gradient(circle at 50% 0%, rgba(255,255,255,0.85), rgba(255,255,255,0.3) 75%);
-            border: 1px solid rgba(255, 255, 255, 0.95);
-            box-shadow: 
-                0 6px 18px rgba(0, 0, 0, 0.14),
-                inset 0 2px 3px rgba(255, 255, 255, 1),
-                inset 0 -2px 4px rgba(0, 0, 0, 0.08);
-            backdrop-filter: brightness(1.18) contrast(1.08);
-            -webkit-backdrop-filter: brightness(1.18) contrast(1.08);
-            transition: transform 0.35s cubic-bezier(0.22, 1.25, 0.36, 1), scale 0.2s ease;
-            pointer-events: none;
-            z-index: 1;
-            will-change: transform;
-        }
-        .dark .nav-lens {
-            background: radial-gradient(circle at 50% 0%, rgba(255,255,255,0.34), rgba(255,255,255,0.08) 78%);
-            border: 1px solid rgba(255, 255, 255, 0.38);
-            box-shadow: 
-                0 8px 24px rgba(0, 0, 0, 0.5),
-                inset 0 1.5px 2.5px rgba(255, 255, 255, 0.55),
-                inset 0 -1.5px 3px rgba(0, 0, 0, 0.4);
-            backdrop-filter: brightness(1.3) contrast(1.12);
-            -webkit-backdrop-filter: brightness(1.3) contrast(1.12);
-        }
-        .nav-lens.dragging {
-            transition: scale 0.15s ease;
-            scale: 1.06 1.08;
-        }
-        .dock-item {
-            position: relative;
-            z-index: 2;
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            background: transparent;
-            border: none;
-            color: #64748b;
-            transition: transform 0.25s cubic-bezier(0.22, 1.25, 0.36, 1), color 0.2s ease;
-        }
-        .dark .dock-item {
-            color: #94a3b8;
-        }
-        .dock-item.active {
-            color: #0f172a;
-            transform: scale(1.12);
-        }
-        .dark .dock-item.active {
-            color: #ffffff;
-            transform: scale(1.12);
-        }
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    </style>
+    /* Ambient Liquid Orbs */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      background: radial-gradient(circle at 20% 15%, rgba(56, 189, 248, 0.18), transparent 42%),
+                  radial-gradient(circle at 82% 28%, rgba(168, 85, 247, 0.2), transparent 46%),
+                  radial-gradient(circle at 50% 88%, rgba(16, 185, 129, 0.16), transparent 50%),
+                  #060811;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(75px);
+      opacity: 0.55;
+      animation: floatOrb 14s ease-in-out infinite alternate;
+    }
+
+    .orb-1 { width: 260px; height: 260px; background: #0ea5e9; top: -40px; left: -60px; }
+    .orb-2 { width: 300px; height: 300px; background: #8b5cf6; top: 35%; right: -90px; animation-delay: -4s; }
+    .orb-3 { width: 280px; height: 280px; background: #10b981; bottom: -50px; left: 15%; animation-delay: -8s; }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(24px, -28px) scale(1.08); }
+    }
+
+    /* Apple-style Liquid Glass Surface */
+    .liquid-glass {
+      position: relative;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.035) 55%, rgba(255, 255, 255, 0.07) 100%);
+      backdrop-filter: blur(28px) saturate(220%);
+      -webkit-backdrop-filter: blur(28px) saturate(220%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        inset 0 1px 1px 0 var(--glass-highlight),
+        inset 0 -1px 1px 0 rgba(255, 255, 255, 0.07),
+        var(--glass-shadow);
+    }
+
+    .liquid-glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.42), rgba(255,255,255,0.04) 45%, rgba(56,189,248,0.25));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* Micro-interactions: Button & Card Press Animation */
+    .btn-press {
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background-color 0.2s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .btn-press:hover {
+      transform: translateY(-1px);
+    }
+    .btn-press:active {
+      transform: scale(0.93);
+    }
+
+    .card-interactive {
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+    .card-interactive:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow:
+        inset 0 1px 1px 0 rgba(255, 255, 255, 0.45),
+        0 24px 55px rgba(0, 0, 0, 0.65);
+    }
+    .card-interactive:active {
+      transform: scale(0.98);
+    }
+
+    /* Skeleton Shimmer Loading */
+    .skeleton-shimmer {
+      position: relative;
+      overflow: hidden;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 14px;
+    }
+    .skeleton-shimmer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.18) 50%,
+        transparent 100%
+      );
+      animation: shimmerSlide 1.4s infinite;
+    }
+    @keyframes shimmerSlide {
+      100% { transform: translateX(100%); }
+    }
+
+    /* Clamped Liquid Glass Dock & Zoom Lens */
+    .glass-dock {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 460px;
+      height: 68px;
+      padding: 6px;
+      border-radius: 9999px;
+      overflow: hidden;
+      z-index: 40;
+      background: linear-gradient(180deg, rgba(255,255,255,0.14), rgba(255,255,255,0.05));
+      backdrop-filter: blur(32px) saturate(230%);
+      -webkit-backdrop-filter: blur(32px) saturate(230%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.42),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.08),
+        0 18px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    .zoom-lens {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      height: 54px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.34), rgba(56,189,248,0.16) 65%, rgba(255,255,255,0.08));
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      box-shadow:
+        inset 0 1px 2px rgba(255,255,255,0.65),
+        0 6px 18px rgba(56, 189, 248, 0.22);
+      backdrop-filter: blur(10px) brightness(1.18);
+      -webkit-backdrop-filter: blur(10px) brightness(1.18);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), width 0.25s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .nav-btn {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 10px;
+      font-weight: 600;
+      color: rgba(226, 232, 240, 0.68);
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .nav-btn.active {
+      color: #ffffff;
+      transform: scale(1.04);
+    }
+
+    ::-webkit-scrollbar { width: 0px; height: 0px; }
+  </style>
 </head>
-<body class="bg-[#eef1f6] dark:bg-[#090c12] text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-500 min-h-screen pb-32 relative overflow-x-hidden">
+<body>
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
 
-    <!-- Enhanced Ambient Lighting Orbs -->
-    <div class="fixed top-[-12%] left-[5%] w-[480px] h-[480px] bg-sky-300/35 dark:bg-indigo-500/18 rounded-full blur-[110px] pointer-events-none -z-10"></div>
-    <div class="fixed top-[25%] right-[-12%] w-[440px] h-[440px] bg-emerald-400/25 dark:bg-emerald-500/15 rounded-full blur-[105px] pointer-events-none -z-10"></div>
-    <div class="fixed bottom-[8%] left-[-10%] w-[400px] h-[400px] bg-amber-300/20 dark:bg-cyan-500/12 rounded-full blur-[100px] pointer-events-none -z-10"></div>
-
-    <!-- Header / Navbar -->
-    <nav class="sticky top-0 z-30 liquid-glass border-x-0 border-t-0 rounded-none">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-            <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 flex items-center justify-center shadow-sm">
-                    <i data-lucide="piggy-bank" class="w-5 h-5"></i>
-                </div>
-                <div>
-                    <span class="font-bold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white block leading-none">CelenganImpian</span>
-                    <div class="flex items-center gap-1.5 mt-0.5">
-                        <span id="onlineStatusDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                        <span id="onlineStatusText" class="text-[10px] font-medium text-slate-500 dark:text-slate-400">Online • Personal Vault</span>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="flex items-center gap-1.5 sm:gap-2">
-                <button onclick="toggleSound()" class="p-2.5 rounded-2xl liquid-pill text-slate-700 dark:text-slate-200 transition" title="Suara Efek">
-                    <i id="soundIcon" data-lucide="volume-2" class="w-4 h-4"></i>
-                </button>
-                <button onclick="openBackupModal()" class="p-2.5 rounded-2xl liquid-pill text-slate-700 dark:text-slate-200 transition" title="Backup & Restore">
-                    <i data-lucide="database" class="w-4 h-4"></i>
-                </button>
-                <button id="themeToggle" class="p-2.5 rounded-2xl liquid-pill text-slate-700 dark:text-slate-200 transition" title="Ganti Tema">
-                    <i data-lucide="moon" class="w-4 h-4 hidden dark:block"></i>
-                    <i data-lucide="sun" class="w-4 h-4 block dark:hidden"></i>
-                </button>
-            </div>
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 px-4 pt-3 pb-2">
+    <div class="max-w-md mx-auto liquid-glass rounded-2xl px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400/30 to-indigo-500/30 border border-white/25 flex items-center justify-center shadow-inner">
+          <i data-lucide="piggy-bank" class="w-5 h-5 text-sky-300"></i>
         </div>
-    </nav>
-
-    <!-- Main Content Container -->
-    <main class="max-w-4xl mx-auto px-4 sm:px-6 pt-5 space-y-5">
-
-        <!-- WELCOME WIZARD (Tampil Pertama Kali Saat Belum Ada Target) -->
-        <div id="noTargetState" class="py-10 sm:py-14 text-center liquid-glass rounded-[32px] p-6 sm:p-8 space-y-6">
-            <div class="w-20 h-20 rounded-full liquid-pill text-emerald-600 dark:text-emerald-400 mx-auto flex items-center justify-center shadow-sm">
-                <i data-lucide="sparkles" class="w-10 h-10"></i>
-            </div>
-            <div class="space-y-2">
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">Apa Tujuan Nabungmu?</h2>
-                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto leading-relaxed">
-                    Tentukan impian pertamamu—mulai dari beli HP baru, laptop, liburan, hingga dana darurat—lengkap dengan target harga dan rencana hariannya.
-                </p>
-            </div>
-
-            <!-- Pilihan Cepat Tujuan Nabung -->
-            <div class="max-w-md mx-auto space-y-2.5 text-left">
-                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 text-center">Pilih Cepat atau Buat Sendiri</p>
-                <div class="grid grid-cols-2 gap-2.5">
-                    <button type="button" onclick="quickStartTarget('Beli HP Baru', 3500000, 90)" class="p-3 rounded-2xl liquid-pill hover:scale-[1.02] transition flex items-center gap-2.5">
-                        <span class="text-lg">📱</span>
-                        <div>
-                            <p class="text-xs font-bold text-slate-900 dark:text-white">Beli HP Baru</p>
-                            <p class="text-[10px] text-slate-500">Rp 3,5 Juta • 90 Hari</p>
-                        </div>
-                    </button>
-                    <button type="button" onclick="quickStartTarget('Dana Darurat', 5000000, 120)" class="p-3 rounded-2xl liquid-pill hover:scale-[1.02] transition flex items-center gap-2.5">
-                        <span class="text-lg">🛡️</span>
-                        <div>
-                            <p class="text-xs font-bold text-slate-900 dark:text-white">Dana Darurat</p>
-                            <p class="text-[10px] text-slate-500">Rp 5 Juta • 120 Hari</p>
-                        </div>
-                    </button>
-                    <button type="button" onclick="quickStartTarget('Laptop / Setup', 8000000, 180)" class="p-3 rounded-2xl liquid-pill hover:scale-[1.02] transition flex items-center gap-2.5">
-                        <span class="text-lg">💻</span>
-                        <div>
-                            <p class="text-xs font-bold text-slate-900 dark:text-white">Laptop Impian</p>
-                            <p class="text-[10px] text-slate-500">Rp 8 Juta • 180 Hari</p>
-                        </div>
-                    </button>
-                    <button type="button" onclick="quickStartTarget('Liburan & Healing', 2000000, 60)" class="p-3 rounded-2xl liquid-pill hover:scale-[1.02] transition flex items-center gap-2.5">
-                        <span class="text-lg">✈️</span>
-                        <div>
-                            <p class="text-xs font-bold text-slate-900 dark:text-white">Liburan Seru</p>
-                            <p class="text-[10px] text-slate-500">Rp 2 Juta • 60 Hari</p>
-                        </div>
-                    </button>
-                </div>
-            </div>
-
-            <button onclick="openAddTargetModal()" class="px-6 py-3.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-sm shadow-md transition flex items-center gap-2 mx-auto hover:scale-105">
-                <i data-lucide="plus-circle" class="w-5 h-5"></i> Tulis Tujuan Nabung Sendiri
-            </button>
+        <div>
+          <h1 class="text-sm font-bold tracking-tight text-white">CelenganImpian</h1>
+          <div class="flex items-center gap-1.5 text-[11px] text-slate-300">
+            <span id="statusDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="statusText">SQLite Vault • Online</span>
+          </div>
         </div>
-
-        <div id="activeAppContent" class="space-y-5 hidden">
-
-            <!-- TAB 1: MENU UTAMA / TARGET, STREAK & SALDO -->
-            <div id="tabContent-target" class="space-y-5 tab-pane">
-                
-                <!-- Streak Card ala Duolingo / TikTok -->
-                <section id="streakCard" class="liquid-glass rounded-[28px] p-4 sm:p-5 flex items-center justify-between gap-4 transition-all">
-                    <div class="flex items-center gap-3.5">
-                        <div id="streakIconContainer" class="w-12 h-12 rounded-2xl liquid-pill flex items-center justify-center shrink-0 text-orange-500">
-                            <i data-lucide="flame" class="w-7 h-7 fill-current"></i>
-                        </div>
-                        <div>
-                            <div class="flex items-center gap-2">
-                                <h3 id="streakTitle" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">0 Hari Berturut-turut</h3>
-                                <span id="streakMultiplierBadge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-500 text-white animate-pulse">DENDA 2X LIPAT!</span>
-                            </div>
-                            <p id="streakSubtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Nabung hari ini agar streak tetap menyala!</p>
-                        </div>
-                    </div>
-                    <button onclick="selectTabByIndex(1)" class="px-3.5 py-2 rounded-2xl liquid-pill text-xs font-bold text-slate-800 dark:text-white whitespace-nowrap shrink-0 hover:scale-105 transition">
-                        Nabung
-                    </button>
-                </section>
-
-                <!-- Target Switcher & Tambah Target Bar -->
-                <section class="flex items-center justify-between gap-3 overflow-x-auto pb-1 no-scrollbar">
-                    <div class="flex items-center gap-2" id="targetTabsContainer"></div>
-                    <button onclick="openAddTargetModal()" class="px-3.5 py-2 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold whitespace-nowrap flex items-center gap-1.5 shadow-sm shrink-0">
-                        <i data-lucide="plus" class="w-3.5 h-3.5"></i> Target Baru
-                    </button>
-                </section>
-
-                <!-- Hero Card: Target Tabungan Aktif -->
-                <section class="liquid-glass rounded-[32px] overflow-hidden">
-                    <div class="grid grid-cols-1 md:grid-cols-12">
-                        <div class="md:col-span-5 relative h-52 md:h-auto bg-slate-200/40 dark:bg-slate-800/40">
-                            <img id="displayTargetImage" src="" alt="Target" class="w-full h-full object-cover">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent flex flex-col justify-end p-5">
-                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-white/20 border border-white/30 text-white w-fit backdrop-blur-xl mb-2">
-                                    <i data-lucide="target" class="w-3.5 h-3.5 inline"></i> Target Aktif
-                                </span>
-                                <h1 id="displayTargetName" class="text-xl sm:text-2xl font-bold text-white leading-tight">Impian</h1>
-                            </div>
-                            <div class="absolute top-4 right-4 flex items-center gap-2">
-                                <button onclick="openEditModal()" class="px-3 py-2 rounded-2xl bg-white/25 hover:bg-white/40 border border-white/40 text-white backdrop-blur-xl transition flex items-center gap-1.5 text-xs font-semibold shadow-sm">
-                                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Edit
-                                </button>
-                                <button onclick="openDeleteTargetModal()" class="p-2 rounded-2xl bg-rose-500/75 hover:bg-rose-600 border border-white/30 text-white backdrop-blur-xl transition shadow-sm" title="Hapus Target">
-                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                                </button>
-                            </div>
-                        </div>
-
-                        <div class="md:col-span-7 p-6 sm:p-7 flex flex-col justify-between space-y-5">
-                            <div>
-                                <div class="flex items-baseline justify-between mb-1">
-                                    <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Terkumpul saat ini</span>
-                                    <span id="displayPercentageBadge" class="px-2.5 py-1 rounded-xl text-xs font-bold liquid-pill text-emerald-600 dark:text-emerald-400">0%</span>
-                                </div>
-                                <div class="flex flex-wrap items-baseline gap-2">
-                                    <h2 id="displayCurrentBalance" class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">Rp 0</h2>
-                                    <span class="text-sm font-medium text-slate-500 dark:text-slate-400">dari <span id="displayTargetAmount" class="font-semibold text-slate-700 dark:text-slate-200">Rp 0</span></span>
-                                </div>
-                                <div class="mt-4">
-                                    <div class="w-full h-3 liquid-pill rounded-full overflow-hidden p-0.5">
-                                        <div id="progressBar" class="h-full bg-emerald-600 dark:bg-emerald-500 rounded-full transition-all duration-700 ease-out" style="width: 0%"></div>
-                                    </div>
-                                    <div class="flex justify-between text-xs text-slate-500 dark:text-slate-400 mt-2">
-                                        <span>Kurang: <strong id="displayRemainingAmount" class="text-slate-800 dark:text-slate-200">Rp 0</strong></span>
-                                        <span id="statusTercapai" class="hidden text-emerald-600 dark:text-emerald-400 font-semibold flex items-center gap-1">
-                                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Target Tercapai!
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Rencana Target & Rata-rata Setoran Asli -->
-                            <div class="grid grid-cols-2 gap-3 pt-3 border-t border-slate-200/60 dark:border-white/10">
-                                <div class="p-3 rounded-2xl liquid-pill">
-                                    <p class="text-[10px] text-slate-500 dark:text-slate-400">Estimasi Selesai</p>
-                                    <p id="displayEstimationDays" class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 mt-0.5">-</p>
-                                    <p id="displayPlanSub" class="text-[10px] text-emerald-600 dark:text-emerald-400 mt-0.5 font-medium"></p>
-                                </div>
-                                <div class="p-3 rounded-2xl liquid-pill">
-                                    <p class="text-[10px] text-slate-500 dark:text-slate-400">Rata-rata Setoran</p>
-                                    <p id="displayDailyAverage" class="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 mt-0.5">Rp 0 / setoran</p>
-                                    <p id="displayFreqSub" class="text-[10px] text-slate-400 mt-0.5">Dari riwayat nabung</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-            </div>
-
-            <!-- TAB 2: MENU TAMBAH & TARIK TABUNGAN (+ / -) -->
-            <div id="tabContent-transaction" class="space-y-5 tab-pane hidden">
-                <section class="liquid-glass rounded-3xl p-6 space-y-5">
-                    <div>
-                        <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                            <i data-lucide="wallet" class="w-5 h-5 text-emerald-600"></i> Kelola Tabungan (+ / -)
-                        </h2>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Catat setoran nabung atau penarikan dana pada target aktif.</p>
-                    </div>
-
-                    <!-- Banner Denda Streak 2x Lipat jika Streak Mati -->
-                    <div id="streakPenaltyBanner" class="hidden p-4 rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-start gap-3">
-                        <i data-lucide="flame" class="w-5 h-5 text-rose-500 shrink-0 mt-0.5"></i>
-                        <div class="text-xs">
-                            <p class="font-bold text-rose-600 dark:text-rose-400">Streak Kamu Sempat Putus!</p>
-                            <p class="text-slate-600 dark:text-slate-300 mt-0.5">Untuk menghidupkan streak kembali, kamu wajib nabung <strong>2x lipat</strong> dari rencana harianmu (<strong id="penaltyRequiredAmount">Rp 0</strong>) hari ini!</p>
-                        </div>
-                    </div>
-
-                    <!-- Tipe Transaksi Switcher -->
-                    <div class="grid grid-cols-2 gap-3 p-1.5 rounded-2xl liquid-pill">
-                        <button type="button" onclick="switchTransType('income')" id="btnTabIncome" class="py-3 rounded-xl text-xs font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-sm transition flex items-center justify-center gap-2">
-                            <i data-lucide="plus-circle" class="w-4 h-4"></i> Nabung (+)
-                        </button>
-                        <button type="button" onclick="switchTransType('expense')" id="btnTabExpense" class="py-3 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition flex items-center justify-center gap-2">
-                            <i data-lucide="minus-circle" class="w-4 h-4"></i> Tarik (-)
-                        </button>
-                    </div>
-
-                    <form id="standaloneTransForm" onsubmit="handleStandaloneTransSubmit(event)" class="space-y-4">
-                        <input type="hidden" id="standaloneTransType" value="income">
-                        <div>
-                            <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-2">Pilih Nominal Cepat</label>
-                            <div class="grid grid-cols-3 gap-2">
-                                <button type="button" onclick="setStandaloneQuick(10000)" class="py-2.5 px-3 rounded-xl liquid-pill text-xs font-semibold hover:bg-white/80 dark:hover:bg-white/10 transition">+10rb</button>
-                                <button type="button" onclick="setStandaloneQuick(50000)" class="py-2.5 px-3 rounded-xl liquid-pill text-xs font-semibold hover:bg-white/80 dark:hover:bg-white/10 transition">+50rb</button>
-                                <button type="button" onclick="setStandaloneQuick(100000)" class="py-2.5 px-3 rounded-xl liquid-pill text-xs font-semibold hover:bg-white/80 dark:hover:bg-white/10 transition">+100rb</button>
-                                <button type="button" onclick="setStandaloneQuick(250000)" class="py-2.5 px-3 rounded-xl liquid-pill text-xs font-semibold hover:bg-white/80 dark:hover:bg-white/10 transition">+250rb</button>
-                                <button type="button" onclick="setStandaloneQuick(500000)" class="py-2.5 px-3 rounded-xl liquid-pill text-xs font-semibold hover:bg-white/80 dark:hover:bg-white/10 transition">+500rb</button>
-                                <button type="button" onclick="setStandaloneQuick(1000000)" class="py-2.5 px-3 rounded-xl liquid-pill text-xs font-semibold hover:bg-white/80 dark:hover:bg-white/10 transition">+1 Juta</button>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label for="standaloneAmount" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">Nominal (Rp)</label>
-                            <input type="number" id="standaloneAmount" required min="1" placeholder="Contoh: 50000" 
-                                   class="w-full px-4 py-3 rounded-2xl liquid-pill focus:outline-none focus:ring-2 focus:ring-emerald-500 text-base font-bold">
-                        </div>
-
-                        <div>
-                            <label for="standaloneNote" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">Catatan / Keterangan</label>
-                            <input type="text" id="standaloneNote" placeholder="Contoh: Sisihan uang jajan" 
-                                   class="w-full px-4 py-3 rounded-2xl liquid-pill focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
-                        </div>
-
-                        <div>
-                            <label for="standaloneDate" class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">Tanggal</label>
-                            <input type="date" id="standaloneDate" required class="w-full px-4 py-3 rounded-2xl liquid-pill focus:outline-none text-sm">
-                        </div>
-
-                        <button type="submit" id="standaloneSubmitBtn" class="w-full py-3.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-sm shadow-sm transition">
-                            Simpan Transaksi Nabung
-                        </button>
-                    </form>
-                </section>
-            </div>
-
-            <!-- TAB 3: MENU GRAFIK & KALKULATOR MANUAL -->
-            <div id="tabContent-analytics" class="space-y-5 tab-pane hidden">
-                <section class="liquid-glass p-5 sm:p-6 rounded-3xl space-y-4 overflow-hidden">
-                    <div class="flex items-center justify-between gap-2">
-                        <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                            <i data-lucide="bar-chart-3" class="w-5 h-5 text-emerald-600 shrink-0"></i> Grafik Pertumbuhan
-                        </h3>
-                        <span class="text-[11px] text-slate-500 shrink-0">Riwayat Saldo</span>
-                    </div>
-                    <div class="relative w-full h-48 overflow-hidden rounded-2xl liquid-pill p-2">
-                        <canvas id="growthChart" class="w-full h-full block"></canvas>
-                    </div>
-                </section>
-
-                <section class="liquid-glass p-5 sm:p-6 rounded-3xl space-y-4">
-                    <div>
-                        <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                            <i data-lucide="calculator" class="w-5 h-5 text-emerald-500"></i> Kalkulator Rencana Target
-                        </h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Ketik langsung jumlah hari atau nominal nabung per hari untuk menghitung secara akurat.</p>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div class="p-3.5 rounded-2xl liquid-pill">
-                            <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Target Selesai (Hari)</label>
-                            <div class="flex items-center gap-2">
-                                <input type="number" id="calcInputDays" min="1" placeholder="90" oninput="calculateFromDays(this.value)"
-                                       class="w-full bg-transparent text-base font-extrabold text-slate-900 dark:text-white focus:outline-none">
-                                <span class="text-xs font-bold text-slate-400">Hari</span>
-                            </div>
-                        </div>
-
-                        <div class="p-3.5 rounded-2xl liquid-pill">
-                            <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Nabung Per Hari (Rp)</label>
-                            <div class="flex items-center gap-2">
-                                <span class="text-xs font-bold text-slate-400">Rp</span>
-                                <input type="number" id="calcInputDaily" min="1" placeholder="20000" oninput="calculateFromDaily(this.value)"
-                                       class="w-full bg-transparent text-base font-extrabold text-slate-900 dark:text-white focus:outline-none">
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-3 gap-2.5 text-center pt-1">
-                        <div class="p-3 rounded-2xl liquid-pill">
-                            <p class="text-[10px] text-slate-500">Per Hari</p>
-                            <p id="simDailyResult" class="text-xs font-bold text-emerald-600 dark:text-emerald-400 mt-1 truncate">Rp 0</p>
-                        </div>
-                        <div class="p-3 rounded-2xl liquid-pill">
-                            <p class="text-[10px] text-slate-500">Per Minggu</p>
-                            <p id="simWeeklyResult" class="text-xs font-bold text-slate-900 dark:text-white mt-1 truncate">Rp 0</p>
-                        </div>
-                        <div class="p-3 rounded-2xl liquid-pill">
-                            <p class="text-[10px] text-slate-500">Per Bulan</p>
-                            <p id="simMonthlyResult" class="text-xs font-bold text-slate-900 dark:text-white mt-1 truncate">Rp 0</p>
-                        </div>
-                    </div>
-                </section>
-            </div>
-
-            <!-- TAB 4: CELENGAN IMPIAN INTELLIGENCE -->
-            <div id="tabContent-ai" class="space-y-5 tab-pane hidden">
-                
-                <section class="liquid-glass rounded-3xl p-6 space-y-5 relative overflow-hidden">
-                    <div class="flex items-start justify-between gap-3">
-                        <div class="flex items-center gap-3">
-                            <div class="w-11 h-11 rounded-2xl liquid-pill flex items-center justify-center text-emerald-500 shrink-0 shadow-sm">
-                                <i data-lucide="brain-circuit" class="w-6 h-6"></i>
-                            </div>
-                            <div>
-                                <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white tracking-tight">Celengan Impian Intelligence</h2>
-                                <p class="text-[11px] text-slate-500 dark:text-slate-400">Pusat analisis keuangan, prediksi cerdas & rekomendasi otomatis.</p>
-                            </div>
-                        </div>
-                        <span id="aiConnectionBadge" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 shrink-0">Aktif</span>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5">
-                        <div class="sm:col-span-5 p-4 rounded-2xl liquid-pill flex flex-col justify-between">
-                            <div class="flex items-center justify-between">
-                                <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Skor Disiplin</span>
-                                <span id="intelScoreGrade" class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-emerald-500/20 text-emerald-600 dark:text-emerald-400">Sangat Baik</span>
-                            </div>
-                            <div class="my-2 flex items-baseline gap-1.5">
-                                <span id="intelScoreValue" class="text-3xl font-extrabold text-slate-900 dark:text-white">0</span>
-                                <span class="text-xs font-bold text-slate-400">/ 100</span>
-                            </div>
-                            <div class="w-full h-2 rounded-full bg-slate-200/50 dark:bg-white/10 overflow-hidden">
-                                <div id="intelScoreBar" class="h-full bg-emerald-500 rounded-full transition-all duration-700" style="width: 0%"></div>
-                            </div>
-                        </div>
-
-                        <div class="sm:col-span-7 p-4 rounded-2xl liquid-pill flex flex-col justify-between space-y-2.5">
-                            <div class="flex items-start justify-between gap-2">
-                                <div>
-                                    <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Prediksi Tanggal Tercapai</span>
-                                    <p id="intelPredictedDate" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mt-0.5">-</p>
-                                </div>
-                                <div class="p-2 rounded-xl liquid-pill text-sky-500">
-                                    <i data-lucide="calendar-check" class="w-4 h-4"></i>
-                                </div>
-                            </div>
-                            <p id="intelVelocityText" class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">Mulai menabung untuk melihat prediksi tanggal tercapainya targetmu.</p>
-                        </div>
-                    </div>
-
-                    <div class="space-y-2.5">
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                            <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-amber-500"></i> Insight & Rekomendasi Otomatis
-                        </h3>
-                        <div id="intelInsightsList" class="space-y-2.5"></div>
-                    </div>
-                </section>
-
-                <!-- Asisten Rekomendasi Produk AI Online -->
-                <section class="liquid-glass rounded-3xl p-6 space-y-4">
-                    <div>
-                        <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                            <i data-lucide="sparkles" class="w-4 h-4 text-emerald-500"></i> AI Product Advisor (Online)
-                        </h3>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Minta AI mencarikan rekomendasi produk terbaik sesuai target & budgetmu.</p>
-                    </div>
-
-                    <!-- Warning jika Offline -->
-                    <div id="aiOfflineWarning" class="hidden p-3.5 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center gap-3 text-xs text-amber-700 dark:text-amber-300">
-                        <i data-lucide="wifi-off" class="w-4 h-4 shrink-0"></i>
-                        <span>Mode Offline: Semua fitur tabungan & analisis Intelligence tetap berjalan penuh! Hubungkan internet hanya jika ingin memakai AI Product Advisor.</span>
-                    </div>
-
-                    <form onsubmit="handleAskAI(event)" class="space-y-3.5">
-                        <div>
-                            <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">Barang / Impian yang Ingin Dibeli</label>
-                            <input type="text" id="aiItemInput" required placeholder="Contoh: HP gaming, Laptop kuliah, Motor matic..." 
-                                   class="w-full px-4 py-3 rounded-2xl liquid-pill focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
-                        </div>
-                        <div class="grid grid-cols-2 gap-3">
-                            <div>
-                                <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">Target Budget (Rp)</label>
-                                <input type="number" id="aiBudgetInput" required placeholder="Contoh: 3500000" 
-                                       class="w-full px-4 py-3 rounded-2xl liquid-pill focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-bold">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">Target Hari</label>
-                                <input type="number" id="aiDaysInput" required placeholder="Contoh: 60" 
-                                       class="w-full px-4 py-3 rounded-2xl liquid-pill focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm font-bold">
-                            </div>
-                        </div>
-
-                        <button type="submit" id="aiSubmitBtn" class="w-full py-3.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
-                            <i data-lucide="wand-2" class="w-4 h-4"></i> Minta Rekomendasi AI
-                        </button>
-                    </form>
-
-                    <div id="aiResultContainer" class="hidden space-y-3 pt-2 border-t border-slate-200/50 dark:border-white/10">
-                        <div class="flex items-center gap-2 text-xs font-bold text-emerald-600 dark:text-emerald-400">
-                            <i data-lucide="bot" class="w-4 h-4"></i> Rekomendasi Terbaik Untukmu:
-                        </div>
-                        <div id="aiResponseContent" class="p-4 rounded-2xl liquid-pill text-xs sm:text-sm leading-relaxed space-y-2.5 text-slate-800 dark:text-slate-200"></div>
-                    </div>
-                </section>
-            </div>
-
-            <!-- TAB 5: MENU RIWAYAT & PENCAPAIAN -->
-            <div id="tabContent-history" class="space-y-5 tab-pane hidden">
-                <section class="liquid-glass rounded-3xl p-6">
-                    <div class="flex items-center justify-between mb-4">
-                        <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                            <i data-lucide="award" class="w-5 h-5 text-amber-500"></i> Lencana Pencapaian
-                        </h3>
-                        <span id="badgeProgressText" class="text-xs font-bold px-3 py-1 rounded-xl liquid-pill">0 / 4</span>
-                    </div>
-                    <div id="achievementsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
-                </section>
-
-                <section class="liquid-glass rounded-3xl p-6 space-y-4">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <h3 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                            <i data-lucide="history" class="w-5 h-5 text-slate-700 dark:text-slate-300"></i> Riwayat Transaksi
-                        </h3>
-                        <div class="flex items-center gap-1 liquid-pill p-1 rounded-2xl">
-                            <button onclick="setFilter('all')" id="filterAll" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm transition">Semua</button>
-                            <button onclick="setFilter('income')" id="filterIncome" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-900 transition">Masuk</button>
-                            <button onclick="setFilter('expense')" id="filterExpense" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-900 transition">Keluar</button>
-                        </div>
-                    </div>
-
-                    <div class="relative">
-                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                        <input type="text" id="searchTransactionInput" oninput="renderTransactions()" placeholder="Cari catatan transaksi..." 
-                               class="w-full pl-10 pr-4 py-2.5 rounded-2xl liquid-pill focus:outline-none text-xs">
-                    </div>
-
-                    <div id="transactionList" class="space-y-3"></div>
-                    <div id="emptyState" class="hidden py-8 text-center text-slate-400 text-xs">Tidak ada riwayat transaksi.</div>
-                </section>
-            </div>
-
-        </div>
-
-    </main>
-
-    <!-- iOS 26 / Apple Music Style Floating Glass Navigation Dock (Draggable Lens) -->
-    <div id="bottomNavBar" class="floating-dock-wrapper hidden">
-        <div id="floatingDock" class="floating-dock">
-            <div id="navLens" class="nav-lens"></div>
-            
-            <button type="button" data-index="0" class="dock-item active" onclick="selectTabByIndex(0)">
-                <i data-lucide="target" class="w-5 h-5"></i>
-                <span class="text-[9px] font-bold mt-1">Target</span>
-            </button>
-            <button type="button" data-index="1" class="dock-item" onclick="selectTabByIndex(1)">
-                <i data-lucide="plus-circle" class="w-5 h-5"></i>
-                <span class="text-[9px] font-bold mt-1">Nabung</span>
-            </button>
-            <button type="button" data-index="2" class="dock-item" onclick="selectTabByIndex(2)">
-                <i data-lucide="bar-chart-2" class="w-5 h-5"></i>
-                <span class="text-[9px] font-bold mt-1">Grafik</span>
-            </button>
-            <button type="button" data-index="3" class="dock-item" onclick="selectTabByIndex(3)">
-                <i data-lucide="brain-circuit" class="w-5 h-5"></i>
-                <span class="text-[9px] font-bold mt-1">Intelligence</span>
-            </button>
-            <button type="button" data-index="4" class="dock-item" onclick="selectTabByIndex(4)">
-                <i data-lucide="history" class="w-5 h-5"></i>
-                <span class="text-[9px] font-bold mt-1">Riwayat</span>
-            </button>
-        </div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button id="soundToggleBtn" onclick="toggleSound()" title="Efek Suara" class="btn-press w-9 h-9 rounded-xl liquid-glass flex items-center justify-center text-sky-300">
+          <i id="soundIcon" data-lucide="volume-2" class="w-4 h-4"></i>
+        </button>
+        <button onclick="exportSQLiteBackup()" title="Backup Database SQLite" class="btn-press w-9 h-9 rounded-xl liquid-glass flex items-center justify-center text-slate-200">
+          <i data-lucide="database" class="w-4 h-4"></i>
+        </button>
+        <button onclick="openNewTargetModal()" title="Target Baru" class="btn-press w-9 h-9 rounded-xl bg-sky-500/25 border border-sky-400/40 flex items-center justify-center text-sky-200">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+        </button>
+      </div>
     </div>
+  </header>
 
-    <!-- MODAL TAMBAH TARGET BARU -->
-    <div id="addTargetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-md p-4">
-        <div class="liquid-glass rounded-[32px] w-full max-w-md p-6 space-y-4">
-            <div class="flex items-center justify-between">
-                <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <i data-lucide="target" class="w-5 h-5 text-emerald-500"></i> Tujuan Nabung Baru
-                </h3>
-                <button type="button" onclick="closeAddTargetModal()" class="p-2 rounded-full liquid-pill text-slate-500 hover:text-slate-900 dark:hover:text-white">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
-            <form onsubmit="handleAddTargetSubmit(event)" class="space-y-3.5">
-                <div>
-                    <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Apa Tujuan Nabungmu?</label>
-                    <input type="text" id="newTargetName" required placeholder="Contoh: iPhone 15 Pro, Dana Darurat" class="w-full px-4 py-3 rounded-2xl liquid-pill focus:outline-none text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Total Harga / Nominal Target (Rp)</label>
-                    <input type="number" id="newTargetAmount" required min="1" oninput="syncNewTargetPlan('amount')" placeholder="Contoh: 5000000" class="w-full px-4 py-3 rounded-2xl liquid-pill focus:outline-none text-sm font-bold">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Target Selesai (Hari)</label>
-                        <input type="number" id="newTargetDays" min="1" oninput="syncNewTargetPlan('days')" placeholder="Contoh: 60" class="w-full px-4 py-2.5 rounded-2xl liquid-pill focus:outline-none text-sm font-bold">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Nabung / Hari (Rp)</label>
-                        <input type="number" id="newTargetDaily" min="1" oninput="syncNewTargetPlan('daily')" placeholder="Otomatis" class="w-full px-4 py-2.5 rounded-2xl liquid-pill focus:outline-none text-sm font-bold">
-                    </div>
-                </div>
-                <p id="newTargetPlanPreview" class="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">Otomatis menghitung estimasi waktu selesai.</p>
-                <div>
-                    <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Foto Impian (Opsional)</label>
-                    <label class="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-2xl liquid-pill cursor-pointer text-xs font-semibold hover:opacity-90">
-                        <i data-lucide="image" class="w-4 h-4"></i> Pilih Gambar dari Galeri
-                        <input type="file" accept="image/*" onchange="handleNewTargetImage(event)" class="hidden">
-                    </label>
-                    <p id="newTargetFileName" class="text-[10px] text-slate-400 mt-1 truncate"></p>
-                </div>
-                <button type="submit" class="w-full py-3.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-sm shadow-sm transition">
-                    Mulai Menabung Sekarang
-                </button>
-            </form>
+  <!-- Main Container -->
+  <main class="max-w-md mx-auto px-4 pt-2 space-y-4">
+    <!-- Skeleton Loading View -->
+    <section id="skeletonLoader" class="space-y-4">
+      <div class="liquid-glass rounded-3xl p-5 space-y-4">
+        <div class="flex justify-between items-center">
+          <div class="skeleton-shimmer h-5 w-32"></div>
+          <div class="skeleton-shimmer h-6 w-20 rounded-full"></div>
         </div>
-    </div>
+        <div class="skeleton-shimmer h-36 w-full rounded-2xl"></div>
+        <div class="skeleton-shimmer h-10 w-48"></div>
+        <div class="skeleton-shimmer h-3 w-full rounded-full"></div>
+      </div>
+      <div class="liquid-glass rounded-3xl p-5 space-y-3">
+        <div class="skeleton-shimmer h-5 w-40"></div>
+        <div class="skeleton-shimmer h-24 w-full"></div>
+      </div>
+    </section>
 
-    <!-- MODAL EDIT TARGET -->
-    <div id="editTargetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-md p-4">
-        <div class="liquid-glass rounded-[32px] w-full max-w-md p-6 space-y-4">
-            <div class="flex items-center justify-between">
-                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Edit Target Aktif</h3>
-                <button type="button" onclick="closeEditModal()" class="p-2 rounded-full liquid-pill text-slate-500">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
-            <form onsubmit="handleEditTargetSubmit(event)" class="space-y-3.5">
-                <div>
-                    <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Nama Target</label>
-                    <input type="text" id="editName" required class="w-full px-4 py-3 rounded-2xl liquid-pill focus:outline-none text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Nominal Target (Rp)</label>
-                    <input type="number" id="editAmount" required min="1" oninput="syncEditTargetPlan('amount')" class="w-full px-4 py-3 rounded-2xl liquid-pill focus:outline-none text-sm font-bold">
-                </div>
-                <div class="grid grid-cols-2 gap-3">
-                    <div>
-                        <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Rencana Hari</label>
-                        <input type="number" id="editDays" min="1" oninput="syncEditTargetPlan('days')" class="w-full px-4 py-2.5 rounded-2xl liquid-pill focus:outline-none text-sm font-bold">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Nabung / Hari (Rp)</label>
-                        <input type="number" id="editDaily" min="1" oninput="syncEditTargetPlan('daily')" class="w-full px-4 py-2.5 rounded-2xl liquid-pill focus:outline-none text-sm font-bold">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">Ganti Foto (Opsional)</label>
-                    <label class="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-2xl liquid-pill cursor-pointer text-xs font-semibold">
-                        <i data-lucide="camera" class="w-4 h-4"></i> Pilih Foto Baru
-                        <input type="file" accept="image/*" onchange="handleEditImageUpload(event)" class="hidden">
-                    </label>
-                </div>
-                <button type="submit" class="w-full py-3.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-sm">
-                    Simpan Perubahan
-                </button>
-            </form>
+    <!-- Onboarding Empty State -->
+    <section id="onboardingView" class="hidden space-y-4">
+      <div class="liquid-glass card-interactive rounded-3xl p-6 text-center space-y-4">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-tr from-sky-400/30 via-indigo-400/20 to-emerald-400/30 border border-white/30 flex items-center justify-center shadow-lg">
+          <i data-lucide="sparkles" class="w-8 h-8 text-sky-300"></i>
         </div>
-    </div>
-
-    <!-- MODAL HAPUS TARGET -->
-    <div id="deleteTargetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-md p-4">
-        <div class="liquid-glass rounded-[32px] w-full max-w-sm p-6 text-center space-y-4">
-            <div class="w-14 h-14 rounded-full bg-rose-500/20 text-rose-500 mx-auto flex items-center justify-center">
-                <i data-lucide="trash-2" class="w-7 h-7"></i>
-            </div>
-            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Hapus Target Ini?</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Semua riwayat tabungan di dalam target ini akan ikut terhapus secara permanen.</p>
-            <div class="grid grid-cols-2 gap-3 pt-2">
-                <button type="button" onclick="closeDeleteTargetModal()" class="py-3 rounded-2xl liquid-pill text-xs font-bold">Batal</button>
-                <button type="button" onclick="confirmDeleteTarget()" class="py-3 rounded-2xl bg-rose-600 text-white text-xs font-bold">Ya, Hapus</button>
-            </div>
+        <div class="space-y-1.5">
+          <h2 class="text-xl font-extrabold text-white">Apa Tujuan Nabungmu?</h2>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Mulai bangun impianmu dengan brankas lokal SQLite. Pilih preset cepat atau buat target lengkap dengan foto impianmu.
+          </p>
         </div>
-    </div>
-
-    <!-- MODAL BACKUP & RESTORE -->
-    <div id="backupModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-md p-4">
-        <div class="liquid-glass rounded-[32px] w-full max-w-md p-6 space-y-4">
-            <div class="flex items-center justify-between">
-                <h3 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <i data-lucide="database" class="w-5 h-5 text-emerald-500"></i> Cadangkan & Pulihkan Data
-                </h3>
-                <button type="button" onclick="closeBackupModal()" class="p-2 rounded-full liquid-pill text-slate-500">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Simpan salinan data tabunganmu ke memori HP atau pulihkan dari file backup sebelumnya.</p>
-            <div class="space-y-3 pt-1">
-                <button type="button" onclick="exportBackupData()" class="w-full py-3.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-xs flex items-center justify-center gap-2">
-                    <i data-lucide="download" class="w-4 h-4"></i> Unduh File Backup (.JSON)
-                </button>
-                <label class="w-full py-3.5 rounded-2xl liquid-pill font-bold text-xs flex items-center justify-center gap-2 cursor-pointer">
-                    <i data-lucide="upload" class="w-4 h-4"></i> Pulihkan dari File Backup
-                    <input type="file" accept=".json" onchange="importBackupData(event)" class="hidden">
-                </label>
-            </div>
+        <div class="grid grid-cols-2 gap-2.5 text-left pt-1">
+          <button onclick="quickCreateTarget('Beli HP Baru', 5000000, 50000)" class="btn-press liquid-glass rounded-2xl p-3.5 space-y-1">
+            <div class="text-xs font-bold text-white">📱 Beli HP Baru</div>
+            <div class="text-[11px] text-sky-300">Rp 5.000.000</div>
+          </button>
+          <button onclick="quickCreateTarget('Dana Darurat', 10000000, 100000)" class="btn-press liquid-glass rounded-2xl p-3.5 space-y-1">
+            <div class="text-xs font-bold text-white">🛡️ Dana Darurat</div>
+            <div class="text-[11px] text-emerald-300">Rp 10.000.000</div>
+          </button>
+          <button onclick="quickCreateTarget('Laptop Kerja', 12000000, 100000)" class="btn-press liquid-glass rounded-2xl p-3.5 space-y-1">
+            <div class="text-xs font-bold text-white">💻 Laptop Kerja</div>
+            <div class="text-[11px] text-purple-300">Rp 12.000.000</div>
+          </button>
+          <button onclick="quickCreateTarget('Liburan Impian', 3500000, 50000)" class="btn-press liquid-glass rounded-2xl p-3.5 space-y-1">
+            <div class="text-xs font-bold text-white">✈️ Liburan</div>
+            <div class="text-[11px] text-amber-300">Rp 3.500.000</div>
+          </button>
         </div>
-    </div>
+        <button onclick="openNewTargetModal()" class="btn-press w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-500 font-bold text-sm text-white shadow-lg shadow-sky-500/25">
+          + Buat Target & Upload Foto
+        </button>
+      </div>
+    </section>
 
-    <!-- TOAST NOTIFICATION -->
-    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
-        <div class="liquid-glass px-4 py-2.5 rounded-full flex items-center gap-2 shadow-lg">
-            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-            <span id="toastMessage" class="text-xs font-bold text-slate-900 dark:text-white">Berhasil!</span>
+    <!-- TAB 1: TARGET & DASHBOARD -->
+    <section id="tab-target" class="tab-panel hidden space-y-4">
+      <div id="targetSelectorRow" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+
+      <div class="liquid-glass card-interactive rounded-3xl p-5 space-y-4">
+        <!-- Target Cover Photo Banner -->
+        <div class="relative w-full h-40 rounded-2xl overflow-hidden border border-white/15 bg-slate-900/60 group">
+          <img id="activeTargetPhoto" src="" alt="Foto Target" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent"></div>
+          <div class="absolute top-3 left-3">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-black/45 backdrop-blur-md border border-white/20 text-sky-200">
+              <i data-lucide="target" class="w-3 h-3"></i> Target Aktif
+            </span>
+          </div>
+          <div class="absolute top-3 right-3 flex items-center gap-1.5">
+            <label for="changePhotoInput" title="Ganti Foto Target" class="btn-press p-2 rounded-xl bg-black/50 backdrop-blur-md border border-white/20 text-white cursor-pointer">
+              <i data-lucide="camera" class="w-4 h-4"></i>
+            </label>
+            <input id="changePhotoInput" type="file" accept="image/*" class="hidden" onchange="handleUpdateTargetPhoto(event)" />
+            <button onclick="deleteActiveTarget()" title="Hapus Target" class="btn-press p-2 rounded-xl bg-rose-500/35 backdrop-blur-md border border-rose-400/35 text-rose-200">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <div class="absolute bottom-3 left-3.5 right-3.5">
+            <h2 id="activeTargetTitle" class="text-xl font-extrabold text-white drop-shadow">-</h2>
+          </div>
         </div>
+
+        <div class="space-y-1">
+          <div class="text-xs text-slate-300">Terkumpul Saat Ini</div>
+          <div class="flex items-baseline justify-between gap-2">
+            <div id="activeCurrentAmount" class="text-3xl font-extrabold tracking-tight text-white">Rp 0</div>
+            <div id="activePercentBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-400/20 border border-emerald-400/30 text-emerald-300">0%</div>
+          </div>
+          <div id="activeGoalSubtitle" class="text-xs text-slate-400">dari target Rp 0</div>
+        </div>
+
+        <div class="w-full h-3.5 rounded-full bg-white/10 p-0.5 border border-white/15 overflow-hidden">
+          <div id="activeProgressBar" class="h-full rounded-full bg-gradient-to-r from-sky-400 via-indigo-400 to-emerald-400 transition-all duration-500" style="width: 0%"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 pt-1">
+          <div class="liquid-glass card-interactive rounded-2xl p-3.5">
+            <div class="flex items-center gap-1.5 text-[11px] text-amber-300 font-semibold">
+              <i data-lucide="flame" class="w-3.5 h-3.5"></i> Streak Harian
+            </div>
+            <div id="streakCountDisplay" class="text-lg font-extrabold text-white mt-0.5">0 Hari</div>
+            <div id="penaltyBadge" class="text-[10px] text-slate-300 mt-0.5">Setoran Normal 1x</div>
+          </div>
+          <div class="liquid-glass card-interactive rounded-2xl p-3.5">
+            <div class="flex items-center gap-1.5 text-[11px] text-sky-300 font-semibold">
+              <i data-lucide="calendar-clock" class="w-3.5 h-3.5"></i> Estimasi Selesai
+            </div>
+            <div id="etaDisplay" class="text-sm font-extrabold text-white mt-1">-</div>
+            <div id="dailyPlanDisplay" class="text-[10px] text-slate-300 mt-0.5">Setoran harian: Rp 0</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: NABUNG / PENARIKAN -->
+    <section id="tab-nabung" class="tab-panel hidden space-y-4">
+      <div class="liquid-glass card-interactive rounded-3xl p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-extrabold text-white">Catat Transaksi</h3>
+          <span id="penaltyAlertPill" class="hidden px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-500/20 border border-amber-400/40 text-amber-200">
+            ⚠️ Penalti 2x Aktif
+          </span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-white/5 border border-white/10">
+          <button id="modeInBtn" onclick="setTxType('in')" class="btn-press py-2.5 rounded-xl text-xs font-bold bg-emerald-500/30 border border-emerald-400/40 text-white">
+            + Nabung Masuk
+          </button>
+          <button id="modeOutBtn" onclick="setTxType('out')" class="btn-press py-2.5 rounded-xl text-xs font-bold text-slate-300">
+            - Tarik Saldo
+          </button>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <label class="text-xs font-semibold text-slate-300">Nominal (Rp)</label>
+            <input id="txAmountInput" type="number" inputmode="numeric" placeholder="Contoh: 50000"
+              class="mt-1.5 w-full px-4 py-3.5 rounded-2xl bg-white/10 border border-white/20 text-white text-lg font-bold placeholder:text-slate-400 focus:outline-none focus:border-sky-400" />
+          </div>
+
+          <div class="grid grid-cols-4 gap-2">
+            <button onclick="addQuickNominal(10000)" class="btn-press liquid-glass py-2 rounded-xl text-xs font-bold text-sky-200">+10rb</button>
+            <button onclick="addQuickNominal(25000)" class="btn-press liquid-glass py-2 rounded-xl text-xs font-bold text-sky-200">+25rb</button>
+            <button onclick="addQuickNominal(50000)" class="btn-press liquid-glass py-2 rounded-xl text-xs font-bold text-sky-200">+50rb</button>
+            <button onclick="addQuickNominal(100000)" class="btn-press liquid-glass py-2 rounded-xl text-xs font-bold text-sky-200">+100rb</button>
+          </div>
+
+          <div>
+            <label class="text-xs font-semibold text-slate-300">Catatan (Opsional)</label>
+            <input id="txNoteInput" type="text" placeholder="Misal: Sisihan uang jajan"
+              class="mt-1.5 w-full px-4 py-3 rounded-2xl bg-white/10 border border-white/20 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-sky-400" />
+          </div>
+
+          <button onclick="submitTransaction()" class="btn-press w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 font-extrabold text-sm text-white shadow-lg shadow-emerald-500/25">
+            Simpan ke Database SQLite
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: GRAFIK PERTUMBUHAN -->
+    <section id="tab-grafik" class="tab-panel hidden space-y-4">
+      <div class="liquid-glass card-interactive rounded-3xl p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-extrabold text-white">Grafik Pertumbuhan</h3>
+            <p class="text-[11px] text-slate-300">Akumulasi saldo dari riwayat setoran</p>
+          </div>
+          <span id="chartGrowthBadge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-sky-500/20 border border-sky-400/35 text-sky-200">
+            0 Transaksi
+          </span>
+        </div>
+
+        <!-- SVG Precision Growth Chart -->
+        <div class="liquid-glass rounded-2xl p-3.5">
+          <svg id="growthChartSvg" viewBox="0 0 360 175" class="w-full h-44 overflow-visible"></svg>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="liquid-glass rounded-2xl p-3.5">
+            <div class="text-[11px] text-slate-300">Rata-rata Setoran</div>
+            <div id="avgDepositDisplay" class="text-sm font-extrabold text-emerald-300 mt-1">Rp 0</div>
+          </div>
+          <div class="liquid-glass rounded-2xl p-3.5">
+            <div class="text-[11px] text-slate-300">Sisa Kekurangan</div>
+            <div id="remainingAmountDisplay" class="text-sm font-extrabold text-sky-300 mt-1">Rp 0</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: SARAN AI & INTELLIGENCE CENTER -->
+    <section id="tab-intel" class="tab-panel hidden space-y-4">
+      <!-- Offline Celengan Intelligence -->
+      <div class="liquid-glass card-interactive rounded-3xl p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <i data-lucide="brain-circuit" class="w-5 h-5 text-purple-300"></i>
+            <h3 class="text-base font-extrabold text-white">Celengan Intelligence</h3>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/25 border border-purple-400/35 text-purple-200">Analisis Otomatis</span>
+        </div>
+
+        <div class="liquid-glass rounded-2xl p-4 flex items-center justify-between">
+          <div>
+            <div class="text-xs text-slate-300">Skor Disiplin Menabung</div>
+            <div id="intelScoreText" class="text-2xl font-extrabold text-white mt-0.5">0 / 100</div>
+            <div id="intelScoreDesc" class="text-[11px] text-sky-300 mt-0.5">Mulai setor untuk analisis</div>
+          </div>
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500/30 to-sky-500/30 border border-white/25 flex items-center justify-center">
+            <i data-lucide="shield-check" class="w-7 h-7 text-emerald-300"></i>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="liquid-glass rounded-2xl p-3.5 space-y-1">
+            <div class="text-xs font-bold text-sky-300">🚀 Simulasi Percepatan (+25%)</div>
+            <p id="intelBoostInsight" class="text-xs text-slate-200 leading-relaxed">-</p>
+          </div>
+          <div class="liquid-glass rounded-2xl p-3.5 space-y-1">
+            <div class="text-xs font-bold text-amber-300">📊 Pola & Kebocoran Saldo</div>
+            <p id="intelLeakInsight" class="text-xs text-slate-200 leading-relaxed">-</p>
+          </div>
+          <div class="liquid-glass rounded-2xl p-3.5 space-y-1">
+            <div class="text-xs font-bold text-emerald-300">💡 Rekomendasi Harian</div>
+            <p id="intelActionAdvice" class="text-xs text-slate-200 leading-relaxed">-</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Online AI Product & Strategy Advisor -->
+      <div class="liquid-glass card-interactive rounded-3xl p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <i data-lucide="sparkles" class="w-5 h-5 text-sky-300"></i>
+            <h3 class="text-base font-extrabold text-white">Rekomendasi AI Online</h3>
+          </div>
+          <span id="aiOnlineBadge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 border border-emerald-400/35 text-emerald-200">Siap</span>
+        </div>
+        <p class="text-xs text-slate-300">
+          Minta rekomendasi barang terbaik sesuai budget targetmu atau strategi menabung cepat dari AI.
+        </p>
+        <div class="flex gap-2">
+          <input id="aiPromptInput" type="text" placeholder="Tanya saran (kosongkan untuk auto-analisis target)..."
+            class="flex-1 px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/20 text-xs text-white placeholder:text-slate-400 focus:outline-none focus:border-sky-400" />
+          <button id="askAiBtn" onclick="askOnlineAI()" class="btn-press px-4 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-500 text-xs font-bold text-white">
+            Tanya AI
+          </button>
+        </div>
+        <div id="aiResponseBox" class="liquid-glass rounded-2xl p-3.5 text-xs text-slate-200 leading-relaxed whitespace-pre-line">
+          Ketuk tombol "Tanya AI" untuk mendapatkan rekomendasi produk & tips hemat sesuai target aktifmu.
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: RIWAYAT & SQL VIEW -->
+    <section id="tab-riwayat" class="tab-panel hidden space-y-4">
+      <div class="liquid-glass rounded-3xl p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-extrabold text-white">Riwayat Transaksi</h3>
+          <span id="dbRowCount" class="text-[11px] font-semibold text-slate-300">0 baris SQL</span>
+        </div>
+        <div id="txHistoryList" class="space-y-2.5"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clamped Liquid Glass Bottom Dock (5 Tabs) -->
+  <nav id="glassDock" class="glass-dock flex items-center">
+    <div id="zoomLens" class="zoom-lens"></div>
+    <button onclick="switchTab(0, 'target')" class="nav-btn active" data-index="0">
+      <i data-lucide="target" class="w-4 h-4"></i>
+      <span>Target</span>
+    </button>
+    <button onclick="switchTab(1, 'nabung')" class="nav-btn" data-index="1">
+      <i data-lucide="plus-circle" class="w-4 h-4"></i>
+      <span>Nabung</span>
+    </button>
+    <button onclick="switchTab(2, 'grafik')" class="nav-btn" data-index="2">
+      <i data-lucide="bar-chart-2" class="w-4 h-4"></i>
+      <span>Grafik</span>
+    </button>
+    <button onclick="switchTab(3, 'intel')" class="nav-btn" data-index="3">
+      <i data-lucide="sparkles" class="w-4 h-4"></i>
+      <span>Saran AI</span>
+    </button>
+    <button onclick="switchTab(4, 'riwayat')" class="nav-btn" data-index="4">
+      <i data-lucide="history" class="w-4 h-4"></i>
+      <span>Riwayat</span>
+    </button>
+  </nav>
+
+  <!-- Modal Create Target (With Photo Upload) -->
+  <div id="targetModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/65 backdrop-blur-md">
+    <div class="liquid-glass w-full max-w-sm rounded-3xl p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-white">Target Impian Baru</h3>
+        <button onclick="closeNewTargetModal()" class="btn-press p-1.5 rounded-xl bg-white/10 text-slate-300">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="space-y-3">
+        <!-- Photo Picker -->
+        <div>
+          <label class="text-xs font-semibold text-slate-300">Foto Barang / Impian (Opsional)</label>
+          <label for="newTargetPhotoInput" class="btn-press mt-1.5 flex flex-col items-center justify-center w-full h-28 rounded-2xl bg-white/5 border border-dashed border-white/25 overflow-hidden cursor-pointer relative">
+            <img id="newTargetPhotoPreview" src="" class="hidden w-full h-full object-cover" />
+            <div id="newTargetPhotoPlaceholder" class="flex flex-col items-center gap-1 text-slate-300">
+              <i data-lucide="image-plus" class="w-6 h-6 text-sky-300"></i>
+              <span class="text-[11px]">Ketuk untuk pilih foto dari galeri</span>
+            </div>
+          </label>
+          <input id="newTargetPhotoInput" type="file" accept="image/*" class="hidden" onchange="previewNewTargetPhoto(event)" />
+        </div>
+
+        <div>
+          <label class="text-xs font-semibold text-slate-300">Nama Tujuan</label>
+          <input id="newTargetName" type="text" placeholder="Contoh: Rakit PC Gaming"
+            class="mt-1 w-full px-4 py-3 rounded-2xl bg-white/10 border border-white/20 text-sm text-white focus:outline-none focus:border-sky-400" />
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-300">Nominal Target (Rp)</label>
+          <input id="newTargetGoal" type="number" inputmode="numeric" placeholder="Contoh: 8000000"
+            class="mt-1 w-full px-4 py-3 rounded-2xl bg-white/10 border border-white/20 text-sm text-white focus:outline-none focus:border-sky-400" />
+        </div>
+        <div>
+          <label class="text-xs font-semibold text-slate-300">Rencana Setoran Harian (Rp)</label>
+          <input id="newTargetDaily" type="number" inputmode="numeric" placeholder="Contoh: 50000"
+            class="mt-1 w-full px-4 py-3 rounded-2xl bg-white/10 border border-white/20 text-sm text-white focus:outline-none focus:border-sky-400" />
+        </div>
+        <button onclick="createTargetFromModal()" class="btn-press w-full py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-500 font-bold text-sm text-white">
+          Simpan Target
+        </button>
+      </div>
     </div>
+  </div>
 
-    <script>
-        function refreshIcons() {
-            if (typeof lucide !== 'undefined' && lucide.createIcons) {
-                try { lucide.createIcons(); } catch (e) {}
-            }
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full liquid-glass text-xs font-bold text-white opacity-0 pointer-events-none transition-all duration-300">
+    Tersimpan!
+  </div>
+
+  <script>
+    /* =====================================================================
+       WEB AUDIO SYNTHESIZER (OFFLINE-SAFE SOUND EFFECTS)
+       ===================================================================== */
+    let soundEnabled = localStorage.getItem('celenganSound') !== 'off';
+    let audioCtx = null;
+
+    function playSound(type = 'tap') {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
         }
+        if (!audioCtx) return;
+        if (audioCtx.state === 'suspended') audioCtx.resume();
 
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./sw.js').catch(() => {});
-            });
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'coin') {
+          // Crisp dual-tone coin chime
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(987.77, now); // B5
+          osc.frequency.setValueAtTime(1318.51, now + 0.08); // E6
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        } else if (type === 'withdraw') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(220, now + 0.22);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        } else {
+          // Subtle glass tap
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(620, now);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.start(now);
+          osc.stop(now + 0.06);
         }
-
-        if (localStorage.getItem('theme') === 'light') {
-            document.documentElement.classList.remove('dark');
-        }
-
-        const TAB_KEYS = ['target', 'transaction', 'analytics', 'ai', 'history'];
-        let currentTabIndex = 0;
-        let currentFilter = 'all';
-        let soundEnabled = true;
-        let tempNewTargetImage = '';
-        let tempEditImage = '';
-
-        const DEFAULT_TARGET_IMG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23064e3b'/%3E%3Cstop offset='50%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%231e1b4b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='500' fill='url(%23g)'/%3E%3Ccircle cx='620' cy='120' r='180' fill='%2310b981' fill-opacity='0.15'/%3E%3Ccircle cx='180' cy='400' r='220' fill='%2338bdf8' fill-opacity='0.12'/%3E%3Ctext x='400' y='265' font-size='110' text-anchor='middle'%3E%F0%9F%90%B7%3C/text%3E%3C/svg%3E";
-
-        // Default state kosong (targets: []) sehingga pengguna baru langsung disuguhi layar "Apa Tujuan Nabungmu?"
-        const defaultState = {
-            activeTargetId: null,
-            streak: { count: 0, lastSaveDate: null, penaltyActive: false },
-            targets: []
-        };
-
-        let appState = (() => {
-            try {
-                const raw = localStorage.getItem('celengan_impian_v5');
-                if (!raw) return defaultState;
-                const parsed = JSON.parse(raw);
-                if (!parsed.streak) parsed.streak = { count: 0, lastSaveDate: null, penaltyActive: false };
-                if (!Array.isArray(parsed.targets)) parsed.targets = [];
-                return parsed;
-            } catch (e) {
-                return defaultState;
-            }
-        })();
-
-        // Quick Start dari layar pembuka
-        function quickStartTarget(name, amount, days) {
-            const daily = Math.ceil(amount / days);
-            const newT = {
-                id: 'target_' + Date.now(),
-                name,
-                amount,
-                daysPlan: days,
-                dailyPlan: daily,
-                image: DEFAULT_TARGET_IMG,
-                transactions: []
-            };
-            appState.targets.push(newT);
-            appState.activeTargetId = newT.id;
-            saveData();
-            renderUI();
-            selectTabByIndex(0);
-            showToast(`Target "${name}" siap ditabung!`);
-        }
-
-        // Draggable Floating Glass Lens Logic
-        function initDraggableDock() {
-            const dock = document.getElementById('floatingDock');
-            const lens = document.getElementById('navLens');
-            const items = dock.querySelectorAll('.dock-item');
-            let isDragging = false;
-
-            function getDockMetrics() {
-                const rect = dock.getBoundingClientRect();
-                const padding = 5;
-                const innerWidth = rect.width - padding * 2;
-                const itemWidth = innerWidth / 5;
-                return { rect, padding, innerWidth, itemWidth };
-            }
-
-            function moveLensToIndex(index, animate = true) {
-                const { itemWidth } = getDockMetrics();
-                if (!animate) lens.style.transition = 'none';
-                else lens.style.transition = 'transform 0.35s cubic-bezier(0.22, 1.25, 0.36, 1), scale 0.2s ease';
-                lens.style.transform = `translate3d(${index * itemWidth}px, 0, 0)`;
-            }
-
-            function handlePointerMove(clientX) {
-                const { rect, padding, innerWidth, itemWidth } = getDockMetrics();
-                let relX = clientX - rect.left - padding - (itemWidth / 2);
-                const maxOffset = Math.max(0, innerWidth - itemWidth);
-                relX = Math.max(0, Math.min(relX, maxOffset));
-
-                lens.style.transition = 'none';
-                lens.style.transform = `translate3d(${relX}px, 0, 0)`;
-
-                const hoveredIndex = Math.max(0, Math.min(4, Math.round(relX / itemWidth)));
-                items.forEach((btn, idx) => {
-                    if (idx === hoveredIndex) btn.classList.add('active');
-                    else btn.classList.remove('active');
-                });
-                return hoveredIndex;
-            }
-
-            dock.addEventListener('pointerdown', (e) => {
-                isDragging = true;
-                lens.classList.add('dragging');
-                dock.setPointerCapture(e.pointerId);
-                handlePointerMove(e.clientX);
-            });
-
-            dock.addEventListener('pointermove', (e) => {
-                if (!isDragging) return;
-                handlePointerMove(e.clientX);
-            });
-
-            dock.addEventListener('pointerup', (e) => {
-                if (!isDragging) return;
-                isDragging = false;
-                lens.classList.remove('dragging');
-                const targetIdx = handlePointerMove(e.clientX);
-                selectTabByIndex(targetIdx);
-            });
-
-            dock.addEventListener('pointercancel', () => {
-                isDragging = false;
-                lens.classList.remove('dragging');
-                moveLensToIndex(currentTabIndex, true);
-            });
-
-            window.addEventListener('resize', () => moveLensToIndex(currentTabIndex, false));
-        }
-
-        function selectTabByIndex(index) {
-            index = Math.max(0, Math.min(index, TAB_KEYS.length - 1));
-            currentTabIndex = index;
-            const tabName = TAB_KEYS[index];
-
-            const dock = document.getElementById('floatingDock');
-            const lens = document.getElementById('navLens');
-            const itemWidth = (dock.getBoundingClientRect().width - 10) / 5;
-            lens.style.transition = 'transform 0.35s cubic-bezier(0.22, 1.25, 0.36, 1), scale 0.2s ease';
-            lens.style.transform = `translate3d(${index * itemWidth}px, 0, 0)`;
-
-            const items = document.querySelectorAll('.dock-item');
-            items.forEach((btn, idx) => {
-                if (idx === index) btn.classList.add('active');
-                else btn.classList.remove('active');
-            });
-
-            TAB_KEYS.forEach(p => {
-                const el = document.getElementById(`tabContent-${p}`);
-                if (p === tabName) el.classList.remove('hidden');
-                else el.classList.add('hidden');
-            });
-
-            if (tabName === 'analytics') {
-                setTimeout(renderGrowthChart, 60);
-            }
-            if (tabName === 'ai') {
-                checkOnlineStatus();
-                renderIntelligenceCenter();
-                const t = getActiveTarget();
-                if (t && !document.getElementById('aiItemInput').value) {
-                    document.getElementById('aiItemInput').value = t.name;
-                    document.getElementById('aiBudgetInput').value = t.amount;
-                    document.getElementById('aiDaysInput').value = t.daysPlan || 60;
-                }
-            }
-            refreshIcons();
-        }
-
-        function renderIntelligenceCenter() {
-            const targetObj = getActiveTarget();
-            if (!targetObj) return;
-
-            const stats = calculateStats(targetObj);
-            const incomes = targetObj.transactions.filter(t => t.type === 'income');
-            const expenses = targetObj.transactions.filter(t => t.type === 'expense');
-            const streakCount = appState.streak.count || 0;
-            const isPenalty = appState.streak.penaltyActive;
-
-            let score = 20;
-            if (incomes.length > 0) score += Math.min(30, incomes.length * 5);
-            if (streakCount > 0 && !isPenalty) score += Math.min(25, streakCount * 5);
-            if (stats.rawPercentage > 0) score += Math.min(25, Math.round(stats.rawPercentage * 0.25));
-            if (expenses.length > 0) score -= Math.min(20, expenses.length * 7);
-            if (isPenalty) score -= 15;
-            score = Math.max(5, Math.min(100, score));
-
-            const scoreEl = document.getElementById('intelScoreValue');
-            const gradeEl = document.getElementById('intelScoreGrade');
-            const barEl = document.getElementById('intelScoreBar');
-            if (scoreEl) {
-                scoreEl.textContent = score;
-                barEl.style.width = `${score}%`;
-                if (score >= 80) {
-                    gradeEl.textContent = 'Sangat Disiplin';
-                    gradeEl.className = 'px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-emerald-500/20 text-emerald-600 dark:text-emerald-400';
-                    barEl.className = 'h-full bg-emerald-500 rounded-full transition-all duration-700';
-                } else if (score >= 50) {
-                    gradeEl.textContent = 'Cukup Stabil';
-                    gradeEl.className = 'px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-sky-500/20 text-sky-600 dark:text-sky-400';
-                    barEl.className = 'h-full bg-sky-500 rounded-full transition-all duration-700';
-                } else {
-                    gradeEl.textContent = 'Perlu Ditingkatkan';
-                    gradeEl.className = 'px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-amber-500/20 text-amber-600 dark:text-amber-400';
-                    barEl.className = 'h-full bg-amber-500 rounded-full transition-all duration-700';
-                }
-            }
-
-            const predDateEl = document.getElementById('intelPredictedDate');
-            const velocityEl = document.getElementById('intelVelocityText');
-            const dailyRate = Number(targetObj.dailyPlan) || stats.avgPerDeposit || 0;
-
-            if (stats.currentBalance >= targetObj.amount) {
-                predDateEl.textContent = 'Sudah Tercapai! 🎉';
-                velocityEl.textContent = `Selamat! Target "${targetObj.name}" sudah terkumpul 100%. Kamu siap mewujudkannya sekarang.`;
-            } else if (dailyRate > 0) {
-                const daysNeeded = Math.ceil(stats.remainingAmount / dailyRate);
-                const futureDate = new Date();
-                futureDate.setDate(futureDate.getDate() + daysNeeded);
-                const formattedFuture = futureDate.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
-                predDateEl.textContent = formattedFuture;
-                velocityEl.textContent = `Dengan laju ${formatRupiah(dailyRate)}/hari, kurang ${formatRupiah(stats.remainingAmount)} lagi (${daysNeeded} hari menuju target).`;
-            } else {
-                predDateEl.textContent = 'Menunggu Setoran';
-                velocityEl.textContent = 'Lakukan setoran pertama atau atur rencana harian agar Intelligence bisa memprediksi tanggal lunas.';
-            }
-
-            const insights = [];
-
-            if (incomes.length >= 2) {
-                const dayNames = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
-                const dayCounts = {};
-                incomes.forEach(t => {
-                    const d = dayNames[new Date(t.date).getDay()];
-                    dayCounts[d] = (dayCounts[d] || 0) + 1;
-                });
-                const bestDay = Object.keys(dayCounts).reduce((a, b) => dayCounts[a] > dayCounts[b] ? a : b);
-                insights.push({
-                    icon: 'calendar-heart',
-                    color: 'text-sky-500',
-                    title: `Pola Nabung Terkuat: Hari ${bestDay}`,
-                    desc: `Kamu paling sering menyetor tabungan di hari ${bestDay}. Pasang pengingat rutin di hari tersebut agar progres makin cepat!`
-                });
-            }
-
-            if (stats.remainingAmount > 0 && dailyRate > 0) {
-                const boostedDaily = Math.ceil(dailyRate * 1.25);
-                const normalDays = Math.ceil(stats.remainingAmount / dailyRate);
-                const boostedDays = Math.ceil(stats.remainingAmount / boostedDaily);
-                const savedDays = Math.max(1, normalDays - boostedDays);
-                insights.push({
-                    icon: 'zap',
-                    color: 'text-amber-500',
-                    title: `Simulasi Percepatan (+25%)`,
-                    desc: `Jika kamu menaikkan setoran harian menjadi ${formatRupiah(boostedDaily)}, targetmu akan tercapai ${savedDays} hari lebih cepat!`
-                });
-            }
-
-            if (expenses.length > 0) {
-                const totalWithdrawn = expenses.reduce((sum, e) => sum + Number(e.amount), 0);
-                insights.push({
-                    icon: 'shield-alert',
-                    color: 'text-rose-500',
-                    title: `Deteksi Kebocoran Tabungan`,
-                    desc: `Tercatat ${expenses.length}x penarikan senilai total ${formatRupiah(totalWithdrawn)}. Hindari menarik saldo agar prediksi tanggal tercapai tidak mundur.`
-                });
-            } else if (incomes.length > 0) {
-                insights.push({
-                    icon: 'shield-check',
-                    color: 'text-emerald-500',
-                    title: `Zero Leakage (Tanpa Penarikan)`,
-                    desc: `Luar biasa! Kamu belum pernah menarik saldo dari target ini sama sekali. Pertahankan konsistensi brankasmu.`
-                });
-            }
-
-            if (isPenalty) {
-                const req2x = (Number(targetObj.dailyPlan) || 10000) * 2;
-                insights.push({
-                    icon: 'flame',
-                    color: 'text-rose-500',
-                    title: `Misi Pemulihan Streak`,
-                    desc: `Setor ${formatRupiah(req2x)} (2x lipat) hari ini untuk menyelamatkan rekor streak dan menaikkan Skor Disiplinmu.`
-                });
-            }
-
-            const listEl = document.getElementById('intelInsightsList');
-            if (listEl) {
-                listEl.innerHTML = insights.map(item => `
-                    <div class="p-3.5 rounded-2xl liquid-pill flex items-start gap-3">
-                        <div class="w-8 h-8 rounded-xl liquid-pill ${item.color} flex items-center justify-center shrink-0 mt-0.5">
-                            <i data-lucide="${item.icon}" class="w-4 h-4"></i>
-                        </div>
-                        <div>
-                            <p class="text-xs font-bold text-slate-900 dark:text-white">${item.title}</p>
-                            <p class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5 leading-relaxed">${item.desc}</p>
-                        </div>
-                    </div>
-                `).join('');
-            }
-        }
-
-        function saveData() {
-            try {
-                localStorage.setItem('celengan_impian_v5', JSON.stringify(appState));
-            } catch (e) {
-                showToast("Penyimpanan penuh!", "error");
-            }
-        }
-
-        function getTodayStr() {
-            const d = new Date();
-            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-        }
-
-        function getYesterdayStr() {
-            const d = new Date();
-            d.setDate(d.getDate() - 1);
-            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-        }
-
-        function evaluateStreakStatus() {
-            const today = getTodayStr();
-            const yesterday = getYesterdayStr();
-            const last = appState.streak.lastSaveDate;
-
-            if (!last) {
-                appState.streak.count = 0;
-                appState.streak.penaltyActive = false;
-                return;
-            }
-
-            if (last === today || last === yesterday) {
-                appState.streak.penaltyActive = false;
-            } else {
-                if (appState.streak.count > 0) {
-                    appState.streak.penaltyActive = true;
-                }
-            }
-        }
-
-        function updateStreakOnSave(amountSaved) {
-            const today = getTodayStr();
-            const yesterday = getYesterdayStr();
-            const last = appState.streak.lastSaveDate;
-            const activeTarget = getActiveTarget();
-            const plannedDaily = activeTarget && activeTarget.dailyPlan ? Number(activeTarget.dailyPlan) : 10000;
-
-            if (last === today) return;
-
-            if (appState.streak.penaltyActive) {
-                const required2x = plannedDaily * 2;
-                if (amountSaved >= required2x) {
-                    appState.streak.count += 1;
-                    appState.streak.lastSaveDate = today;
-                    appState.streak.penaltyActive = false;
-                    showToast(`Streak dipulihkan! 🔥 (${appState.streak.count} Hari)`);
-                } else {
-                    appState.streak.count = 1;
-                    appState.streak.lastSaveDate = today;
-                    appState.streak.penaltyActive = false;
-                    showToast(`Setoran kurang dari 2x lipat (${formatRupiah(required2x)}), streak mulai dari 1 hari!`);
-                }
-            } else if (last === yesterday || !last) {
-                appState.streak.count += 1;
-                appState.streak.lastSaveDate = today;
-            } else {
-                appState.streak.count = 1;
-                appState.streak.lastSaveDate = today;
-            }
-        }
-
-        function getActiveTarget() {
-            return appState.targets.find(t => t.id === appState.activeTargetId) || appState.targets[0] || null;
-        }
-
-        function checkOnlineStatus() {
-            const isOnline = navigator.onLine;
-            const dot = document.getElementById('onlineStatusDot');
-            const text = document.getElementById('onlineStatusText');
-            const aiWarn = document.getElementById('aiOfflineWarning');
-            const aiBadge = document.getElementById('aiConnectionBadge');
-            const aiBtn = document.getElementById('aiSubmitBtn');
-
-            if (isOnline) {
-                dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
-                text.textContent = 'Online • Personal Vault';
-                if (aiWarn) aiWarn.classList.add('hidden');
-                if (aiBadge) {
-                    aiBadge.textContent = 'Online';
-                    aiBadge.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 shrink-0';
-                }
-                if (aiBtn) {
-                    aiBtn.disabled = false;
-                    aiBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-                }
-            } else {
-                dot.className = 'w-2 h-2 rounded-full bg-amber-500';
-                text.textContent = 'Offline Mode • Data Aman Lokal';
-                if (aiWarn) aiWarn.classList.remove('hidden');
-                if (aiBadge) {
-                    aiBadge.textContent = 'Offline';
-                    aiBadge.className = 'px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-600 dark:text-amber-400 shrink-0';
-                }
-                if (aiBtn) {
-                    aiBtn.disabled = true;
-                    aiBtn.classList.add('opacity-50', 'cursor-not-allowed');
-                }
-            }
-        }
-
-        function playSoundEffect(type) {
-            if (!soundEnabled || typeof Tone === 'undefined') return;
-            try {
-                if (Tone.context.state !== 'running') Tone.start();
-                const synth = new Tone.PolySynth(Tone.Synth).toDestination();
-                synth.volume.value = -8;
-                const now = Tone.now();
-                if (type === 'coin') {
-                    synth.triggerAttackRelease("B5", "32n", now);
-                    synth.triggerAttackRelease("E6", "16n", now + 0.08);
-                } else if (type === 'withdraw') {
-                    synth.triggerAttackRelease("E4", "16n", now);
-                    synth.triggerAttackRelease("C4", "16n", now + 0.08);
-                }
-            } catch (e) {}
-        }
-
-        function toggleSound() {
-            soundEnabled = !soundEnabled;
-            const icon = document.getElementById('soundIcon');
-            icon.setAttribute('data-lucide', soundEnabled ? 'volume-2' : 'volume-x');
-            refreshIcons();
-            showToast(soundEnabled ? "Suara aktif" : "Suara dimatikan");
-        }
-
-        function formatRupiah(num) {
-            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(num);
-        }
-
-        function formatDateIndo(dateStr) {
-            return new Date(dateStr).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
-        }
-
-        function calculateStats(targetObj) {
-            if (!targetObj) return { currentBalance: 0, remainingAmount: 0, displayPercentage: '0', rawPercentage: 0, estimationText: '-', planSubText: '', avgPerDeposit: 0, depositCount: 0 };
-            let inc = 0, exp = 0;
-            const incomes = targetObj.transactions.filter(t => t.type === 'income');
-            targetObj.transactions.forEach(t => {
-                if (t.type === 'income') inc += Number(t.amount);
-                else exp += Number(t.amount);
-            });
-
-            const currentBalance = Math.max(0, inc - exp);
-            const targetAmount = Number(targetObj.amount) || 1;
-            const remainingAmount = Math.max(0, targetAmount - currentBalance);
-            const rawPercentage = (currentBalance / targetAmount) * 100;
-            const displayPercentage = Math.min(100, rawPercentage).toFixed(1);
-
-            const avgPerDeposit = incomes.length > 0 ? Math.round(inc / incomes.length) : 0;
-
-            let estimationText = "Atur rencana harian";
-            let planSubText = "";
-            const dailyPlan = Number(targetObj.dailyPlan) || 0;
-
-            if (currentBalance >= targetAmount) {
-                estimationText = "Tercapai! 🎉";
-                planSubText = "Target lunas";
-            } else if (dailyPlan > 0) {
-                const daysLeft = Math.ceil(remainingAmount / dailyPlan);
-                estimationText = `${daysLeft} Hari lagi`;
-                planSubText = `Target ${formatRupiah(dailyPlan)}/hari`;
-            } else if (avgPerDeposit > 0) {
-                const estDeposits = Math.ceil(remainingAmount / avgPerDeposit);
-                estimationText = `±${estDeposits}x setoran lagi`;
-                planSubText = "Berdasarkan rata-rata setor";
-            }
-
-            return {
-                currentBalance,
-                remainingAmount,
-                displayPercentage,
-                rawPercentage,
-                estimationText,
-                planSubText,
-                avgPerDeposit,
-                depositCount: incomes.length
-            };
-        }
-
-        function renderUI() {
-            evaluateStreakStatus();
-            const noTargetEl = document.getElementById('noTargetState');
-            const activeContentEl = document.getElementById('activeAppContent');
-            const navBar = document.getElementById('bottomNavBar');
-
-            if (!appState.targets || appState.targets.length === 0) {
-                noTargetEl.classList.remove('hidden');
-                activeContentEl.classList.add('hidden');
-                navBar.classList.add('hidden');
-                refreshIcons();
-                return;
-            } else {
-                noTargetEl.classList.add('hidden');
-                activeContentEl.classList.remove('hidden');
-                navBar.classList.remove('hidden');
-            }
-
-            if (!appState.activeTargetId || !appState.targets.some(t => t.id === appState.activeTargetId)) {
-                appState.activeTargetId = appState.targets[0].id;
-            }
-
-            const targetObj = getActiveTarget();
-            const stats = calculateStats(targetObj);
-
-            const streakCount = appState.streak.count || 0;
-            const isPenalty = appState.streak.penaltyActive;
-            const todaySaved = appState.streak.lastSaveDate === getTodayStr();
-            const plannedDaily = Number(targetObj.dailyPlan) || 10000;
-
-            document.getElementById('streakTitle').textContent = `${streakCount} Hari Berturut-turut`;
-            const streakIconEl = document.getElementById('streakIconContainer');
-            const penaltyBadge = document.getElementById('streakMultiplierBadge');
-            const penaltyBanner = document.getElementById('streakPenaltyBanner');
-
-            if (isPenalty) {
-                streakIconEl.className = 'w-12 h-12 rounded-2xl bg-rose-500/20 border border-rose-500/40 flex items-center justify-center shrink-0 text-rose-500';
-                penaltyBadge.classList.remove('hidden');
-                penaltyBanner.classList.remove('hidden');
-                document.getElementById('penaltyRequiredAmount').textContent = formatRupiah(plannedDaily * 2);
-                document.getElementById('streakSubtitle').textContent = `Streak mati! Nabung 2x lipat (${formatRupiah(plannedDaily * 2)}) hari ini untuk memulihkan!`;
-            } else if (todaySaved) {
-                streakIconEl.className = 'w-12 h-12 rounded-2xl bg-orange-500/20 border border-orange-500/40 flex items-center justify-center shrink-0 text-orange-500';
-                penaltyBadge.classList.add('hidden');
-                penaltyBanner.classList.add('hidden');
-                document.getElementById('streakSubtitle').textContent = `Mantap! Streak hari ini sudah menyala 🔥`;
-            } else {
-                streakIconEl.className = 'w-12 h-12 rounded-2xl liquid-pill flex items-center justify-center shrink-0 text-slate-400';
-                penaltyBadge.classList.add('hidden');
-                penaltyBanner.classList.add('hidden');
-                document.getElementById('streakSubtitle').textContent = `Nabung hari ini agar streak tetap menyala!`;
-            }
-
-            const tabsContainer = document.getElementById('targetTabsContainer');
-            tabsContainer.innerHTML = '';
-            appState.targets.forEach(t => {
-                const isActive = t.id === appState.activeTargetId;
-                const btn = document.createElement('button');
-                btn.onclick = () => { appState.activeTargetId = t.id; saveData(); renderUI(); };
-                btn.className = isActive 
-                    ? 'px-4 py-2 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold shadow-sm whitespace-nowrap flex items-center gap-1.5'
-                    : 'px-4 py-2 rounded-2xl liquid-pill text-slate-700 dark:text-slate-200 text-xs font-semibold whitespace-nowrap flex items-center gap-1.5';
-                btn.innerHTML = `<i data-lucide="target" class="w-3.5 h-3.5"></i> ${escapeHtml(t.name)}`;
-                tabsContainer.appendChild(btn);
-            });
-
-            document.getElementById('displayTargetName').textContent = targetObj.name;
-            document.getElementById('displayTargetAmount').textContent = formatRupiah(targetObj.amount);
-            const imgEl = document.getElementById('displayTargetImage');
-            imgEl.onerror = () => { imgEl.src = DEFAULT_TARGET_IMG; };
-            imgEl.src = targetObj.image || DEFAULT_TARGET_IMG;
-
-            document.getElementById('displayCurrentBalance').textContent = formatRupiah(stats.currentBalance);
-            document.getElementById('displayRemainingAmount').textContent = formatRupiah(stats.remainingAmount);
-            document.getElementById('displayPercentageBadge').textContent = `${stats.displayPercentage}%`;
-            document.getElementById('progressBar').style.width = `${Math.min(100, stats.rawPercentage)}%`;
-            
-            document.getElementById('displayEstimationDays').textContent = stats.estimationText;
-            document.getElementById('displayPlanSub').textContent = stats.planSubText;
-            document.getElementById('displayDailyAverage').textContent = stats.avgPerDeposit > 0 ? `${formatRupiah(stats.avgPerDeposit)} / setor` : 'Rp 0';
-            document.getElementById('displayFreqSub').textContent = stats.depositCount > 0 ? `Total ${stats.depositCount}x menabung` : 'Belum ada setoran';
-
-            const statusTercapai = document.getElementById('statusTercapai');
-            if (stats.currentBalance >= targetObj.amount) statusTercapai.classList.remove('hidden');
-            else statusTercapai.classList.add('hidden');
-
-            document.getElementById('standaloneDate').value = getTodayStr();
-
-            const defaultDays = targetObj.daysPlan || 90;
-            document.getElementById('calcInputDays').value = defaultDays;
-            calculateFromDays(defaultDays);
-
-            renderGrowthChart();
-            renderTransactions();
-            renderAchievements();
-            renderIntelligenceCenter();
-            refreshIcons();
-        }
-
-        function calculateFromDays(daysVal) {
-            const days = Math.max(1, Number(daysVal) || 1);
-            const targetObj = getActiveTarget();
-            const stats = calculateStats(targetObj);
-            const remaining = stats.remainingAmount > 0 ? stats.remainingAmount : (targetObj ? targetObj.amount : 0);
-
-            const daily = Math.ceil(remaining / days);
-            document.getElementById('calcInputDaily').value = daily;
-            updateCalcCards(daily);
-        }
-
-        function calculateFromDaily(dailyVal) {
-            const daily = Math.max(1, Number(dailyVal) || 1);
-            const targetObj = getActiveTarget();
-            const stats = calculateStats(targetObj);
-            const remaining = stats.remainingAmount > 0 ? stats.remainingAmount : (targetObj ? targetObj.amount : 0);
-
-            const days = Math.ceil(remaining / daily);
-            document.getElementById('calcInputDays').value = days;
-            updateCalcCards(daily);
-        }
-
-        function updateCalcCards(daily) {
-            document.getElementById('simDailyResult').textContent = formatRupiah(daily);
-            document.getElementById('simWeeklyResult').textContent = formatRupiah(daily * 7);
-            document.getElementById('simMonthlyResult').textContent = formatRupiah(daily * 30);
-        }
-
-        function syncNewTargetPlan(source) {
-            const amount = Number(document.getElementById('newTargetAmount').value) || 0;
-            const daysEl = document.getElementById('newTargetDays');
-            const dailyEl = document.getElementById('newTargetDaily');
-            const preview = document.getElementById('newTargetPlanPreview');
-
-            if (amount <= 0) return;
-
-            if (source === 'days' && Number(daysEl.value) > 0) {
-                const daily = Math.ceil(amount / Number(daysEl.value));
-                dailyEl.value = daily;
-                preview.textContent = `Nabung ${formatRupiah(daily)}/hari selama ${daysEl.value} hari.`;
-            } else if (source === 'daily' && Number(dailyEl.value) > 0) {
-                const days = Math.ceil(amount / Number(dailyEl.value));
-                daysEl.value = days;
-                preview.textContent = `Target selesai dalam ${days} hari (${formatRupiah(dailyEl.value)}/hari).`;
-            } else if (source === 'amount') {
-                if (Number(daysEl.value) > 0) {
-                    const daily = Math.ceil(amount / Number(daysEl.value));
-                    dailyEl.value = daily;
-                    preview.textContent = `Nabung ${formatRupiah(daily)}/hari selama ${daysEl.value} hari.`;
-                } else if (Number(dailyEl.value) > 0) {
-                    const days = Math.ceil(amount / Number(dailyEl.value));
-                    daysEl.value = days;
-                    preview.textContent = `Target selesai dalam ${days} hari.`;
-                }
-            }
-        }
-
-        function syncEditTargetPlan(source) {
-            const amount = Number(document.getElementById('editAmount').value) || 0;
-            const daysEl = document.getElementById('editDays');
-            const dailyEl = document.getElementById('editDaily');
-            if (amount <= 0) return;
-
-            if (source === 'days' && Number(daysEl.value) > 0) {
-                dailyEl.value = Math.ceil(amount / Number(daysEl.value));
-            } else if (source === 'daily' && Number(dailyEl.value) > 0) {
-                daysEl.value = Math.ceil(amount / Number(dailyEl.value));
-            } else if (source === 'amount' && Number(daysEl.value) > 0) {
-                dailyEl.value = Math.ceil(amount / Number(daysEl.value));
-            }
-        }
-
-        async function handleAskAI(e) {
-            e.preventDefault();
-            if (!navigator.onLine) {
-                showToast("Mode Offline: Nyalakan data/WiFi untuk memakai AI Product Advisor.", "error");
-                return;
-            }
-
-            const item = document.getElementById('aiItemInput').value.trim();
-            const budget = Number(document.getElementById('aiBudgetInput').value);
-            const days = Number(document.getElementById('aiDaysInput').value);
-            const dailyNeed = Math.ceil(budget / Math.max(1, days));
-
-            const btn = document.getElementById('aiSubmitBtn');
-            const resBox = document.getElementById('aiResultContainer');
-            const resContent = document.getElementById('aiResponseContent');
-
-            btn.disabled = true;
-            btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i> Menganalisis Rekomendasi...`;
-            refreshIcons();
-
-            const prompt = `Saya ingin menabung untuk membeli "${item}" dengan total budget Rp ${budget.toLocaleString('id-ID')} dalam waktu ${days} hari (sekitar Rp ${dailyNeed.toLocaleString('id-ID')} per hari). Berikan 3 rekomendasi merek/tipe produk "${item}" terbaik dan paling worth-it di Indonesia saat ini sesuai harga budget tersebut, beserta alasan singkat dan tips menabungnya. Jawab singkat, padat, rapi dalam Bahasa Indonesia tanpa markdown rumit.`;
-
-            try {
-                const response = await fetch(`https://text.pollinations.ai/${encodeURIComponent(prompt)}`);
-                if (!response.ok) throw new Error("Gagal terhubung ke AI");
-                const text = await response.text();
-
-                resBox.classList.remove('hidden');
-                resContent.innerHTML = text
-                    .split('\n')
-                    .filter(line => line.trim() !== '')
-                    .map(line => `<p>${escapeHtml(line).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')}</p>`)
-                    .join('');
-            } catch (err) {
-                resBox.classList.remove('hidden');
-                resContent.innerHTML = `
-                    <p><strong>Analisis Budgetmu (${formatRupiah(budget)} dalam ${days} hari):</strong></p>
-                    <p>• Setoran harian yang dibutuhkan: <strong>${formatRupiah(dailyNeed)} / hari</strong>.</p>
-                    <p class="text-xs text-amber-500 mt-1">*Koneksi internet terputus atau server AI sedang sibuk. Pastikan data seluler aktif lalu coba lagi.</p>
-                `;
-            } finally {
-                btn.disabled = !navigator.onLine;
-                btn.innerHTML = `<i data-lucide="wand-2" class="w-4 h-4"></i> Minta Rekomendasi AI`;
-                refreshIcons();
-            }
-        }
-
-        function switchTransType(type) {
-            document.getElementById('standaloneTransType').value = type;
-            const btnInc = document.getElementById('btnTabIncome');
-            const btnExp = document.getElementById('btnTabExpense');
-            const submitBtn = document.getElementById('standaloneSubmitBtn');
-
-            if (type === 'income') {
-                btnInc.className = 'py-3 rounded-xl text-xs font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-sm transition flex items-center justify-center gap-2';
-                btnExp.className = 'py-3 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition flex items-center justify-center gap-2';
-                submitBtn.className = 'w-full py-3.5 rounded-2xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-sm shadow-sm transition';
-                submitBtn.textContent = 'Simpan Transaksi Nabung';
-            } else {
-                btnInc.className = 'py-3 rounded-xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 transition flex items-center justify-center gap-2';
-                btnExp.className = 'py-3 rounded-xl text-xs font-bold bg-rose-600 text-white shadow-sm transition flex items-center justify-center gap-2';
-                submitBtn.className = 'w-full py-3.5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-sm transition';
-                submitBtn.textContent = 'Simpan Penarikan Dana';
-            }
-        }
-
-        function setStandaloneQuick(val) {
-            const input = document.getElementById('standaloneAmount');
-            input.value = (Number(input.value) || 0) + val;
-        }
-
-        function handleStandaloneTransSubmit(e) {
-            e.preventDefault();
-            const type = document.getElementById('standaloneTransType').value;
-            const amount = Number(document.getElementById('standaloneAmount').value);
-            const note = document.getElementById('standaloneNote').value.trim();
-            const date = document.getElementById('standaloneDate').value;
-
-            if (amount <= 0) {
-                showToast("Nominal harus lebih dari 0", "error");
-                return;
-            }
-
-            const targetObj = getActiveTarget();
-            const stats = calculateStats(targetObj);
-            if (type === 'expense' && amount > stats.currentBalance) {
-                showToast("Saldo tidak mencukupi untuk ditarik!", "error");
-                return;
-            }
-
-            targetObj.transactions.push({ id: Date.now(), type, amount, note, date });
-            if (type === 'income') {
-                updateStreakOnSave(amount);
-            }
-            saveData();
-            playSoundEffect(type === 'income' ? 'coin' : 'withdraw');
-            
-            document.getElementById('standaloneAmount').value = '';
-            document.getElementById('standaloneNote').value = '';
-            renderUI();
-            selectTabByIndex(0);
-            showToast(type === 'income' ? "Berhasil menabung!" : "Penarikan dicatat!");
-        }
-
-        function renderGrowthChart() {
-            const canvas = document.getElementById('growthChart');
-            if (!canvas) return;
-            const parent = canvas.parentElement;
-            const rect = parent.getBoundingClientRect();
-            if (rect.width <= 0) return;
-
-            const dpr = window.devicePixelRatio || 1;
-            const w = Math.floor(rect.width - 16);
-            const h = Math.floor(rect.height - 16);
-
-            canvas.width = w * dpr;
-            canvas.height = h * dpr;
-            canvas.style.width = w + 'px';
-            canvas.style.height = h + 'px';
-
+      } catch (_) {}
+    }
+
+    function updateSoundIcon() {
+      const icon = document.getElementById('soundIcon');
+      const btn = document.getElementById('soundToggleBtn');
+      if (!icon || !btn) return;
+      icon.setAttribute('data-lucide', soundEnabled ? 'volume-2' : 'volume-x');
+      btn.classList.toggle('text-sky-300', soundEnabled);
+      btn.classList.toggle('text-slate-400', !soundEnabled);
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      localStorage.setItem('celenganSound', soundEnabled ? 'on' : 'off');
+      updateSoundIcon();
+      if (soundEnabled) playSound('coin');
+      showToast(soundEnabled ? 'Efek suara aktif 🔊' : 'Efek suara dimatikan 🔇');
+    }
+
+    /* =====================================================================
+       IMAGE COMPRESSOR & DEFAULT SVG COVER GENERATOR
+       ===================================================================== */
+    const DEFAULT_COVER_SVG = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 360'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230ea5e9' stop-opacity='0.45'/%3E%3Cstop offset='50%25' stop-color='%236366f1' stop-opacity='0.35'/%3E%3Cstop offset='100%25' stop-color='%2310b981' stop-opacity='0.45'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='360' fill='%230b1120'/%3E%3Crect width='800' height='360' fill='url(%23g)'/%3E%3Ccircle cx='650' cy='80' r='120' fill='%2338bdf8' fill-opacity='0.18'/%3E%3Ccircle cx='160' cy='290' r='140' fill='%23a855f7' fill-opacity='0.18'/%3E%3C/svg%3E";
+    let pendingNewTargetPhoto = null;
+
+    function compressImageToDataURL(file, maxWidth = 720, quality = 0.78) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
             const ctx = canvas.getContext('2d');
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            ctx.clearRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = () => resolve(e.target.result);
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
 
-            const targetObj = getActiveTarget();
-            if (!targetObj || targetObj.transactions.length === 0) {
-                ctx.fillStyle = '#94a3b8';
-                ctx.font = '12px Inter, sans-serif';
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText('Belum ada data grafik', w / 2, h / 2);
-                return;
-            }
+    async function previewNewTargetPhoto(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      pendingNewTargetPhoto = await compressImageToDataURL(file);
+      const preview = document.getElementById('newTargetPhotoPreview');
+      const placeholder = document.getElementById('newTargetPhotoPlaceholder');
+      preview.src = pendingNewTargetPhoto;
+      preview.classList.remove('hidden');
+      placeholder.classList.add('hidden');
+      playSound('tap');
+    }
 
-            const sorted = [...targetObj.transactions].sort((a, b) => new Date(a.date) - new Date(b.date) || a.id - b.id);
-            let running = 0;
-            const points = sorted.map(t => {
-                running += (t.type === 'income' ? Number(t.amount) : -Number(t.amount));
-                return Math.max(0, running);
+    async function handleUpdateTargetPhoto(event) {
+      const file = event.target.files?.[0];
+      const target = getActiveTarget();
+      if (!file || !target) return;
+      const dataUrl = await compressImageToDataURL(file);
+      target.photo = dataUrl;
+      await upsertRecord('targets', target);
+      playSound('coin');
+      showToast('Foto target diperbarui!');
+      renderApp();
+    }
+
+    /* =====================================================================
+       SQLITE-STYLE RELATIONAL STORAGE ENGINE (IndexedDB + Relational Tables)
+       ===================================================================== */
+    const DB_NAME = 'CelenganImpian_SQLiteVault';
+    const DB_VERSION = 1;
+    let dbInstance = null;
+    let state = {
+      targets: [],
+      transactions: [],
+      activeTargetId: null,
+      txType: 'in',
+      currentTab: 0
+    };
+
+    function openSQLiteVault() {
+      return new Promise((resolve) => {
+        if (!window.indexedDB) {
+          const raw = localStorage.getItem(DB_NAME);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            state.targets = parsed.targets || [];
+            state.transactions = parsed.transactions || [];
+          }
+          resolve(null);
+          return;
+        }
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains('targets')) {
+            db.createObjectStore('targets', { keyPath: 'id' });
+          }
+          if (!db.objectStoreNames.contains('transactions')) {
+            const txStore = db.createObjectStore('transactions', { keyPath: 'id' });
+            txStore.createIndex('targetId', 'targetId', { unique: false });
+          }
+        };
+        req.onsuccess = (e) => {
+          dbInstance = e.target.result;
+          resolve(dbInstance);
+        };
+        req.onerror = () => resolve(null);
+      });
+    }
+
+    async function loadAllTables() {
+      if (!dbInstance) return;
+      state.targets = await new Promise((res) => {
+        const tx = dbInstance.transaction('targets', 'readonly');
+        const req = tx.objectStore('targets').getAll();
+        req.onsuccess = () => res(req.result || []);
+        req.onerror = () => res([]);
+      });
+      state.transactions = await new Promise((res) => {
+        const tx = dbInstance.transaction('transactions', 'readonly');
+        const req = tx.objectStore('transactions').getAll();
+        req.onsuccess = () => res(req.result || []);
+        req.onerror = () => res([]);
+      });
+    }
+
+    function upsertRecord(table, record) {
+      if (!dbInstance) {
+        localStorage.setItem(DB_NAME, JSON.stringify({ targets: state.targets, transactions: state.transactions }));
+        return Promise.resolve();
+      }
+      return new Promise((res) => {
+        const tx = dbInstance.transaction(table, 'readwrite');
+        tx.objectStore(table).put(record);
+        tx.oncomplete = () => res();
+      });
+    }
+
+    function deleteRecord(table, id) {
+      if (!dbInstance) {
+        localStorage.setItem(DB_NAME, JSON.stringify({ targets: state.targets, transactions: state.transactions }));
+        return Promise.resolve();
+      }
+      return new Promise((res) => {
+        const tx = dbInstance.transaction(table, 'readwrite');
+        tx.objectStore(table).delete(id);
+        tx.oncomplete = () => res();
+      });
+    }
+
+    /* =====================================================================
+       CLAMPED ZOOM LENS NAVIGATION
+       ===================================================================== */
+    function updateZoomLens(index) {
+      const dock = document.getElementById('glassDock');
+      const lens = document.getElementById('zoomLens');
+      const buttons = dock.querySelectorAll('.nav-btn');
+      if (!dock || !lens || !buttons.length) return;
+
+      const padding = 6;
+      const innerWidth = dock.clientWidth - padding * 2;
+      const tabWidth = innerWidth / buttons.length;
+      const rawX = index * tabWidth;
+      const clampedX = Math.max(0, Math.min(rawX, innerWidth - tabWidth));
+
+      lens.style.width = `${tabWidth}px`;
+      lens.style.transform = `translate3d(${clampedX}px, 0, 0)`;
+
+      buttons.forEach((btn, i) => {
+        btn.classList.toggle('active', i === index);
+      });
+    }
+
+    function switchTab(index, tabName) {
+      if (state.currentTab !== index) playSound('tap');
+      state.currentTab = index;
+      updateZoomLens(index);
+
+      if (state.targets.length === 0) return;
+
+      document.querySelectorAll('.tab-panel').forEach((panel) => panel.classList.add('hidden'));
+      const activePanel = document.getElementById(`tab-${tabName}`);
+      if (activePanel) activePanel.classList.remove('hidden');
+
+      if (tabName === 'grafik') {
+        const target = getActiveTarget();
+        if (target) renderGrowthChart(target);
+      }
+    }
+
+    /* =====================================================================
+       CORE LOGIC: STREAK, 2X PENALTY, GRAFIK, AI & UI RENDERING
+       ===================================================================== */
+    function formatRupiah(num) {
+      return 'Rp ' + Math.round(num || 0).toLocaleString('id-ID');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', '-translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    function getActiveTarget() {
+      if (!state.targets.length) return null;
+      return state.targets.find((t) => t.id === state.activeTargetId) || state.targets[0];
+    }
+
+    function checkStreakPenalty(target) {
+      if (!target || !target.lastDate) return { missedDays: 0, multiplier: 1 };
+      const last = new Date(target.lastDate);
+      const now = new Date();
+      last.setHours(0, 0, 0, 0);
+      now.setHours(0, 0, 0, 0);
+      const diffDays = Math.floor((now - last) / (1000 * 60 * 60 * 24));
+      if (diffDays > 1) {
+        return { missedDays: diffDays - 1, multiplier: 2 };
+      }
+      return { missedDays: 0, multiplier: 1 };
+    }
+
+    async function quickCreateTarget(name, goal, dailyPlan, photo = null) {
+      const newTarget = {
+        id: 'tgt_' + Date.now(),
+        name,
+        goal,
+        dailyPlan,
+        photo: photo || DEFAULT_COVER_SVG,
+        saved: 0,
+        streak: 0,
+        lastDate: null,
+        createdAt: new Date().toISOString()
+      };
+      state.targets.push(newTarget);
+      state.activeTargetId = newTarget.id;
+      await upsertRecord('targets', newTarget);
+      playSound('coin');
+      showToast(`Target "${name}" dibuat!`);
+      renderApp();
+    }
+
+    function openNewTargetModal() {
+      playSound('tap');
+      pendingNewTargetPhoto = null;
+      const preview = document.getElementById('newTargetPhotoPreview');
+      const placeholder = document.getElementById('newTargetPhotoPlaceholder');
+      preview.src = '';
+      preview.classList.add('hidden');
+      placeholder.classList.remove('hidden');
+      document.getElementById('targetModal').classList.remove('hidden');
+      document.getElementById('targetModal').classList.add('flex');
+    }
+
+    function closeNewTargetModal() {
+      document.getElementById('targetModal').classList.add('hidden');
+      document.getElementById('targetModal').classList.remove('flex');
+    }
+
+    async function createTargetFromModal() {
+      const name = document.getElementById('newTargetName').value.trim();
+      const goal = parseInt(document.getElementById('newTargetGoal').value, 10);
+      const dailyPlan = parseInt(document.getElementById('newTargetDaily').value, 10) || 25000;
+
+      if (!name || !goal || goal <= 0) {
+        showToast('Isi nama dan nominal target!');
+        return;
+      }
+      const chosenPhoto = pendingNewTargetPhoto;
+      document.getElementById('newTargetName').value = '';
+      document.getElementById('newTargetGoal').value = '';
+      document.getElementById('newTargetDaily').value = '';
+      closeNewTargetModal();
+      await quickCreateTarget(name, goal, dailyPlan, chosenPhoto);
+    }
+
+    async function deleteActiveTarget() {
+      const target = getActiveTarget();
+      if (!target) return;
+      state.targets = state.targets.filter((t) => t.id !== target.id);
+      state.transactions = state.transactions.filter((tx) => tx.targetId !== target.id);
+      await deleteRecord('targets', target.id);
+      state.activeTargetId = state.targets[0]?.id || null;
+      playSound('withdraw');
+      showToast('Target dihapus');
+      renderApp();
+    }
+
+    function setTxType(type) {
+      playSound('tap');
+      state.txType = type;
+      const inBtn = document.getElementById('modeInBtn');
+      const outBtn = document.getElementById('modeOutBtn');
+      if (type === 'in') {
+        inBtn.className = 'btn-press py-2.5 rounded-xl text-xs font-bold bg-emerald-500/30 border border-emerald-400/40 text-white';
+        outBtn.className = 'btn-press py-2.5 rounded-xl text-xs font-bold text-slate-300';
+      } else {
+        outBtn.className = 'btn-press py-2.5 rounded-xl text-xs font-bold bg-rose-500/30 border border-rose-400/40 text-white';
+        inBtn.className = 'btn-press py-2.5 rounded-xl text-xs font-bold text-slate-300';
+      }
+    }
+
+    function addQuickNominal(val) {
+      playSound('tap');
+      const input = document.getElementById('txAmountInput');
+      const curr = parseInt(input.value, 10) || 0;
+      input.value = curr + val;
+    }
+
+    async function submitTransaction() {
+      const target = getActiveTarget();
+      if (!target) {
+        showToast('Buat target dulu!');
+        return;
+      }
+      const amount = parseInt(document.getElementById('txAmountInput').value, 10);
+      const note = document.getElementById('txNoteInput').value.trim();
+
+      if (!amount || amount <= 0) {
+        showToast('Masukkan nominal yang valid');
+        return;
+      }
+
+      if (state.txType === 'out' && amount > target.saved) {
+        showToast('Saldo tidak mencukupi!');
+        return;
+      }
+
+      const todayStr = new Date().toISOString().split('T')[0];
+      if (state.txType === 'in') {
+        const penalty = checkStreakPenalty(target);
+        if (penalty.missedDays > 0) {
+          target.streak = 1;
+        } else if (target.lastDate !== todayStr) {
+          target.streak = (target.streak || 0) + 1;
+        }
+        target.lastDate = todayStr;
+        target.saved += amount;
+        playSound('coin');
+        if (window.confetti && target.saved >= target.goal) {
+          confetti({ particleCount: 75, spread: 65, origin: { y: 0.6 } });
+        }
+      } else {
+        target.saved = Math.max(0, target.saved - amount);
+        playSound('withdraw');
+      }
+
+      const txRecord = {
+        id: 'tx_' + Date.now(),
+        targetId: target.id,
+        type: state.txType,
+        amount,
+        note: note || (state.txType === 'in' ? 'Setoran Tabungan' : 'Penarikan Saldo'),
+        timestamp: new Date().toISOString()
+      };
+
+      state.transactions.unshift(txRecord);
+      await upsertRecord('targets', target);
+      await upsertRecord('transactions', txRecord);
+
+      document.getElementById('txAmountInput').value = '';
+      document.getElementById('txNoteInput').value = '';
+      showToast(state.txType === 'in' ? 'Berhasil ditabung!' : 'Penarikan dicatat');
+      switchTab(0, 'target');
+      renderApp();
+    }
+
+    /* =====================================================================
+       PRECISION SVG GROWTH CHART RENDERER
+       ===================================================================== */
+    function renderGrowthChart(target) {
+      const svg = document.getElementById('growthChartSvg');
+      if (!svg) return;
+
+      const txs = state.transactions
+        .filter((t) => t.targetId === target.id)
+        .slice()
+        .reverse();
+
+      const deposits = txs.filter((t) => t.type === 'in');
+      const avgDep = deposits.length ? deposits.reduce((a, b) => a + b.amount, 0) / deposits.length : 0;
+      const remaining = Math.max(0, target.goal - target.saved);
+
+      document.getElementById('chartGrowthBadge').textContent = `${txs.length} Transaksi`;
+      document.getElementById('avgDepositDisplay').textContent = formatRupiah(avgDep);
+      document.getElementById('remainingAmountDisplay').textContent = formatRupiah(remaining);
+
+      const width = 360;
+      const height = 175;
+      const padL = 16;
+      const padR = 16;
+      const padT = 22;
+      const padB = 26;
+      const plotW = width - padL - padR;
+      const plotH = height - padT - padB;
+
+      // Build cumulative series
+      const points = [{ label: 'Awal', val: 0 }];
+      let running = 0;
+      txs.forEach((tx, idx) => {
+        running = tx.type === 'in' ? running + tx.amount : Math.max(0, running - tx.amount);
+        points.push({ label: `#${idx + 1}`, val: running });
+      });
+
+      const maxVal = Math.max(target.goal, ...points.map((p) => p.val), 1000);
+      const goalY = padT + plotH - (target.goal / maxVal) * plotH;
+
+      let svgHtml = `
+        <defs>
+          <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.0"/>
+          </linearGradient>
+        </defs>
+        <line x1="${padL}" y1="${goalY}" x2="${width - padR}" y2="${goalY}" stroke="#10b981" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.7" />
+        <text x="${width - padR}" y="${Math.max(12, goalY - 5)}" fill="#6ee7b7" font-size="9.5" font-weight="700" text-anchor="end">Target: ${formatRupiah(target.goal)}</text>
+      `;
+
+      if (points.length === 1) {
+        svgHtml += `
+          <text x="${width / 2}" y="${height / 2 + 6}" fill="#94a3b8" font-size="11" text-anchor="middle">
+            Belum ada riwayat setoran untuk digambar
+          </text>
+        `;
+        svg.innerHTML = svgHtml;
+        return;
+      }
+
+      const coords = points.map((pt, i) => {
+        const x = padL + (i / (points.length - 1)) * plotW;
+        const y = padT + plotH - (pt.val / maxVal) * plotH;
+        return { x, y, val: pt.val, label: pt.label };
+      });
+
+      const linePath = coords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(' ');
+      const areaPath = `${linePath} L ${coords[coords.length - 1].x.toFixed(1)} ${(padT + plotH).toFixed(1)} L ${coords[0].x.toFixed(1)} ${(padT + plotH).toFixed(1)} Z`;
+
+      svgHtml += `<path d="${areaPath}" fill="url(#areaGrad)" />`;
+      svgHtml += `<path d="${linePath}" fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />`;
+
+      coords.forEach((c, i) => {
+        const isLast = i === coords.length - 1;
+        svgHtml += `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${isLast ? 4.5 : 3}" fill="${isLast ? '#34d399' : '#38bdf8'}" stroke="#0f172a" stroke-width="1.5" />`;
+        if (isLast) {
+          svgHtml += `<text x="${Math.min(width - 20, c.x)}" y="${Math.max(14, c.y - 9)}" fill="#ffffff" font-size="10" font-weight="800" text-anchor="middle">${formatRupiah(c.val)}</text>`;
+        }
+      });
+
+      svg.innerHTML = svgHtml;
+    }
+
+    /* =====================================================================
+       INTELLIGENCE & ONLINE AI ADVISOR
+       ===================================================================== */
+    function renderIntelligence(target) {
+      const txs = state.transactions.filter((t) => t.targetId === target.id);
+      const deposits = txs.filter((t) => t.type === 'in');
+      const withdrawals = txs.filter((t) => t.type === 'out');
+
+      const totalIn = deposits.reduce((s, t) => s + t.amount, 0);
+      const totalOut = withdrawals.reduce((s, t) => s + t.amount, 0);
+      const leakRatio = totalIn > 0 ? Math.round((totalOut / totalIn) * 100) : 0;
+
+      const streakPts = Math.min(40, (target.streak || 0) * 8);
+      const progressPts = Math.min(40, Math.round((target.saved / target.goal) * 40));
+      const stabilityPts = Math.max(0, 20 - Math.round(leakRatio * 0.4));
+      const score = Math.min(100, streakPts + progressPts + stabilityPts);
+
+      document.getElementById('intelScoreText').textContent = `${score} / 100`;
+      document.getElementById('intelScoreDesc').textContent =
+        score >= 80 ? 'Sangat Disiplin • Performa Optimal' :
+        score >= 50 ? 'Konsisten • Terus Pertahankan' : 'Tahap Awal • Bangun Streak Harian';
+
+      const remaining = Math.max(0, target.goal - target.saved);
+      const daily = target.dailyPlan || 25000;
+      const normalDays = Math.ceil(remaining / daily);
+      const boostedDays = Math.ceil(remaining / (daily * 1.25));
+      const savedDays = Math.max(0, normalDays - boostedDays);
+
+      document.getElementById('intelBoostInsight').textContent =
+        remaining === 0
+          ? 'Selamat! Target sudah 100% tercapai.'
+          : `Dengan menaikkan setoran harian dari ${formatRupiah(daily)} menjadi ${formatRupiah(daily * 1.25)}, targetmu tercapai ${savedDays} hari lebih cepat (${boostedDays} hari lagi).`;
+
+      document.getElementById('intelLeakInsight').textContent =
+        totalOut === 0
+          ? '0% kebocoran saldo! Belum ada penarikan dana sama sekali pada target ini.'
+          : `Rasio penarikanmu sebesar ${leakRatio}% (${formatRupiah(totalOut)}) dari total setoran masuk.`;
+
+      const penalty = checkStreakPenalty(target);
+      document.getElementById('intelActionAdvice').textContent =
+        penalty.multiplier === 2
+          ? `Kamu melewatkan ${penalty.missedDays} hari. Setor 2x lipat (${formatRupiah(daily * 2)}) hari ini untuk memulihkan ritme tabunganmu!`
+          : `Pertahankan setoran minimal ${formatRupiah(daily)} hari ini untuk mengamankan streak ${target.streak || 0} hari.`;
+    }
+
+    async function askOnlineAI() {
+      const target = getActiveTarget();
+      if (!target) return;
+
+      if (!navigator.onLine) {
+        showToast('Nyalakan data/WiFi untuk AI Online');
+        document.getElementById('aiResponseBox').textContent =
+          'Mode Offline: Nyalakan koneksi internet untuk meminta rekomendasi AI online. Analisis Celengan Intelligence di atas tetap bekerja 100% offline.';
+        return;
+      }
+
+      playSound('tap');
+      const userCustom = document.getElementById('aiPromptInput').value.trim();
+      const box = document.getElementById('aiResponseBox');
+      const btn = document.getElementById('askAiBtn');
+      btn.disabled = true;
+      btn.textContent = '...';
+      box.textContent = 'Sedang menganalisis target impianmu dengan AI...';
+
+      const prompt = userCustom
+        ? `Target tabungan saya "${target.name}" senilai Rp ${target.goal.toLocaleString('id-ID')} (terkumpul Rp ${target.saved.toLocaleString('id-ID')}). Pertanyaan saya: ${userCustom}. Jawab singkat, ramah, dan praktis dalam Bahasa Indonesia.`
+        : `Saya sedang menabung untuk "${target.name}" dengan target harga Rp ${target.goal.toLocaleString('id-ID')} (sudah terkumpul Rp ${target.saved.toLocaleString('id-ID')}, rencana nabung Rp ${target.dailyPlan.toLocaleString('id-ID')}/hari). Berikan 3 rekomendasi produk/opsi terbaik di kisaran harga tersebut beserta 2 tips singkat agar tabungan cepat tercapai. Jawab ringkas dalam Bahasa Indonesia.`;
+
+      try {
+        const res = await fetch(`https://text.pollinations.ai/${encodeURIComponent(prompt)}`);
+        const text = await res.text();
+        box.textContent = text.trim() || 'Tidak ada respons dari AI.';
+        playSound('coin');
+      } catch (err) {
+        box.textContent = 'Gagal terhubung ke server AI saat ini. Coba beberapa saat lagi.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Tanya AI';
+      }
+    }
+
+    /* =====================================================================
+       MAIN UI HYDRATION
+       ===================================================================== */
+    function renderApp() {
+      const skeleton = document.getElementById('skeletonLoader');
+      const onboarding = document.getElementById('onboardingView');
+      skeleton.classList.add('hidden');
+
+      if (state.targets.length === 0) {
+        onboarding.classList.remove('hidden');
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
+        updateZoomLens(state.currentTab);
+        return;
+      }
+
+      onboarding.classList.add('hidden');
+      const target = getActiveTarget();
+      state.activeTargetId = target.id;
+
+      const pillRow = document.getElementById('targetSelectorRow');
+      pillRow.innerHTML = state.targets
+        .map((t) => {
+          const active = t.id === target.id;
+          return `<button onclick="selectTarget('${t.id}')" class="btn-press shrink-0 px-3.5 py-2 rounded-full text-xs font-bold ${
+            active
+              ? 'bg-sky-500/35 border border-sky-300/50 text-white'
+              : 'liquid-glass text-slate-300'
+          }">${t.name}</button>`;
+        })
+        .join('');
+
+      // Photo & Hero Vault Stats
+      document.getElementById('activeTargetPhoto').src = target.photo || DEFAULT_COVER_SVG;
+      const pct = Math.min(100, Math.round((target.saved / target.goal) * 100));
+      document.getElementById('activeTargetTitle').textContent = target.name;
+      document.getElementById('activeCurrentAmount').textContent = formatRupiah(target.saved);
+      document.getElementById('activePercentBadge').textContent = `${pct}%`;
+      document.getElementById('activeGoalSubtitle').textContent = `dari target ${formatRupiah(target.goal)}`;
+      document.getElementById('activeProgressBar').style.width = `${pct}%`;
+
+      const penalty = checkStreakPenalty(target);
+      document.getElementById('streakCountDisplay').textContent = `${target.streak || 0} Hari`;
+      document.getElementById('penaltyBadge').textContent =
+        penalty.multiplier === 2 ? `⚠️ Penalti 2x (${formatRupiah(target.dailyPlan * 2)})` : 'Setoran Normal 1x';
+      document.getElementById('penaltyAlertPill').classList.toggle('hidden', penalty.multiplier !== 2);
+
+      const remaining = Math.max(0, target.goal - target.saved);
+      const daily = target.dailyPlan || 25000;
+      const daysLeft = Math.ceil(remaining / daily);
+      const etaDate = new Date();
+      etaDate.setDate(etaDate.getDate() + daysLeft);
+      document.getElementById('etaDisplay').textContent =
+        remaining === 0 ? 'Tercapai! 🎉' : etaDate.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+      document.getElementById('dailyPlanDisplay').textContent = `Rencana: ${formatRupiah(daily)}/hari`;
+
+      renderGrowthChart(target);
+      renderIntelligence(target);
+
+      const targetTxs = state.transactions.filter((tx) => tx.targetId === target.id);
+      document.getElementById('dbRowCount').textContent = `${targetTxs.length} baris SQL`;
+      const listEl = document.getElementById('txHistoryList');
+      if (targetTxs.length === 0) {
+        listEl.innerHTML = `<div class="text-center py-6 text-xs text-slate-400">Belum ada transaksi di database lokal.</div>`;
+      } else {
+        listEl.innerHTML = targetTxs
+          .map((tx) => {
+            const isIn = tx.type === 'in';
+            const dateStr = new Date(tx.timestamp).toLocaleDateString('id-ID', {
+              day: 'numeric',
+              month: 'short',
+              hour: '2-digit',
+              minute: '2-digit'
             });
-            points.unshift(0);
+            return `
+              <div class="liquid-glass card-interactive rounded-2xl p-3.5 flex items-center justify-between">
+                <div>
+                  <div class="text-xs font-bold text-white">${tx.note}</div>
+                  <div class="text-[10px] text-slate-400 mt-0.5">${dateStr}</div>
+                </div>
+                <div class="text-xs font-extrabold ${isIn ? 'text-emerald-300' : 'text-rose-300'}">
+                  ${isIn ? '+' : '-'}${formatRupiah(tx.amount)}
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
 
-            const maxVal = Math.max(...points, 1);
-            const padX = 12;
-            const padY = 16;
-            const chartW = Math.max(10, w - padX * 2);
-            const chartH = Math.max(10, h - padY * 2);
+      const tabNames = ['target', 'nabung', 'grafik', 'intel', 'riwayat'];
+      switchTab(state.currentTab, tabNames[state.currentTab]);
+    }
 
-            const coords = points.map((val, i) => ({
-                x: padX + (i / (points.length - 1 || 1)) * chartW,
-                y: padY + chartH - (val / maxVal) * chartH
-            }));
+    function selectTarget(id) {
+      playSound('tap');
+      state.activeTargetId = id;
+      renderApp();
+    }
 
-            const grad = ctx.createLinearGradient(0, padY, 0, h - padY);
-            grad.addColorStop(0, 'rgba(16, 185, 129, 0.3)');
-            grad.addColorStop(1, 'rgba(16, 185, 129, 0.0)');
-
-            ctx.beginPath();
-            ctx.moveTo(coords[0].x, h - padY);
-            coords.forEach(c => ctx.lineTo(c.x, c.y));
-            ctx.lineTo(coords[coords.length - 1].x, h - padY);
-            ctx.closePath();
-            ctx.fillStyle = grad;
-            ctx.fill();
-
-            ctx.beginPath();
-            ctx.moveTo(coords[0].x, coords[0].y);
-            coords.forEach(c => ctx.lineTo(c.x, c.y));
-            ctx.strokeStyle = '#10b981';
-            ctx.lineWidth = 2.5;
-            ctx.stroke();
-
-            coords.forEach(c => {
-                ctx.beginPath();
-                ctx.arc(c.x, c.y, 3.5, 0, Math.PI * 2);
-                ctx.fillStyle = '#10b981';
-                ctx.fill();
-                ctx.strokeStyle = '#ffffff';
-                ctx.lineWidth = 1.5;
-                ctx.stroke();
-            });
+    function exportSQLiteBackup() {
+      playSound('tap');
+      const payload = {
+        schema: 'CelenganImpian_SQLite_v1',
+        exportedAt: new Date().toISOString(),
+        tables: {
+          targets: state.targets,
+          transactions: state.transactions
         }
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `celengan-sqlite-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup Database SQLite diunduh!');
+    }
 
-        function renderTransactions() {
-            const listEl = document.getElementById('transactionList');
-            const emptyEl = document.getElementById('emptyState');
-            const query = (document.getElementById('searchTransactionInput')?.value || '').toLowerCase();
-            const targetObj = getActiveTarget();
-            if (!targetObj) return;
+    function updateNetworkStatus() {
+      const dot = document.getElementById('statusDot');
+      const txt = document.getElementById('statusText');
+      const aiBadge = document.getElementById('aiOnlineBadge');
+      if (navigator.onLine) {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+        txt.textContent = 'SQLite Vault • Online';
+        if (aiBadge) {
+          aiBadge.textContent = 'Online';
+          aiBadge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 border border-emerald-400/35 text-emerald-200';
+        }
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        txt.textContent = 'SQLite Vault • Offline Mode';
+        if (aiBadge) {
+          aiBadge.textContent = 'Offline';
+          aiBadge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 border border-amber-400/35 text-amber-200';
+        }
+      }
+    }
 
-            let filtered = targetObj.transactions.filter(t => {
-                const matchType = currentFilter === 'all' || t.type === currentFilter;
-                const note = (t.note || (t.type === 'income' ? 'Nabung' : 'Tarik')).toLowerCase();
-                const matchQ = !query || note.includes(query) || String(t.amount).includes(query);
-                return matchType && matchQ;
-            }).sort((a, b) => new Date(b.date) - new Date(a.date) || b.id - a.id);
+    window.addEventListener('online', updateNetworkStatus);
+    window.addEventListener('offline', updateNetworkStatus);
+    window.addEventListener('resize', () => updateZoomLens(state.currentTab));
 
-            listEl.innerHTML = '';
-            if (filtered.length === 0) {
-                emptyEl.classList.remove('hidden');
-                return;
-            }
-            emptyEl.classList.add('hidden');
+    window.addEventListener('DOMContentLoaded', async () => {
+      updateSoundIcon();
+      if (window.lucide) lucide.createIcons();
+      updateNetworkStatus();
+      updateZoomLens(0);
 
-            filtered.forEach(item => {
-                const isInc = item.type === 'income';
-                const div = document.createElement('div');
-                div.className = 'flex items-center justify-between p-3.5 rounded-2xl liquid-pill';
-                div.innerHTML = `
-                    <div class="flex items-center gap-3">
-                        <div class="w-9 h-9 rounded-xl liquid-pill ${isInc ? 'text-emerald-600' : 'text-rose-600'} flex items-center justify-center">
-                            <i data-lucide="${isInc ? 'arrow-down-left' : 'arrow-up-right'}" class="w-4 h-4"></i>
-                        </div>
-                        <div>
-                            <p class="text-xs font-semibold text-slate-800 dark:text-slate-100">${escapeHtml(item.note || (isInc ? 'Nabung' : 'Tarik'))}</p>
-                            <p class="text-[10px] text-slate-500">${formatDateIndo(item.date)}</p>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-3">
-                        <span class="text-xs font-bold ${isInc ? 'text-emerald-600' : 'text-rose-600'}">${isInc ? '+' : '-'}${formatRupiah(item.amount)}</span>
-                        <button onclick="deleteTransaction(${item.id})" class="p-1 text-slate-400 hover:text-rose-500"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
-                    </div>
-                `;
-                listEl.appendChild(div);
-            });
-            refreshIcons();
-        }
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
 
-        function deleteTransaction(id) {
-            const targetObj = getActiveTarget();
-            targetObj.transactions = targetObj.transactions.filter(t => t.id !== id);
-            saveData();
-            renderUI();
-            showToast("Transaksi dihapus");
-        }
+      await openSQLiteVault();
+      await loadAllTables();
 
-        function setFilter(type) {
-            currentFilter = type;
-            ['all', 'income', 'expense'].forEach(t => {
-                const btn = document.getElementById(`filter${t.charAt(0).toUpperCase() + t.slice(1)}`);
-                if (t === type) btn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm';
-                else btn.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-500 hover:text-slate-900';
-            });
-            renderTransactions();
-        }
-
-        function renderAchievements() {
-            const targetObj = getActiveTarget();
-            const stats = calculateStats(targetObj);
-            let incCount = targetObj ? targetObj.transactions.filter(t => t.type === 'income').length : 0;
-
-            const badges = [
-                { title: 'Langkah Pertama', desc: 'Nabung 1x', icon: 'footprints', unlocked: incCount >= 1 },
-                { title: 'Streak Master', desc: 'Streak 3 Hari', icon: 'flame', unlocked: (appState.streak.count || 0) >= 3 },
-                { title: 'Separuh Jalan', desc: 'Capai 50%', icon: 'compass', unlocked: stats.rawPercentage >= 50 },
-                { title: 'Sultan Impian', desc: 'Capai 100%', icon: 'crown', unlocked: stats.rawPercentage >= 100 }
-            ];
-
-            const grid = document.getElementById('achievementsGrid');
-            grid.innerHTML = '';
-            let unlockedTotal = 0;
-            badges.forEach(b => {
-                if (b.unlocked) unlockedTotal++;
-                const card = document.createElement('div');
-                card.className = b.unlocked ? 'p-3 rounded-2xl liquid-pill text-center' : 'p-3 rounded-2xl liquid-pill opacity-40 grayscale text-center';
-                card.innerHTML = `
-                    <div class="w-8 h-8 rounded-xl ${b.unlocked ? 'bg-slate-900 dark:bg-white text-white dark:text-slate-900' : 'bg-slate-200'} mx-auto flex items-center justify-center mb-1.5">
-                        <i data-lucide="${b.icon}" class="w-4 h-4"></i>
-                    </div>
-                    <p class="text-[11px] font-bold text-slate-800 dark:text-slate-100">${b.title}</p>
-                    <p class="text-[9px] text-slate-500">${b.desc}</p>
-                `;
-                grid.appendChild(card);
-            });
-            document.getElementById('badgeProgressText').textContent = `${unlockedTotal} / ${badges.length}`;
-        }
-
-        function openAddTargetModal() {
-            document.getElementById('newTargetName').value = '';
-            document.getElementById('newTargetAmount').value = '';
-            document.getElementById('newTargetDays').value = '';
-            document.getElementById('newTargetDaily').value = '';
-            document.getElementById('newTargetPlanPreview').textContent = 'Otomatis menghitung estimasi waktu selesai.';
-            document.getElementById('newTargetFileName').textContent = '';
-            tempNewTargetImage = '';
-            document.getElementById('addTargetModal').classList.remove('hidden');
-            document.getElementById('addTargetModal').classList.add('flex');
-            refreshIcons();
-        }
-        function closeAddTargetModal() {
-            document.getElementById('addTargetModal').classList.add('hidden');
-            document.getElementById('addTargetModal').classList.remove('flex');
-        }
-        function handleNewTargetImage(e) {
-            const file = e.target.files[0];
-            if (!file) return;
-            document.getElementById('newTargetFileName').textContent = file.name;
-            const reader = new FileReader();
-            reader.onload = function(evt) {
-                const img = new Image();
-                img.onload = function() {
-                    const canvas = document.createElement('canvas');
-                    canvas.width = 600;
-                    canvas.height = img.height * (600 / img.width);
-                    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-                    tempNewTargetImage = canvas.toDataURL('image/jpeg', 0.8);
-                };
-                img.src = evt.target.result;
-            };
-            reader.readAsDataURL(file);
-        }
-        function handleAddTargetSubmit(e) {
-            e.preventDefault();
-            const name = document.getElementById('newTargetName').value.trim();
-            const amount = Number(document.getElementById('newTargetAmount').value);
-            const daysPlan = Number(document.getElementById('newTargetDays').value) || 0;
-            const dailyPlan = Number(document.getElementById('newTargetDaily').value) || 0;
-            if (!name || amount <= 0) return;
-
-            const newT = {
-                id: 'target_' + Date.now(),
-                name,
-                amount,
-                daysPlan,
-                dailyPlan,
-                image: tempNewTargetImage || DEFAULT_TARGET_IMG,
-                transactions: []
-            };
-            appState.targets.push(newT);
-            appState.activeTargetId = newT.id;
-            saveData();
-            closeAddTargetModal();
-            renderUI();
-            selectTabByIndex(0);
-            showToast("Target impian berhasil dibuat!");
-        }
-
-        function openEditModal() {
-            const t = getActiveTarget();
-            if (!t) return;
-            document.getElementById('editName').value = t.name;
-            document.getElementById('editAmount').value = t.amount;
-            document.getElementById('editDays').value = t.daysPlan || '';
-            document.getElementById('editDaily').value = t.dailyPlan || '';
-            tempEditImage = t.image;
-            document.getElementById('editTargetModal').classList.remove('hidden');
-            document.getElementById('editTargetModal').classList.add('flex');
-            refreshIcons();
-        }
-        function closeEditModal() {
-            document.getElementById('editTargetModal').classList.add('hidden');
-            document.getElementById('editTargetModal').classList.remove('flex');
-        }
-        function handleEditImageUpload(e) {
-            const file = e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function(evt) {
-                const img = new Image();
-                img.onload = function() {
-                    const canvas = document.createElement('canvas');
-                    canvas.width = 600;
-                    canvas.height = img.height * (600 / img.width);
-                    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
-                    tempEditImage = canvas.toDataURL('image/jpeg', 0.8);
-                };
-                img.src = evt.target.result;
-            };
-            reader.readAsDataURL(file);
-        }
-        function handleEditTargetSubmit(e) {
-            e.preventDefault();
-            const t = getActiveTarget();
-            if (!t) return;
-            t.name = document.getElementById('editName').value.trim();
-            t.amount = Number(document.getElementById('editAmount').value);
-            t.daysPlan = Number(document.getElementById('editDays').value) || 0;
-            t.dailyPlan = Number(document.getElementById('editDaily').value) || 0;
-            if (tempEditImage) t.image = tempEditImage;
-            saveData();
-            closeEditModal();
-            renderUI();
-            showToast("Target diperbarui!");
-        }
-
-        function openDeleteTargetModal() {
-            document.getElementById('deleteTargetModal').classList.remove('hidden');
-            document.getElementById('deleteTargetModal').classList.add('flex');
-            refreshIcons();
-        }
-        function closeDeleteTargetModal() {
-            document.getElementById('deleteTargetModal').classList.add('hidden');
-            document.getElementById('deleteTargetModal').classList.remove('flex');
-        }
-        function confirmDeleteTarget() {
-            appState.targets = appState.targets.filter(t => t.id !== appState.activeTargetId);
-            if (appState.targets.length > 0) appState.activeTargetId = appState.targets[0].id;
-            else appState.activeTargetId = null;
-            saveData();
-            closeDeleteTargetModal();
-            renderUI();
-            showToast("Target dihapus");
-        }
-
-        function openBackupModal() { document.getElementById('backupModal').classList.remove('hidden'); document.getElementById('backupModal').classList.add('flex'); refreshIcons(); }
-        function closeBackupModal() { document.getElementById('backupModal').classList.add('hidden'); document.getElementById('backupModal').classList.remove('flex'); }
-        function exportBackupData() {
-            const blob = new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `backup-celengan-${getTodayStr()}.json`;
-            a.click();
-            showToast("Backup diunduh");
-        }
-        function importBackupData(e) {
-            const file = e.target.files[0];
-            if (!file) return;
-            const r = new FileReader();
-            r.onload = function(evt) {
-                try {
-                    const parsed = JSON.parse(evt.target.result);
-                    if (parsed && Array.isArray(parsed.targets)) {
-                        appState = parsed;
-                        saveData();
-                        renderUI();
-                        closeBackupModal();
-                        showToast("Data dipulihkan!");
-                    }
-                } catch(err) { showToast("Gagal membaca file", "error"); }
-            };
-            r.readAsText(file);
-        }
-
-        function showToast(msg, type='success') {
-            const t = document.getElementById('toast');
-            document.getElementById('toastMessage').textContent = msg;
-            t.classList.remove('translate-y-20', 'opacity-0');
-            setTimeout(() => t.classList.add('translate-y-20', 'opacity-0'), 3000);
-        }
-
-        function escapeHtml(str) {
-            const d = document.createElement('div');
-            d.textContent = str;
-            return d.innerHTML;
-        }
-
-        document.getElementById('themeToggle').addEventListener('click', () => {
-            document.documentElement.classList.toggle('dark');
-            localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
-        });
-
-        window.addEventListener('online', checkOnlineStatus);
-        window.addEventListener('offline', checkOnlineStatus);
-
-        window.addEventListener('DOMContentLoaded', () => {
-            initDraggableDock();
-            checkOnlineStatus();
-            renderUI();
-            refreshIcons();
-        });
-        window.addEventListener('resize', renderGrowthChart);
-    </script>
+      setTimeout(() => {
+        renderApp();
+        if (window.lucide) lucide.createIcons();
+      }, 450);
+    });
+  </script>
 </body>
 </html>
