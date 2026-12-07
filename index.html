@@ -242,10 +242,13 @@
         </div>
       </div>
       <div class="flex items-center gap-1.5">
+        <button id="pinLockHeaderBtn" onclick="openPinSetupModal()" title="Atur PIN Keamanan" class="btn-press w-9 h-9 rounded-xl liquid-glass flex items-center justify-center text-amber-300">
+          <i id="pinHeaderIcon" data-lucide="lock-open" class="w-4 h-4"></i>
+        </button>
         <button id="soundToggleBtn" onclick="toggleSound()" title="Efek Suara" class="btn-press w-9 h-9 rounded-xl liquid-glass flex items-center justify-center text-sky-300">
           <i id="soundIcon" data-lucide="volume-2" class="w-4 h-4"></i>
         </button>
-        <button onclick="exportSQLiteBackup()" title="Backup Database SQLite" class="btn-press w-9 h-9 rounded-xl liquid-glass flex items-center justify-center text-slate-200">
+        <button onclick="openVaultDataModal()" title="Backup & Restore Database" class="btn-press w-9 h-9 rounded-xl liquid-glass flex items-center justify-center text-slate-200">
           <i data-lucide="database" class="w-4 h-4"></i>
         </button>
         <button onclick="openNewTargetModal()" title="Target Baru" class="btn-press w-9 h-9 rounded-xl bg-sky-500/25 border border-sky-400/40 flex items-center justify-center text-sky-200">
@@ -325,6 +328,9 @@
             </span>
           </div>
           <div class="absolute top-3 right-3 flex items-center gap-1.5">
+            <button id="vaultLockToggleBtn" onclick="toggleTargetLock()" title="Gembok Brankas Anti-Tarik" class="btn-press p-2 rounded-xl bg-black/50 backdrop-blur-md border border-white/20 text-amber-300">
+              <i id="vaultLockIcon" data-lucide="unlock" class="w-4 h-4"></i>
+            </button>
             <label for="changePhotoInput" title="Ganti Foto Target" class="btn-press p-2 rounded-xl bg-black/50 backdrop-blur-md border border-white/20 text-white cursor-pointer">
               <i data-lucide="camera" class="w-4 h-4"></i>
             </label>
@@ -367,10 +373,21 @@
             <div id="dailyPlanDisplay" class="text-[10px] text-slate-300 mt-0.5">Setoran harian: Rp 0</div>
           </div>
         </div>
+
+        <!-- Achievement Card & Lock Status Row -->
+        <div class="flex items-center gap-2 pt-1">
+          <div id="vaultLockBanner" class="flex-1 liquid-glass rounded-2xl px-3.5 py-2.5 flex items-center justify-between text-xs">
+            <span id="vaultLockStatusText" class="text-slate-300 font-semibold">🔓 Brankas Terbuka</span>
+            <button onclick="toggleTargetLock()" class="text-[11px] font-bold text-amber-300 underline">Ubah</button>
+          </div>
+          <button onclick="openAchievementModal()" class="btn-press px-3.5 py-2.5 rounded-2xl bg-gradient-to-r from-amber-500/30 to-emerald-500/30 border border-amber-300/40 text-xs font-extrabold text-amber-200 flex items-center gap-1.5">
+            <i data-lucide="award" class="w-4 h-4"></i> Kartu Lunas
+          </button>
+        </div>
       </div>
     </section>
 
-    <!-- TAB 2: NABUNG / PENARIKAN -->
+    <!-- TAB 2: NABUNG / PENARIKAN & TANTANGAN -->
     <section id="tab-nabung" class="tab-panel hidden space-y-4">
       <div class="liquid-glass card-interactive rounded-3xl p-5 space-y-4">
         <div class="flex items-center justify-between">
@@ -412,6 +429,32 @@
           <button onclick="submitTransaction()" class="btn-press w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 font-extrabold text-sm text-white shadow-lg shadow-emerald-500/25">
             Simpan ke Database SQLite
           </button>
+        </div>
+      </div>
+
+      <!-- Mini-Game Tantangan Nabung Seru -->
+      <div class="liquid-glass card-interactive rounded-3xl p-5 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <i data-lucide="coins" class="w-5 h-5 text-amber-300"></i>
+            <h3 class="text-sm font-extrabold text-white">Tantangan Nabung Seru</h3>
+          </div>
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 border border-amber-400/35 text-amber-200">Auto-Roundup</span>
+        </div>
+
+        <!-- Auto-Roundup Kembalian Jajan -->
+        <div class="liquid-glass rounded-2xl p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div class="text-xs font-bold text-white">🪙 Auto-Roundup Kembalian Jajan</div>
+            <span id="roundupPreviewText" class="text-[11px] font-extrabold text-emerald-300">+Rp 0</span>
+          </div>
+          <div class="flex gap-2">
+            <input id="jajanSpendInput" oninput="calculateRoundupPreview()" type="number" inputmode="numeric" placeholder="Total belanja (misal: 13000)"
+              class="flex-1 px-3 py-2 rounded-xl bg-white/10 border border-white/20 text-xs text-white placeholder:text-slate-400 focus:outline-none focus:border-sky-400" />
+            <button onclick="applyRoundupSavings()" class="btn-press px-3.5 py-2 rounded-xl bg-sky-500/30 border border-sky-400/40 text-xs font-bold text-sky-200">
+              Tabung Sisa
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -593,6 +636,109 @@
     </div>
   </div>
 
+  <!-- Modal 1: Anti-Impulse Cool-Down Lock Modal -->
+  <div id="coolDownModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div class="liquid-glass w-full max-w-sm rounded-3xl p-6 text-center space-y-4">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300">
+        <i data-lucide="shield-alert" class="w-7 h-7"></i>
+      </div>
+      <div class="space-y-1">
+        <h3 class="text-lg font-extrabold text-white">Brankas Sedang Digembok!</h3>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Target ini dikunci agar kamu tidak tergoda jajan impulsif. Tunggu hitung mundur selesai jika benar-benar darurat.
+        </p>
+      </div>
+      <div id="coolDownTimerText" class="text-3xl font-extrabold text-amber-300">10</div>
+      <div class="flex gap-2 pt-1">
+        <button onclick="closeCoolDownModal()" class="btn-press flex-1 py-3 rounded-2xl bg-emerald-500/30 border border-emerald-400/40 text-xs font-bold text-white">
+          Batal Tarik (Aman)
+        </button>
+        <button id="confirmForcedWithdrawBtn" disabled onclick="executeForcedWithdraw()" class="btn-press flex-1 py-3 rounded-2xl bg-rose-500/30 border border-rose-400/40 text-xs font-bold text-rose-200 opacity-40">
+          Tarik Darurat
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Shareable Achievement Card (Bukti Lunas) -->
+  <div id="achievementModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div class="liquid-glass w-full max-w-sm rounded-3xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-white">Kartu Pencapaian Impian</h3>
+        <button onclick="closeAchievementModal()" class="btn-press p-1.5 rounded-xl bg-white/10 text-slate-300">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <canvas id="achievementCanvas" width="720" height="900" class="w-full rounded-2xl border border-white/20 shadow-xl"></canvas>
+      <button onclick="downloadAchievementCard()" class="btn-press w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-emerald-500 font-extrabold text-sm text-white shadow-lg">
+        Unduh Kartu Gambar (PNG)
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal 3: Backup & Restore Database SQLite -->
+  <div id="vaultDataModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div class="liquid-glass w-full max-w-sm rounded-3xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-white">Brankas Data SQLite</h3>
+        <button onclick="closeVaultDataModal()" class="btn-press p-1.5 rounded-xl bg-white/10 text-slate-300">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <p class="text-xs text-slate-300 leading-relaxed">
+        Cadangkan seluruh data tabungan ke memori HP atau pulihkan dari file backup `.json` sebelumnya.
+      </p>
+      <div class="space-y-2.5">
+        <button onclick="exportSQLiteBackup()" class="btn-press w-full py-3 rounded-2xl bg-sky-500/30 border border-sky-400/40 text-xs font-extrabold text-white flex items-center justify-center gap-2">
+          <i data-lucide="download" class="w-4 h-4"></i> Ekspor Backup (.JSON)
+        </button>
+        <label for="restoreJsonInput" class="btn-press w-full py-3 rounded-2xl bg-emerald-500/30 border border-emerald-400/40 text-xs font-extrabold text-white flex items-center justify-center gap-2 cursor-pointer">
+          <i data-lucide="upload" class="w-4 h-4"></i> Restore / Impor Backup (.JSON)
+        </label>
+        <input id="restoreJsonInput" type="file" accept=".json,application/json" class="hidden" onchange="importSQLiteBackup(event)" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: Setup PIN 4-Digit -->
+  <div id="pinSetupModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div class="liquid-glass w-full max-w-sm rounded-3xl p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-white">Keamanan PIN Brankas</h3>
+        <button onclick="closePinSetupModal()" class="btn-press p-1.5 rounded-xl bg-white/10 text-slate-300">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <p id="pinSetupSubtitle" class="text-xs text-slate-300">Atur 4 digit PIN untuk mengunci akses ke aplikasi CelenganImpian.</p>
+      <input id="newPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="Masukkan 4 angka PIN"
+        class="w-full px-4 py-3.5 rounded-2xl bg-white/10 border border-white/20 text-center text-xl tracking-[0.5em] font-extrabold text-white focus:outline-none focus:border-sky-400" />
+      <div class="flex gap-2">
+        <button onclick="saveVaultPin()" class="btn-press flex-1 py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-500 text-xs font-extrabold text-white">
+          Aktifkan PIN
+        </button>
+        <button id="disablePinBtn" onclick="removeVaultPin()" class="btn-press hidden px-4 py-3 rounded-2xl bg-rose-500/30 border border-rose-400/40 text-xs font-bold text-rose-200">
+          Hapus PIN
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen PIN Lock Gate -->
+  <div id="pinLockScreen" class="fixed inset-0 z-[60] hidden flex-col items-center justify-center p-6 bg-[#060811]/95 backdrop-blur-2xl">
+    <div class="liquid-glass w-full max-w-xs rounded-3xl p-6 text-center space-y-5">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-300">
+        <i data-lucide="lock" class="w-7 h-7"></i>
+      </div>
+      <div>
+        <h2 class="text-lg font-extrabold text-white">Brankas Terkunci</h2>
+        <p class="text-xs text-slate-300 mt-1">Masukkan 4 digit PIN keamananmu</p>
+      </div>
+      <input id="unlockPinInput" oninput="checkUnlockPin()" type="password" inputmode="numeric" maxlength="4" placeholder="••••"
+        class="w-full px-4 py-3 rounded-2xl bg-white/10 border border-white/20 text-center text-2xl tracking-[0.6em] font-extrabold text-white focus:outline-none focus:border-sky-400" />
+      <p id="pinErrorMsg" class="text-[11px] font-bold text-rose-400 h-4"></p>
+    </div>
+  </div>
+
   <!-- Toast Notification -->
   <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full liquid-glass text-xs font-bold text-white opacity-0 pointer-events-none transition-all duration-300">
     Tersimpan!
@@ -622,10 +768,9 @@
         gain.connect(audioCtx.destination);
 
         if (type === 'coin') {
-          // Crisp dual-tone coin chime
           osc.type = 'sine';
-          osc.frequency.setValueAtTime(987.77, now); // B5
-          osc.frequency.setValueAtTime(1318.51, now + 0.08); // E6
+          osc.frequency.setValueAtTime(987.77, now);
+          osc.frequency.setValueAtTime(1318.51, now + 0.08);
           gain.gain.setValueAtTime(0.14, now);
           gain.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
           osc.start(now);
@@ -639,7 +784,6 @@
           osc.start(now);
           osc.stop(now + 0.24);
         } else {
-          // Subtle glass tap
           osc.type = 'sine';
           osc.frequency.setValueAtTime(620, now);
           gain.gain.setValueAtTime(0.05, now);
@@ -889,6 +1033,7 @@
         photo: photo || DEFAULT_COVER_SVG,
         saved: 0,
         streak: 0,
+        locked: false,
         lastDate: null,
         createdAt: new Date().toISOString()
       };
@@ -986,8 +1131,17 @@
         return;
       }
 
+      if (state.txType === 'out' && target.locked) {
+        openCoolDownModal(amount, note);
+        return;
+      }
+
+      await finalizeTransaction(target, state.txType, amount, note);
+    }
+
+    async function finalizeTransaction(target, type, amount, note) {
       const todayStr = new Date().toISOString().split('T')[0];
-      if (state.txType === 'in') {
+      if (type === 'in') {
         const penalty = checkStreakPenalty(target);
         if (penalty.missedDays > 0) {
           target.streak = 1;
@@ -998,7 +1152,7 @@
         target.saved += amount;
         playSound('coin');
         if (window.confetti && target.saved >= target.goal) {
-          confetti({ particleCount: 75, spread: 65, origin: { y: 0.6 } });
+          confetti({ particleCount: 85, spread: 70, origin: { y: 0.6 } });
         }
       } else {
         target.saved = Math.max(0, target.saved - amount);
@@ -1008,9 +1162,9 @@
       const txRecord = {
         id: 'tx_' + Date.now(),
         targetId: target.id,
-        type: state.txType,
+        type,
         amount,
-        note: note || (state.txType === 'in' ? 'Setoran Tabungan' : 'Penarikan Saldo'),
+        note: note || (type === 'in' ? 'Setoran Tabungan' : 'Penarikan Saldo'),
         timestamp: new Date().toISOString()
       };
 
@@ -1020,9 +1174,325 @@
 
       document.getElementById('txAmountInput').value = '';
       document.getElementById('txNoteInput').value = '';
-      showToast(state.txType === 'in' ? 'Berhasil ditabung!' : 'Penarikan dicatat');
+      showToast(type === 'in' ? 'Berhasil ditabung!' : 'Penarikan dicatat');
       switchTab(0, 'target');
       renderApp();
+    }
+
+    /* =====================================================================
+       FEATURE 1: GEMBOK BRANKAS ANTI-TARIK IMPULSIF (COOL-DOWN 10s)
+       ===================================================================== */
+    let coolDownInterval = null;
+    let pendingWithdrawData = null;
+
+    async function toggleTargetLock() {
+      const target = getActiveTarget();
+      if (!target) return;
+      target.locked = !target.locked;
+      await upsertRecord('targets', target);
+      playSound(target.locked ? 'coin' : 'tap');
+      showToast(target.locked ? '🔒 Brankas Digembok! Anti-tarik aktif.' : '🔓 Gembok Brankas dibuka.');
+      renderApp();
+    }
+
+    function openCoolDownModal(amount, note) {
+      pendingWithdrawData = { amount, note };
+      let sec = 10;
+      const timerEl = document.getElementById('coolDownTimerText');
+      const confirmBtn = document.getElementById('confirmForcedWithdrawBtn');
+      timerEl.textContent = sec;
+      confirmBtn.disabled = true;
+      confirmBtn.classList.add('opacity-40');
+
+      const modal = document.getElementById('coolDownModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      clearInterval(coolDownInterval);
+      coolDownInterval = setInterval(() => {
+        sec--;
+        timerEl.textContent = sec > 0 ? sec : 'Siap';
+        if (sec <= 0) {
+          clearInterval(coolDownInterval);
+          confirmBtn.disabled = false;
+          confirmBtn.classList.remove('opacity-40');
+        }
+      }, 1000);
+    }
+
+    function closeCoolDownModal() {
+      clearInterval(coolDownInterval);
+      pendingWithdrawData = null;
+      const modal = document.getElementById('coolDownModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function executeForcedWithdraw() {
+      const target = getActiveTarget();
+      if (!target || !pendingWithdrawData) return;
+      const { amount, note } = pendingWithdrawData;
+      closeCoolDownModal();
+      await finalizeTransaction(target, 'out', amount, note || 'Penarikan Darurat (Brankas Terkunci)');
+    }
+
+    /* =====================================================================
+       FEATURE 2: TANTANGAN NABUNG (AUTO-ROUNDUP KEMBALIAN JAJAN)
+       ===================================================================== */
+    function calculateRoundupPreview() {
+      const spend = parseInt(document.getElementById('jajanSpendInput').value, 10) || 0;
+      if (spend <= 0) {
+        document.getElementById('roundupPreviewText').textContent = '+Rp 0';
+        return 0;
+      }
+      const step = spend < 20000 ? 5000 : 10000;
+      const remainder = spend % step;
+      const roundup = remainder === 0 ? 2000 : step - remainder;
+      document.getElementById('roundupPreviewText').textContent = `+${formatRupiah(roundup)}`;
+      return roundup;
+    }
+
+    async function applyRoundupSavings() {
+      const target = getActiveTarget();
+      if (!target) {
+        showToast('Buat target dulu!');
+        return;
+      }
+      const roundup = calculateRoundupPreview();
+      if (roundup <= 0) {
+        showToast('Masukkan nominal belanja jajan dulu');
+        return;
+      }
+      document.getElementById('jajanSpendInput').value = '';
+      document.getElementById('roundupPreviewText').textContent = '+Rp 0';
+      await finalizeTransaction(target, 'in', roundup, '🪙 Kembalian Jajan (Auto-Roundup)');
+    }
+
+    /* =====================================================================
+       FEATURE 3: KARTU PENCAPAIAN & BUKTI LUNAS (CANVAS CARD)
+       ===================================================================== */
+    function openAchievementModal() {
+      const target = getActiveTarget();
+      if (!target) return;
+      playSound('coin');
+      const modal = document.getElementById('achievementModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      drawAchievementCard(target);
+    }
+
+    function closeAchievementModal() {
+      const modal = document.getElementById('achievementModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function drawAchievementCard(target) {
+      const canvas = document.getElementById('achievementCanvas');
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      const pct = Math.min(100, Math.round((target.saved / target.goal) * 100));
+      const isLunas = pct >= 100;
+
+      const bg = ctx.createLinearGradient(0, 0, w, h);
+      bg.addColorStop(0, '#070b19');
+      bg.addColorStop(0.5, '#0f172a');
+      bg.addColorStop(1, '#061a17');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.22)';
+      ctx.beginPath();
+      ctx.arc(140, 150, 180, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = 'rgba(16, 185, 129, 0.2)';
+      ctx.beginPath();
+      ctx.arc(580, 740, 210, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(36, 36, w - 72, h - 72);
+
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = 'bold 26px sans-serif';
+      ctx.fillText('🐷 CELENGAN IMPIAN • VAULT CARD', 72, 105);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 46px sans-serif';
+      ctx.fillText(target.name.slice(0, 22), 72, 185);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 24px sans-serif';
+      ctx.fillText('TOTAL TERKUMPUL', 72, 265);
+
+      ctx.fillStyle = '#34d399';
+      ctx.font = '800 54px sans-serif';
+      ctx.fillText(formatRupiah(target.saved), 72, 330);
+
+      ctx.fillStyle = '#cbd5e1';
+      ctx.font = '600 26px sans-serif';
+      ctx.fillText(`Target: ${formatRupiah(target.goal)} (${pct}%)`, 72, 385);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.12)';
+      ctx.fillRect(72, 425, w - 144, 28);
+      const barGrad = ctx.createLinearGradient(72, 0, w - 72, 0);
+      barGrad.addColorStop(0, '#38bdf8');
+      barGrad.addColorStop(1, '#10b981');
+      ctx.fillStyle = barGrad;
+      ctx.fillRect(72, 425, ((w - 144) * pct) / 100, 28);
+
+      ctx.fillStyle = '#fbbf24';
+      ctx.font = 'bold 28px sans-serif';
+      ctx.fillText(`🔥 Streak Disiplin: ${target.streak || 0} Hari`, 72, 520);
+
+      ctx.save();
+      ctx.translate(w / 2, 680);
+      ctx.rotate(-0.08);
+      ctx.strokeStyle = isLunas ? '#34d399' : '#38bdf8';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(-210, -52, 420, 104);
+      ctx.fillStyle = isLunas ? '#34d399' : '#38bdf8';
+      ctx.font = '900 42px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(isLunas ? '✅ LUNAS 100%' : `🚀 PROGRES ${pct}%`, 0, 15);
+      ctx.restore();
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#64748b';
+      ctx.font = '500 20px sans-serif';
+      ctx.fillText(`Dicetak pada ${new Date().toLocaleDateString('id-ID', { dateStyle: 'long' })}`, 72, 825);
+    }
+
+    function downloadAchievementCard() {
+      const canvas = document.getElementById('achievementCanvas');
+      const link = document.createElement('a');
+      link.download = `kartu-impian-${Date.now()}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('Kartu Pencapaian berhasil diunduh!');
+    }
+
+    /* =====================================================================
+       FEATURE 4 & 5: PIN LOCK & RESTORE DATABASE SQLITE
+       ===================================================================== */
+    function initPinSecurity() {
+      const savedPin = localStorage.getItem('celenganVaultPIN');
+      const icon = document.getElementById('pinHeaderIcon');
+      if (savedPin) {
+        if (icon) icon.setAttribute('data-lucide', 'lock');
+        const gate = document.getElementById('pinLockScreen');
+        gate.classList.remove('hidden');
+        gate.classList.add('flex');
+      } else {
+        if (icon) icon.setAttribute('data-lucide', 'lock-open');
+      }
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function checkUnlockPin() {
+      const val = document.getElementById('unlockPinInput').value;
+      const savedPin = localStorage.getItem('celenganVaultPIN');
+      if (val.length === 4) {
+        if (val === savedPin) {
+          playSound('coin');
+          const gate = document.getElementById('pinLockScreen');
+          gate.classList.add('hidden');
+          gate.classList.remove('flex');
+          document.getElementById('unlockPinInput').value = '';
+          document.getElementById('pinErrorMsg').textContent = '';
+        } else {
+          playSound('withdraw');
+          document.getElementById('pinErrorMsg').textContent = 'PIN salah! Coba lagi.';
+          document.getElementById('unlockPinInput').value = '';
+        }
+      }
+    }
+
+    function openPinSetupModal() {
+      playSound('tap');
+      const hasPin = Boolean(localStorage.getItem('celenganVaultPIN'));
+      document.getElementById('disablePinBtn').classList.toggle('hidden', !hasPin);
+      document.getElementById('pinSetupSubtitle').textContent = hasPin
+        ? 'PIN aktif. Masukkan PIN baru untuk mengganti atau tekan Hapus PIN.'
+        : 'Atur 4 digit PIN untuk mengunci akses ke aplikasi CelenganImpian.';
+      const modal = document.getElementById('pinSetupModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePinSetupModal() {
+      const modal = document.getElementById('pinSetupModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveVaultPin() {
+      const pin = document.getElementById('newPinInput').value.trim();
+      if (!/^\d{4}$/.test(pin)) {
+        showToast('PIN harus 4 digit angka!');
+        return;
+      }
+      localStorage.setItem('celenganVaultPIN', pin);
+      document.getElementById('newPinInput').value = '';
+      closePinSetupModal();
+      const icon = document.getElementById('pinHeaderIcon');
+      if (icon) icon.setAttribute('data-lucide', 'lock');
+      if (window.lucide) lucide.createIcons();
+      playSound('coin');
+      showToast('🔒 PIN Keamanan 4-digit aktif!');
+    }
+
+    function removeVaultPin() {
+      localStorage.removeItem('celenganVaultPIN');
+      closePinSetupModal();
+      const icon = document.getElementById('pinHeaderIcon');
+      if (icon) icon.setAttribute('data-lucide', 'lock-open');
+      if (window.lucide) lucide.createIcons();
+      showToast('🔓 PIN Keamanan dihapus');
+    }
+
+    function openVaultDataModal() {
+      playSound('tap');
+      const modal = document.getElementById('vaultDataModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeVaultDataModal() {
+      const modal = document.getElementById('vaultDataModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function importSQLiteBackup(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        const importedTargets = parsed?.tables?.targets;
+        const importedTxs = parsed?.tables?.transactions;
+        if (!Array.isArray(importedTargets) || !Array.isArray(importedTxs)) {
+          showToast('Format file backup tidak valid!');
+          return;
+        }
+        state.targets = importedTargets;
+        state.transactions = importedTxs;
+        state.activeTargetId = importedTargets[0]?.id || null;
+
+        for (const t of state.targets) await upsertRecord('targets', t);
+        for (const tx of state.transactions) await upsertRecord('transactions', tx);
+
+        closeVaultDataModal();
+        playSound('coin');
+        showToast(`✅ Berhasil memulihkan ${state.targets.length} target!`);
+        renderApp();
+      } catch (_) {
+        showToast('Gagal membaca file backup JSON!');
+      }
     }
 
     /* =====================================================================
@@ -1054,7 +1524,6 @@
       const plotW = width - padL - padR;
       const plotH = height - padT - padB;
 
-      // Build cumulative series
       const points = [{ label: 'Awal', val: 0 }];
       let running = 0;
       txs.forEach((tx, idx) => {
@@ -1221,7 +1690,6 @@
         })
         .join('');
 
-      // Photo & Hero Vault Stats
       document.getElementById('activeTargetPhoto').src = target.photo || DEFAULT_COVER_SVG;
       const pct = Math.min(100, Math.round((target.saved / target.goal) * 100));
       document.getElementById('activeTargetTitle').textContent = target.name;
@@ -1244,6 +1712,16 @@
       document.getElementById('etaDisplay').textContent =
         remaining === 0 ? 'Tercapai! 🎉' : etaDate.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
       document.getElementById('dailyPlanDisplay').textContent = `Rencana: ${formatRupiah(daily)}/hari`;
+
+      const lockIcon = document.getElementById('vaultLockIcon');
+      const lockStatusText = document.getElementById('vaultLockStatusText');
+      if (lockIcon) lockIcon.setAttribute('data-lucide', target.locked ? 'lock' : 'unlock');
+      if (lockStatusText) {
+        lockStatusText.textContent = target.locked
+          ? '🔒 Brankas Digembok (Anti-Tarik Aktif)'
+          : '🔓 Brankas Terbuka (Bebas Tarik)';
+        lockStatusText.className = target.locked ? 'text-amber-300 font-bold' : 'text-slate-300 font-semibold';
+      }
 
       renderGrowthChart(target);
       renderIntelligence(target);
@@ -1334,6 +1812,7 @@
     window.addEventListener('resize', () => updateZoomLens(state.currentTab));
 
     window.addEventListener('DOMContentLoaded', async () => {
+      initPinSecurity();
       updateSoundIcon();
       if (window.lucide) lucide.createIcons();
       updateNetworkStatus();
